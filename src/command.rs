@@ -1597,7 +1597,7 @@ impl<'d> CmdRecord<'d> {
         src_stage_mask: PipelineStageFlags,
         dst_stage_mask: PipelineStageFlags,
         dependency_flags: brvk::VkDependencyFlags,
-        memory_barriers: &[brvk::VkMemoryBarrier],
+        memory_barriers: &[MemoryBarrier],
         buffer_memory_barriers: &[BufferMemoryBarrier],
         image_memory_barriers: &[ImageMemoryBarrier],
     ) -> Self {
@@ -1608,11 +1608,11 @@ impl<'d> CmdRecord<'d> {
                 dst_stage_mask.0,
                 dependency_flags,
                 memory_barriers.len() as _,
-                crate::ffi_helper::slice_as_ptr_empty_null(memory_barriers),
+                crate::ffi_helper::slice_as_ptr_empty_null(memory_barriers).cast(),
                 buffer_memory_barriers.len() as _,
-                crate::ffi_helper::slice_as_ptr_empty_null(buffer_memory_barriers) as _,
+                crate::ffi_helper::slice_as_ptr_empty_null(buffer_memory_barriers).cast(),
                 image_memory_barriers.len() as _,
-                crate::ffi_helper::slice_as_ptr_empty_null(image_memory_barriers) as _,
+                crate::ffi_helper::slice_as_ptr_empty_null(image_memory_barriers).cast(),
             );
         }
         self
@@ -1889,6 +1889,23 @@ impl AccessFlags {
         read: brvk::VK_ACCESS_MEMORY_READ_BIT,
         write: brvk::VK_ACCESS_MEMORY_WRITE_BIT,
     };
+}
+
+/// Wrapper object of `brvk::VkMemoryBarrier`, describes a global memory barrier.
+#[derive(Clone)]
+#[repr(transparent)]
+pub struct MemoryBarrier(brvk::VkMemoryBarrier);
+impl MemoryBarrier {
+    /// Construct a new barrier descriptor
+    #[inline(always)]
+    pub const fn new(src_access_mask: brvk::VkAccessFlags, dst_access_mask: brvk::VkAccessFlags) -> Self {
+        Self(brvk::VkMemoryBarrier {
+            sType: brvk::VkMemoryBarrier::TYPE,
+            pNext: core::ptr::null(),
+            srcAccessMask: src_access_mask,
+            dstAccessMask: dst_access_mask,
+        })
+    }
 }
 
 /// Wrapper object of `brvk::VkImageMemoryBarrier`, derscribes a memory barrier of an image.
