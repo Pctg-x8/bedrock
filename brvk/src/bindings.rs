@@ -4,11 +4,11 @@
 //! Vulkan API Definitions 1.4.305 with some extensions
 
 /*
-** Copyright 2025 S.Percentage.
-** Original C Header: Copyright 2015-2025 The Khronos Group Inc.
-**
-** SPDX-License-Identifier: Apache-2.0
-*/
+ ** Copyright 2025 S.Percentage.
+ ** Original C Header: Copyright 2015-2025 The Khronos Group Inc.
+ **
+ ** SPDX-License-Identifier: Apache-2.0
+ */
 
 #[inline]
 pub const fn VK_MAKE_VERSION(variant: u8, major: u16, minor: u16, patch: u16) -> u32 {
