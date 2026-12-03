@@ -217,7 +217,7 @@ impl<'r, RenderPass: 'r + ?Sized + VkHandle<Handle = brvk::VkRenderPass>> core::
 }
 
 #[repr(i32)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum LoadOp {
     /// The previous contents of the image within the render area will be preserved.
     ///
@@ -248,7 +248,7 @@ pub enum LoadOp {
 ///
 /// Both items use the "Write" access
 #[repr(i32)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum StoreOp {
     /// The contents generated during the render pass and within the render area are written to memory.
     Store = brvk::VK_ATTACHMENT_STORE_OP_STORE,
