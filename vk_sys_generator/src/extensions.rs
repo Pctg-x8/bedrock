@@ -4,7 +4,6 @@ use crate::{
     rs_item::RustCodeEmitter,
     v1_1::{VK_KHR_DEVICE_GROUP, VK_KHR_EXTERNAL_MEMORY, VK_KHR_EXTERNAL_MEMORY_CAPABILITIES},
     v1_3::VK_KHR_FORMAT_FEATURE_FLAGS_2,
-    vk_ext_enum,
 };
 
 pub fn emit(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
@@ -26,8 +25,6 @@ pub const VK_EXT_VALIDATION_FLAGS: &Extension = &Extension::ext("validation_flag
 pub const VK_EXT_BLEND_OPERATION_ADVANCED: &Extension = &Extension::ext("blend_operation_advanced", 2, 149);
 const VK_EXT_ACQUIRE_DRM_DISPLAY: &Extension = &Extension::ext("acquire_drm_display", 1, 286);
 const VK_EXT_ACQUIRE_XLIB_DISPLAY: &Extension = &Extension::ext("acquire_xlib_display", 1, 90);
-const VK_NV_ACQUIRE_WINRT_DISPLAY: &Extension = &Extension::new("NV", "acquire_winrt_display", 1, 346);
-const VK_AMD_BUFFER_MARKER: &Extension = &Extension::new("AMD", "buffer_marker", 1, 180);
 const VK_EXT_LAYER_SETTINGS: &Extension = &Extension::ext("layer_settings", 2, 497);
 const VK_EXT_DESCRIPTOR_BUFFER: &Extension = &Extension::ext("descriptor_buffer", 1, 317);
 const VK_EXT_IMAGE_DRM_FORMAT_MODIFIER: &Extension = &Extension::ext("image_drm_format_modifier", 1, 159);
@@ -37,41 +34,69 @@ const VK_MVK_IOS_SURFACE: &Extension = &Extension::new("MVK", "ios_surface", 2, 
 const VK_EXT_DEPTH_RANGE_UNRESTRICTED: &Extension = &Extension::ext("depth_range_unrestricted", 1, 14);
 const VK_EXT_DIRECT_MODE_DISPLAY: &Extension = &Extension::ext("direct_mode_display", 1, 89);
 pub const VK_KHR_DISPLAY_SWAPCHAIN: &Extension = &Extension::khr("display_swapchain", 10, 4);
-const VK_AMD_DRAW_INDIRECT_COUNT: &Extension = &Extension::new("AMD", "draw_indirect_count", 1, 34);
 const VK_EXT_EXTERNAL_MEMORY_DMA_BUF: &Extension = &Extension::ext("external_memory_dma_buf", 1, 126);
 const VK_IMG_FILTER_CUBIC: &Extension = &Extension::new("IMG", "filter_cubic", 1, 16);
 const VK_IMG_FORMAT_PVRTC: &Extension = &Extension::new("IMG", "format_pvrtc", 1, 55);
-const VK_AMD_GCN_SHADER: &Extension = &Extension::new("AMD", "gcn_shader", 1, 26);
-const VK_NV_GEOMETRY_SHADER_PASSTHROUGH: &Extension = &Extension::new("NV", "geometry_shader_passthrough", 1, 96);
-const VK_NV_GLSL_SHADER: &Extension = &Extension::new("NV", "glsl_shader", 1, 13);
-const VK_AMD_GPU_SHADER_HALF_FLOAT: &Extension = &Extension::new("AMD", "gpu_shader_half_float", 1, 37);
-const VK_AMD_GPU_SHADER_INT16: &Extension = &Extension::new("AMD", "gpu_shader_int16", 1, 133);
-const VK_AMD_MIXED_ATTACHMENT_SAMPLES: &Extension = &Extension::new("AMD", "mixed_attachment_samples", 1, 137);
 const VK_NVX_MULTIVIEW_PER_VIEW_ATTRIBUTES: &Extension = &Extension::new("NVX", "multiview_per_view_attributes", 1, 98);
-const VK_AMD_NEGATIVE_VIEWPORT_HEIGHT: &Extension = &Extension::new("AMD", "negative_viewport_height", 1, 36);
 const VK_EXT_POST_DEPTH_COVERAGE: &Extension = &Extension::ext("post_depth_coverage", 1, 156);
 const VK_EXT_QUEUE_FAMILY_FOREIGN: &Extension = &Extension::ext("queue_family_foreign", 1, 127);
-const VK_NV_SAMPLE_MASK_OVERRIDE_COVERAGE: &Extension = &Extension::new("NV", "sample_mask_override_coverage", 1, 95);
-const VK_AMD_SHADER_BALLOT: &Extension = &Extension::new("AMD", "shader_ballot", 1, 38);
-const VK_AMD_SHADER_EXPLICIT_VERTEX_PARAMETER: &Extension =
-    &Extension::new("AMD", "shader_explicit_vertex_parameter", 1, 22);
-const VK_AMD_SHADER_FRAGMENT_MASK: &Extension = &Extension::new("AMD", "shader_fragment_mask", 1, 138);
-const VK_AMD_SHADER_IMAGE_LOAD_STORE_LOD: &Extension = &Extension::new("AMD", "shader_image_load_store_lod", 1, 47);
-const VK_AMD_SHADER_TRINARY_MINMAX: &Extension = &Extension::new("AMD", "shader_trinary_minmax", 1, 21);
 const VK_EXT_SWAPCHAIN_COLORSPACE: &Extension = &Extension::ext("swapchain_colorspace", 3, 105);
-const VK_NV_VIEWPORT_ARRAY2: &Extension = &Extension::new("NV", "viewport_array2", 1, 97);
 pub const VK_KHR_MAINTENANCE_7: &Extension = &Extension::khr("maintenance7", 1, 563);
 pub const VK_KHR_MAINTENANCE_8: &Extension = &Extension::khr("maintenance8", 1, 575);
 pub const VK_KHR_MAINTENANCE_9: &Extension = &Extension::khr("maintenance9", 1, 585);
 const VK_EXT_FULL_SCREEN_EXCLUSIVE: &Extension = &Extension::ext("full_screen_exclusive", 4, 256);
-const VK_AMD_SHADER_INFO: &Extension = &Extension::new("AMD", "shader_info", 1, 43);
 pub const VK_KHR_EXTERNAL_MEMORY_WIN32: &Extension = &Extension::khr("external_memory_win32", 1, 74);
 pub const VK_KHR_EXTERNAL_MEMORY_FD: &Extension = &Extension::khr("external_memory_fd", 1, 75);
 pub const VK_KHR_EXTERNAL_SEMAPHORE_WIN32: &Extension = &Extension::khr("external_semaphore_win32", 1, 79);
 pub const VK_KHR_EXTERNAL_SEMAPHORE_FD: &Extension = &Extension::khr("external_semaphore_fd", 1, 80);
 pub const VK_KHR_EXTERNAL_FENCE_WIN32: &Extension = &Extension::khr("external_fence_win32", 1, 115);
 pub const VK_KHR_EXTERNAL_FENCE_FD: &Extension = &Extension::khr("external_fence_fd", 1, 116);
+pub const VK_EXT_EXTERNAL_MEMORY_HOST: &Extension = &Extension::ext("external_memory_host", 1, 179);
 pub const VK_KHR_PORTABILITY_ENUMERATION: &Extension = &Extension::khr("portability_enumeration", 1, 395);
+pub const VK_EXT_VERTEX_ATTRIBUTE_DIVISOR: &Extension = &Extension::ext("vertex_attribute_divisor", 1, 191);
+pub const VK_EXT_SAMPLE_LOCATIONS: &Extension = &Extension::ext("sample_locations", 1, 144);
+pub const VK_EXT_GLOBAL_PRIORITY: &Extension = &Extension::ext("global_priority", 2, 175);
+pub const VK_EXT_HDR_METADATA: &Extension = &Extension::ext("hdr_metadata", 1, 106);
+pub const VK_EXT_DISPLAY_CONTROL: &Extension = &Extension::ext("display_control", 1, 92);
+pub const VK_GOOGLE_DISPLAY_TIMING: &Extension = &Extension::new("GOOGLE", "display_timing", 1, 93);
+pub const VK_KHR_SHARED_PRESENTABLE_IMAGE: &Extension = &Extension::khr("shared_presentable_image", 1, 112);
+pub const VK_NN_VI_SURFACE: &Extension = &Extension::new("NN", "vi_surface", 1, 63);
+pub const VK_EXT_DISPLAY_SURFACE_COUNTER: &Extension = &Extension::ext("display_surface_counter", 1, 91);
+pub const VK_EXT_DEBUG_MARKER: &Extension = &Extension::ext("debug_marker", 4, 23);
+pub const VK_EXT_CONSERVATIVE_RASTERIZATION: &Extension = &Extension::ext("conservative_rasterization", 1, 102);
+pub const VK_EXT_DISCARD_RECTANGLES: &Extension = &Extension::ext("discard_rectangles", 1, 100);
+pub const VK_KHR_INCREMENTAL_PRESENT: &Extension = &Extension::khr("incremental_present", 1, 85);
+
+// AMD extensions
+const VK_AMD_BUFFER_MARKER: &Extension = &Extension::new("AMD", "buffer_marker", 1, 180);
+const VK_AMD_DRAW_INDIRECT_COUNT: &Extension = &Extension::new("AMD", "draw_indirect_count", 1, 34);
+const VK_AMD_GCN_SHADER: &Extension = &Extension::new("AMD", "gcn_shader", 1, 26);
+const VK_AMD_GPU_SHADER_HALF_FLOAT: &Extension = &Extension::new("AMD", "gpu_shader_half_float", 1, 37);
+const VK_AMD_GPU_SHADER_INT16: &Extension = &Extension::new("AMD", "gpu_shader_int16", 1, 133);
+const VK_AMD_MIXED_ATTACHMENT_SAMPLES: &Extension = &Extension::new("AMD", "mixed_attachment_samples", 1, 137);
+const VK_AMD_NEGATIVE_VIEWPORT_HEIGHT: &Extension = &Extension::new("AMD", "negative_viewport_height", 1, 36);
+const VK_AMD_SHADER_BALLOT: &Extension = &Extension::new("AMD", "shader_ballot", 1, 38);
+const VK_AMD_SHADER_EXPLICIT_VERTEX_PARAMETER: &Extension =
+    &Extension::new("AMD", "shader_explicit_vertex_parameter", 1, 22);
+const VK_AMD_SHADER_FRAGMENT_MASK: &Extension = &Extension::new("AMD", "shader_fragment_mask", 1, 138);
+const VK_AMD_SHADER_IMAGE_LOAD_STORE_LOD: &Extension = &Extension::new("AMD", "shader_image_load_store_lod", 1, 47);
+const VK_AMD_SHADER_TRINARY_MINMAX: &Extension = &Extension::new("AMD", "shader_trinary_minmax", 1, 21);
+const VK_AMD_SHADER_INFO: &Extension = &Extension::new("AMD", "shader_info", 1, 43);
+const VK_AMD_RASTERIZATION_ORDER: &Extension = &Extension::new("AMD", "rasterization_order", 1, 19);
+const VK_AMD_TEXTURE_GATHER_BIAS_LOD: &Extension = &Extension::new("AMD", "texture_gather_bias_lod", 1, 42);
+
+// NV extensions
+pub const VK_NV_ACQUIRE_WINRT_DISPLAY: &Extension = &Extension::new("NV", "acquire_winrt_display", 1, 346);
+pub const VK_NV_GEOMETRY_SHADER_PASSTHROUGH: &Extension = &Extension::new("NV", "geometry_shader_passthrough", 1, 96);
+pub const VK_NV_GLSL_SHADER: &Extension = &Extension::new("NV", "glsl_shader", 1, 13);
+pub const VK_NV_SAMPLE_MASK_OVERRIDE_COVERAGE: &Extension =
+    &Extension::new("NV", "sample_mask_override_coverage", 1, 95);
+pub const VK_NV_VIEWPORT_ARRAY2: &Extension = &Extension::new("NV", "viewport_array2", 1, 97);
+pub const VK_NV_VIEWPORT_SWIZZLE: &Extension = &Extension::new("NV", "viewport_swizzle", 1, 99);
+pub const VK_NV_FRAGMENT_COVERAGE_TO_COLOR: &Extension = &Extension::new("NV", "fragment_coverage_to_color", 1, 150);
+pub const VK_NV_FRAMEBUFFER_MIXED_SAMPLES: &Extension = &Extension::new("NV", "framebuffer_mixed_samples", 1, 153);
+pub const VK_NV_CLIP_SPACE_W_SCALING: &Extension = &Extension::new("NV", "clip_space_w_scaling", 1, 88);
+pub const VK_NV_FILL_RECTANGLE: &Extension = &Extension::new("NV", "fill_rectangle", 1, 154);
 
 pub const VK_KHR_SURFACE: &Extension = &Extension::khr("surface", 25, 1);
 const COMPOSITE_ALPHA_FLAGS: &BitmaskType =
@@ -2015,1395 +2040,956 @@ pub const ELEMENTS: &[Element] = &[
     .extension(VK_EXT_DESCRIPTOR_BUFFER)
     .into_element(),
     // VK_EXT_external_memory_host
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_external_memory_host", 1)),
+    VK_EXT_EXTERNAL_MEMORY_HOST.header_constants().into_element(),
     Bitmask::extending(
         "ExternalMemoryHandleTypeFlagBits",
         "EXTERNAL_MEMORY_HANDLE_TYPE",
         &[
-            Bitmask::entry("HOST_ALLOCATION", 7).extension_old("EXT", "external_memory_host"),
-            Bitmask::entry("HOST_MAPPED_FOREIGN_MEMORY", 8).extension_old("EXT", "external_memory_host"),
+            Bitmask::entry("HOST_ALLOCATION", 7).extension(VK_EXT_EXTERNAL_MEMORY_HOST),
+            Bitmask::entry("HOST_MAPPED_FOREIGN_MEMORY", 8).extension(VK_EXT_EXTERNAL_MEMORY_HOST),
         ],
     )
     .extension(VK_KHR_EXTERNAL_MEMORY)
     .into_element(),
-    Element::Struct(
-        Struct::typed(
-            "ImportMemoryHostPointerInfo",
-            "IMPORT_MEMORY_HOST_POINTER_INFO",
-            vk_ext_enum(179, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("handleType", "VkExternalMemoryHandleTypeFlagsKHR"),
-                Struct::member("pHostPointer", "*mut core::ffi::c_void"),
-            ],
-        )
-        .extensions_old(&[("EXT", "external_memory_host")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "MemoryHostPointerProperties",
-            "MEMORY_HOST_POINTER_PROPERTIES",
-            vk_ext_enum(179, 1) as _,
-            StructUsage::Sink,
-            &[Struct::member("memoryTypeBits", "u32")],
-        )
-        .extensions_old(&[("EXT", "external_memory_host")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PhysicalDeviceExternalMemoryHostProperties",
-            "PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES",
-            vk_ext_enum(179, 2) as _,
-            StructUsage::Sink,
-            &[Struct::member("minImportedHostPointerAlignment", "VkDeviceSize")],
-        )
-        .extensions_old(&[("EXT", "external_memory_host")]),
-    ),
-    Element::Command(
-        Command::new(
-            "GetMemoryHostPointerProperties",
-            &[
-                ("device", "VkDevice"),
-                ("handleType", "VkExternalMemoryHandleTypeFlagsKHR"),
-                ("pHostPointer", "*const core::ffi::c_void"),
-                ("pMemoryHostPointerProperties", "*mut VkMemoryHostPointerPropertiesEXT"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "external_memory_host"),
-    ),
+    Struct::typed(
+        "ImportMemoryHostPointerInfo",
+        "IMPORT_MEMORY_HOST_POINTER_INFO",
+        VK_EXT_EXTERNAL_MEMORY_HOST.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("handleType", "VkExternalMemoryHandleTypeFlagsKHR"),
+            Struct::member("pHostPointer", "*mut core::ffi::c_void"),
+        ],
+    )
+    .extensions(&[VK_EXT_EXTERNAL_MEMORY_HOST])
+    .into_element(),
+    Struct::typed(
+        "MemoryHostPointerProperties",
+        "MEMORY_HOST_POINTER_PROPERTIES",
+        VK_EXT_EXTERNAL_MEMORY_HOST.ext_enum(1) as _,
+        StructUsage::Sink,
+        &[Struct::member("memoryTypeBits", "u32")],
+    )
+    .extensions(&[VK_EXT_EXTERNAL_MEMORY_HOST])
+    .into_element(),
+    Struct::typed(
+        "PhysicalDeviceExternalMemoryHostProperties",
+        "PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES",
+        VK_EXT_EXTERNAL_MEMORY_HOST.ext_enum(2) as _,
+        StructUsage::Sink,
+        &[Struct::member("minImportedHostPointerAlignment", "VkDeviceSize")],
+    )
+    .extensions(&[VK_EXT_EXTERNAL_MEMORY_HOST])
+    .into_element(),
+    Command::new(
+        "GetMemoryHostPointerProperties",
+        &[
+            ("device", "VkDevice"),
+            ("handleType", "VkExternalMemoryHandleTypeFlagsKHR"),
+            ("pHostPointer", "*const core::ffi::c_void"),
+            ("pMemoryHostPointerProperties", "*mut VkMemoryHostPointerPropertiesEXT"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_EXTERNAL_MEMORY_HOST)
+    .into_element(),
     // VK_EXT_vertex_attribute_divisor
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_vertex_attribute_divisor", 1)),
-    Element::Struct(
-        Struct::typed(
-            "PhysicalDeviceVertexAttributeDivisorProperties",
-            "PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES",
-            vk_ext_enum(191, 0) as _,
-            StructUsage::Sink,
-            &[Struct::member("maxVertexAttribDivisor", "u32")],
-        )
-        .extensions_old(&[("EXT", "vertex_attribute_divisor")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "VertexInputBindingDivisorDescription",
-            &[Struct::member("binding", "u32"), Struct::member("divisor", "u32")],
-        )
-        .extensions_old(&[("EXT", "vertex_attribute_divisor")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineVertexInputDivisorStateCreateInfo",
-            "PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO",
-            vk_ext_enum(191, 1) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("vertexBindingDivisorCount", "u32"),
-                Struct::member(
-                    "pVertexBindingDivisors",
-                    "*const VkVertexInputBindingDivisorDescriptionEXT",
-                ),
-            ],
-        )
-        .extensions_old(&[("EXT", "vertex_attribute_divisor")]),
-    ),
+    VK_EXT_VERTEX_ATTRIBUTE_DIVISOR.header_constants().into_element(),
+    Struct::typed(
+        "PhysicalDeviceVertexAttributeDivisorProperties",
+        "PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES",
+        VK_EXT_VERTEX_ATTRIBUTE_DIVISOR.ext_enum(0) as _,
+        StructUsage::Sink,
+        &[Struct::member("maxVertexAttribDivisor", "u32")],
+    )
+    .extensions(&[VK_EXT_VERTEX_ATTRIBUTE_DIVISOR])
+    .into_element(),
+    Struct::new(
+        "VertexInputBindingDivisorDescription",
+        &[Struct::member("binding", "u32"), Struct::member("divisor", "u32")],
+    )
+    .extensions(&[VK_EXT_VERTEX_ATTRIBUTE_DIVISOR])
+    .into_element(),
+    Struct::typed(
+        "PipelineVertexInputDivisorStateCreateInfo",
+        "PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO",
+        VK_EXT_VERTEX_ATTRIBUTE_DIVISOR.ext_enum(1) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("vertexBindingDivisorCount", "u32"),
+            Struct::member(
+                "pVertexBindingDivisors",
+                "*const VkVertexInputBindingDivisorDescriptionEXT",
+            ),
+        ],
+    )
+    .extensions(&[VK_EXT_VERTEX_ATTRIBUTE_DIVISOR])
+    .into_element(),
     // VK_EXT_sample_locations
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_sample_locations", 1)),
-    Element::Bitmask(Bitmask::extending(
+    VK_EXT_SAMPLE_LOCATIONS.header_constants().into_element(),
+    Bitmask::extending(
         "ImageCreateFlagBits",
         "IMAGE_CREATE",
-        &[Bitmask::entry("SAMPLE_LOCATIONS_COMPATIBLE_DEPTH", 12).extension_old("EXT", "sample_locations")],
-    )),
-    Element::Struct(
-        Struct::new(
-            "SampleLocation",
-            &[
-                Struct::member("x", "core::ffi::c_float"),
-                Struct::member("y", "core::ffi::c_float"),
-            ],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "SampleLocationsInfo",
-            "SAMPLE_LOCATIONS_INFO",
-            vk_ext_enum(144, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("sampleLocationsPerPixel", "VkSampleCountFlags"),
-                Struct::member("sampleLocationGridSize", "VkExtent2D"),
-                Struct::member("sampleLocationsCount", "u32"),
-                Struct::member("pSampleLocations", "*const VkSampleLocationEXT"),
-            ],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "AttachmentSampleLocations",
-            &[
-                Struct::member("attachmentIndex", "u32"),
-                Struct::member("sampleLocationsInfo", "VkSampleLocationsInfoEXT"),
-            ],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "SubpassSampleLocations",
-            &[
-                Struct::member("subpassIndex", "u32"),
-                Struct::member("sampleLocationsInfo", "VkSampleLocationsInfoEXT"),
-            ],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "RenderPassSampleLocationsBeginInfo",
-            "RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO",
-            vk_ext_enum(144, 1) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("attachmentInitialSampleLocationsCount", "u32"),
-                Struct::member(
-                    "pAttachmentInitialSampleLocations",
-                    "*const VkAttachmentSampleLocationsEXT",
-                ),
-                Struct::member("postSubpassSampleLocationsCount", "u32"),
-                Struct::member("pPostSubpassSampleLocations", "*const VkSubpassSampleLocationsEXT"),
-            ],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineSampleLocationsStateCreateInfo",
-            "PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO",
-            vk_ext_enum(144, 2) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("sampleLocationsEnable", TY_VK_BOOL),
-                Struct::member("sampleLocationsInfo", "VkSampleLocationsInfoEXT"),
-            ],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PhysicalDeviceSampleLocationsProperties",
-            "PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES",
-            vk_ext_enum(144, 3) as _,
-            StructUsage::Sink,
-            &[
-                Struct::member("sampleLocationSampleCounts", "VkSampleCountFlags"),
-                Struct::member("maxSampleLocationGridSize", "VkExtent2D"),
-                Struct::member("sampleLocationCoordinateRange", "[core::ffi::c_float; 2]"),
-                Struct::member("sampleLocationSubpixelBits", "u32"),
-                Struct::member("variableSampleLocations", TY_VK_BOOL),
-            ],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "MultisampleProperties",
-            "MULTISAMPLE_PROPERTIES",
-            vk_ext_enum(144, 4) as _,
-            StructUsage::Sink,
-            &[Struct::member("maxSampleLocationGridSize", "VkExtent2D")],
-        )
-        .extensions_old(&[ex_ext("sample_locations")]),
-    ),
-    Element::Command(
-        Command::inst(
-            "SetSampleLocations",
-            &[("pSampleLocationsInfo", "*const VkSampleLocationsInfoEXT")],
-        )
-        .extension_old("EXT", "sample_locations"),
-    ),
-    Element::Command(
-        Command::new(
-            "GetPhysicalDeviceMultisampleProperties",
-            &[
-                ("physicalDevice", "VkPhysicalDevice"),
-                ("samples", "VkSampleCountFlags"),
-                ("pMultisampleProperties", "*mut VkMultisamplePropertiesEXT"),
-            ],
-        )
-        .extension_old("EXT", "sample_locations"),
-    ),
+        &[Bitmask::entry("SAMPLE_LOCATIONS_COMPATIBLE_DEPTH", 12).extension(VK_EXT_SAMPLE_LOCATIONS)],
+    )
+    .into_element(),
+    Struct::new(
+        "SampleLocation",
+        &[
+            Struct::member("x", "core::ffi::c_float"),
+            Struct::member("y", "core::ffi::c_float"),
+        ],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Struct::typed(
+        "SampleLocationsInfo",
+        "SAMPLE_LOCATIONS_INFO",
+        VK_EXT_SAMPLE_LOCATIONS.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("sampleLocationsPerPixel", "VkSampleCountFlags"),
+            Struct::member("sampleLocationGridSize", "VkExtent2D"),
+            Struct::member("sampleLocationsCount", "u32"),
+            Struct::member("pSampleLocations", "*const VkSampleLocationEXT"),
+        ],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Struct::new(
+        "AttachmentSampleLocations",
+        &[
+            Struct::member("attachmentIndex", "u32"),
+            Struct::member("sampleLocationsInfo", "VkSampleLocationsInfoEXT"),
+        ],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Struct::new(
+        "SubpassSampleLocations",
+        &[
+            Struct::member("subpassIndex", "u32"),
+            Struct::member("sampleLocationsInfo", "VkSampleLocationsInfoEXT"),
+        ],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Struct::typed(
+        "RenderPassSampleLocationsBeginInfo",
+        "RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO",
+        VK_EXT_SAMPLE_LOCATIONS.ext_enum(1) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("attachmentInitialSampleLocationsCount", "u32"),
+            Struct::member(
+                "pAttachmentInitialSampleLocations",
+                "*const VkAttachmentSampleLocationsEXT",
+            ),
+            Struct::member("postSubpassSampleLocationsCount", "u32"),
+            Struct::member("pPostSubpassSampleLocations", "*const VkSubpassSampleLocationsEXT"),
+        ],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Struct::typed(
+        "PipelineSampleLocationsStateCreateInfo",
+        "PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO",
+        VK_EXT_SAMPLE_LOCATIONS.ext_enum(2) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("sampleLocationsEnable", TY_VK_BOOL),
+            Struct::member("sampleLocationsInfo", "VkSampleLocationsInfoEXT"),
+        ],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Struct::typed(
+        "PhysicalDeviceSampleLocationsProperties",
+        "PHYSICAL_DEVICE_SAMPLE_LOCATIONS_PROPERTIES",
+        VK_EXT_SAMPLE_LOCATIONS.ext_enum(3) as _,
+        StructUsage::Sink,
+        &[
+            Struct::member("sampleLocationSampleCounts", "VkSampleCountFlags"),
+            Struct::member("maxSampleLocationGridSize", "VkExtent2D"),
+            Struct::member("sampleLocationCoordinateRange", "[core::ffi::c_float; 2]"),
+            Struct::member("sampleLocationSubpixelBits", "u32"),
+            Struct::member("variableSampleLocations", TY_VK_BOOL),
+        ],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Struct::typed(
+        "MultisampleProperties",
+        "MULTISAMPLE_PROPERTIES",
+        VK_EXT_SAMPLE_LOCATIONS.ext_enum(4) as _,
+        StructUsage::Sink,
+        &[Struct::member("maxSampleLocationGridSize", "VkExtent2D")],
+    )
+    .extensions(&[VK_EXT_SAMPLE_LOCATIONS])
+    .into_element(),
+    Command::inst(
+        "SetSampleLocations",
+        &[("pSampleLocationsInfo", "*const VkSampleLocationsInfoEXT")],
+    )
+    .extension(VK_EXT_SAMPLE_LOCATIONS)
+    .into_element(),
+    Command::new(
+        "GetPhysicalDeviceMultisampleProperties",
+        &[
+            ("physicalDevice", "VkPhysicalDevice"),
+            ("samples", "VkSampleCountFlags"),
+            ("pMultisampleProperties", "*mut VkMultisamplePropertiesEXT"),
+        ],
+    )
+    .extension(VK_EXT_SAMPLE_LOCATIONS)
+    .into_element(),
     // VK_NV_fragment_coverage_to_color
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_NV_fragment_coverage_to_color", 1)),
-    Element::Bitmask(
-        Bitmask::new(
-            "PipelineCoverageToColorStateCreateFlags",
-            "PipelineCoverageToColorStateCreateFlagBits",
-            "PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE",
-            &[],
-        )
-        .extension_old("NV", "fragment_coverage_to_color"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineCoverageToColorStateCreateInfo",
-            "PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO",
-            vk_ext_enum(150, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("flags", "VkPipelineCoverageToColorStateCreateFlagsNV"),
-                Struct::member("coverageToColorEnable", TY_VK_BOOL),
-                Struct::member("coverageToColorLocation", "u32"),
-            ],
-        )
-        .extensions_old(&[("NV", "fragment_coverage_to_color")]),
-    ),
+    VK_NV_FRAGMENT_COVERAGE_TO_COLOR.header_constants().into_element(),
+    Bitmask::new(
+        "PipelineCoverageToColorStateCreateFlags",
+        "PipelineCoverageToColorStateCreateFlagBits",
+        "PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE",
+        &[],
+    )
+    .extension(VK_NV_FRAGMENT_COVERAGE_TO_COLOR)
+    .into_element(),
+    Struct::typed(
+        "PipelineCoverageToColorStateCreateInfo",
+        "PIPELINE_COVERAGE_TO_COLOR_STATE_CREATE_INFO",
+        VK_NV_FRAGMENT_COVERAGE_TO_COLOR.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("flags", "VkPipelineCoverageToColorStateCreateFlagsNV"),
+            Struct::member("coverageToColorEnable", TY_VK_BOOL),
+            Struct::member("coverageToColorLocation", "u32"),
+        ],
+    )
+    .extensions(&[VK_NV_FRAGMENT_COVERAGE_TO_COLOR])
+    .into_element(),
     // VK_NV_framebuffer_mixed_samples
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_NV_framebuffer_mixed_samples", 1)),
-    Element::Enum(
-        Enum::new(
-            "CoverageModulationMode",
-            "COVERAGE_MODULATION_MODE",
-            &[
-                Enum::member("NONE", 0).extension_old("NV", "framebuffer_mixed_samples"),
-                Enum::member("RGB", 1).extension_old("NV", "framebuffer_mixed_samples"),
-                Enum::member("ALPHA", 2).extension_old("NV", "framebuffer_mixed_samples"),
-                Enum::member("RGBA", 3).extension_old("NV", "framebuffer_mixed_samples"),
-            ],
-        )
-        .extension_old("NV", "framebuffer_mixed_samples"),
-    ),
-    Element::Bitmask(
-        Bitmask::new(
-            "PipelineCoverageModulationStateCreateFlags",
-            "PipelineCoverageModulationStateCreateFlagBits",
-            "PIPELINE_COVERAGE_MODULATION_STATE_CREATE",
-            &[],
-        )
-        .extension_old("NV", "framebuffer_mixed_samples"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineCoverageModulationStateCreateInfo",
-            "PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO",
-            vk_ext_enum(153, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("flags", "VkPipelineCoverageModulationStateCreateFlagsNV"),
-                Struct::member("coverageModulationMode", "VkCoverageModulationModeNV"),
-                Struct::member("coverageModulationTableEnable", TY_VK_BOOL),
-                Struct::member("coverageModulationTableCount", "u32"),
-                Struct::member("pCoverageModulationTable", "*const core::ffi::c_float"),
-            ],
-        )
-        .extensions_old(&[("NV", "framebuffer_mixed_samples")]),
-    ),
+    VK_NV_FRAMEBUFFER_MIXED_SAMPLES.header_constants().into_element(),
+    Enum::new(
+        "CoverageModulationMode",
+        "COVERAGE_MODULATION_MODE",
+        &[
+            Enum::member("NONE", 0),
+            Enum::member("RGB", 1),
+            Enum::member("ALPHA", 2),
+            Enum::member("RGBA", 3),
+        ],
+    )
+    .extension(VK_NV_FRAMEBUFFER_MIXED_SAMPLES)
+    .into_element(),
+    Bitmask::new(
+        "PipelineCoverageModulationStateCreateFlags",
+        "PipelineCoverageModulationStateCreateFlagBits",
+        "PIPELINE_COVERAGE_MODULATION_STATE_CREATE",
+        &[],
+    )
+    .extension(VK_NV_FRAMEBUFFER_MIXED_SAMPLES)
+    .into_element(),
+    Struct::typed(
+        "PipelineCoverageModulationStateCreateInfo",
+        "PIPELINE_COVERAGE_MODULATION_STATE_CREATE_INFO",
+        VK_NV_FRAMEBUFFER_MIXED_SAMPLES.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("flags", "VkPipelineCoverageModulationStateCreateFlagsNV"),
+            Struct::member("coverageModulationMode", "VkCoverageModulationModeNV"),
+            Struct::member("coverageModulationTableEnable", TY_VK_BOOL),
+            Struct::member("coverageModulationTableCount", "u32"),
+            Struct::member("pCoverageModulationTable", "*const core::ffi::c_float"),
+        ],
+    )
+    .extensions(&[VK_NV_FRAMEBUFFER_MIXED_SAMPLES])
+    .into_element(),
     // VK_EXT_global_priority
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_global_priority", 2)),
-    Element::Enum(
-        Enum::new(
-            "QueueGlobalPriority",
-            "QUEUE_GLOBAL_PRIORITY",
-            &[
-                Enum::member("LOW", 128).extension_old("EXT", "global_priority"),
-                Enum::member("MEDIUM", 256).extension_old("EXT", "global_priority"),
-                Enum::member("HIGH", 512).extension_old("EXT", "global_priority"),
-                Enum::member("REALTIME", 1024).extension_old("EXT", "global_priority"),
-            ],
-        )
-        .extension_old("EXT", "global_priority"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "DeviceQueueGlobalPriorityCreateInfo",
-            "DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO",
-            vk_ext_enum(175, 0) as _,
-            StructUsage::Source,
-            &[Struct::member("globalPriority", "VkQueueGlobalPriorityEXT")],
-        )
-        .extensions_old(&[ex_ext("global_priority")]),
-    ),
+    VK_EXT_GLOBAL_PRIORITY.header_constants().into_element(),
+    Enum::new(
+        "QueueGlobalPriority",
+        "QUEUE_GLOBAL_PRIORITY",
+        &[
+            Enum::member("LOW", 128),
+            Enum::member("MEDIUM", 256),
+            Enum::member("HIGH", 512),
+            Enum::member("REALTIME", 1024),
+        ],
+    )
+    .extension(VK_EXT_GLOBAL_PRIORITY)
+    .into_element(),
+    Struct::typed(
+        "DeviceQueueGlobalPriorityCreateInfo",
+        "DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO",
+        VK_EXT_GLOBAL_PRIORITY.ext_enum(0) as _,
+        StructUsage::Source,
+        &[Struct::member("globalPriority", "VkQueueGlobalPriorityEXT")],
+    )
+    .extensions(&[VK_EXT_GLOBAL_PRIORITY])
+    .into_element(),
     // VK_NV_viewport_swizzle
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_NV_viewport_swizzle", 1)),
-    Element::Enum(
-        Enum::new(
-            "ViewportCoordinateSwizzle",
-            "VIEWPORT_COORDINATE_SWIZZLE",
-            &[
-                Enum::member("POSITIVE_X", 0).extension_old("NV", "viewport_swizzle"),
-                Enum::member("NEGATIVE_X", 1).extension_old("NV", "viewport_swizzle"),
-                Enum::member("POSITIVE_Y", 2).extension_old("NV", "viewport_swizzle"),
-                Enum::member("NEGATIVE_Y", 3).extension_old("NV", "viewport_swizzle"),
-                Enum::member("POSITIVE_Z", 4).extension_old("NV", "viewport_swizzle"),
-                Enum::member("NEGATIVE_Z", 5).extension_old("NV", "viewport_swizzle"),
-                Enum::member("POSITIVE_W", 6).extension_old("NV", "viewport_swizzle"),
-                Enum::member("NEGATIVE_W", 7).extension_old("NV", "viewport_swizzle"),
-            ],
-        )
-        .extension_old("NV", "viewport_swizzle"),
-    ),
-    Element::Bitmask(
-        Bitmask::new(
-            "PipelineViewportSwizzleStateCreateFlags",
-            "PipelineViewportSwizzleStateCreateFlagBits",
-            "PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE",
-            &[],
-        )
-        .extension_old("NV", "viewport_swizzle"),
-    ),
-    Element::Struct(
-        Struct::new(
-            "ViewportSwizzle",
-            &[
-                Struct::member("x", "VkViewportCoordinateSwizzleNV"),
-                Struct::member("y", "VkViewportCoordinateSwizzleNV"),
-                Struct::member("z", "VkViewportCoordinateSwizzleNV"),
-                Struct::member("w", "VkViewportCoordinateSwizzleNV"),
-            ],
-        )
-        .extensions_old(&[("NV", "viewport_swizzle")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineViewportSwizzleStateCreateInfo",
-            "PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO",
-            vk_ext_enum(99, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("viewportCount", "u32"),
-                Struct::member("pViewportSwizzles", "*const VkViewportSwizzleNV"),
-            ],
-        )
-        .extensions_old(&[("NV", "viewport_swizzle")]),
-    ),
+    VK_NV_VIEWPORT_SWIZZLE.header_constants().into_element(),
+    Enum::new(
+        "ViewportCoordinateSwizzle",
+        "VIEWPORT_COORDINATE_SWIZZLE",
+        &[
+            Enum::member("POSITIVE_X", 0),
+            Enum::member("NEGATIVE_X", 1),
+            Enum::member("POSITIVE_Y", 2),
+            Enum::member("NEGATIVE_Y", 3),
+            Enum::member("POSITIVE_Z", 4),
+            Enum::member("NEGATIVE_Z", 5),
+            Enum::member("POSITIVE_W", 6),
+            Enum::member("NEGATIVE_W", 7),
+        ],
+    )
+    .extension(VK_NV_VIEWPORT_SWIZZLE)
+    .into_element(),
+    Bitmask::new(
+        "PipelineViewportSwizzleStateCreateFlags",
+        "PipelineViewportSwizzleStateCreateFlagBits",
+        "PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE",
+        &[],
+    )
+    .extension(VK_NV_VIEWPORT_SWIZZLE)
+    .into_element(),
+    Struct::new(
+        "ViewportSwizzle",
+        &[
+            Struct::member("x", "VkViewportCoordinateSwizzleNV"),
+            Struct::member("y", "VkViewportCoordinateSwizzleNV"),
+            Struct::member("z", "VkViewportCoordinateSwizzleNV"),
+            Struct::member("w", "VkViewportCoordinateSwizzleNV"),
+        ],
+    )
+    .extensions(&[VK_NV_VIEWPORT_SWIZZLE])
+    .into_element(),
+    Struct::typed(
+        "PipelineViewportSwizzleStateCreateInfo",
+        "PIPELINE_VIEWPORT_SWIZZLE_STATE_CREATE_INFO",
+        VK_NV_VIEWPORT_SWIZZLE.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("viewportCount", "u32"),
+            Struct::member("pViewportSwizzles", "*const VkViewportSwizzleNV"),
+        ],
+    )
+    .extensions(&[VK_NV_VIEWPORT_SWIZZLE])
+    .into_element(),
     // VK_EXT_hdr_metadata
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_hdr_metadata", 1)),
-    Element::Struct(
-        Struct::new(
-            "XYColor",
-            &[
-                Struct::member("x", "core::ffi::c_float"),
-                Struct::member("y", "core::ffi::c_float"),
-            ],
-        )
-        .extensions_old(&[ex_ext("hdr_metadata")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "HdrMetadata",
-            "HDR_METADATA",
-            vk_ext_enum(106, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("displayPrimaryRed", "VkXYColorEXT"),
-                Struct::member("displayPrimaryGreen", "VkXYColorEXT"),
-                Struct::member("displayPrimaryBlue", "VkXYColorEXT"),
-                Struct::member("whitePoint", "VkXYColorEXT"),
-                Struct::member("maxLuminance", "core::ffi::c_float"),
-                Struct::member("minLuminance", "core::ffi::c_float"),
-                Struct::member("maxContentLightLevel", "core::ffi::c_float"),
-                Struct::member("maxFrameAverageLightLevel", "core::ffi::c_float"),
-            ],
-        )
-        .extensions_old(&[ex_ext("hdr_metadata")]),
-    ),
+    VK_EXT_HDR_METADATA.header_constants().into_element(),
+    Struct::new(
+        "XYColor",
+        &[
+            Struct::member("x", "core::ffi::c_float"),
+            Struct::member("y", "core::ffi::c_float"),
+        ],
+    )
+    .extensions(&[VK_EXT_HDR_METADATA])
+    .into_element(),
+    Struct::typed(
+        "HdrMetadata",
+        "HDR_METADATA",
+        VK_EXT_HDR_METADATA.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("displayPrimaryRed", "VkXYColorEXT"),
+            Struct::member("displayPrimaryGreen", "VkXYColorEXT"),
+            Struct::member("displayPrimaryBlue", "VkXYColorEXT"),
+            Struct::member("whitePoint", "VkXYColorEXT"),
+            Struct::member("maxLuminance", "core::ffi::c_float"),
+            Struct::member("minLuminance", "core::ffi::c_float"),
+            Struct::member("maxContentLightLevel", "core::ffi::c_float"),
+            Struct::member("maxFrameAverageLightLevel", "core::ffi::c_float"),
+        ],
+    )
+    .extensions(&[VK_EXT_HDR_METADATA])
+    .into_element(),
     // VK_EXT_display_control
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_display_control", 1)),
-    Element::Enum(
-        Enum::new(
-            "DisplayPowerState",
-            "DISPLAY_POWER_STATE",
-            &[
-                Enum::member("OFF", 0).extension_old("EXT", "display_control"),
-                Enum::member("SUSPEND", 1).extension_old("EXT", "display_control"),
-                Enum::member("ON", 2).extension_old("EXT", "display_control"),
-            ],
-        )
-        .extension_old("EXT", "display_control"),
-    ),
-    Element::Enum(
-        Enum::new(
-            "DeviceEventType",
-            "DEVICE_EVENT_TYPE",
-            &[Enum::member("DISPLAY_HOTPLUG", 0).extension_old("EXT", "display_control")],
-        )
-        .extension_old("EXT", "display_control"),
-    ),
-    Element::Enum(
-        Enum::new(
-            "DisplayEventType",
-            "DISPLAY_EVENT_TYPE",
-            &[Enum::member("FIRST_PIXEL_OUT", 0).extension_old("EXT", "display_control")],
-        )
-        .extension_old("EXT", "display_control"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "DisplayPowerInfo",
-            "DISPLAY_POWER_INFO",
-            vk_ext_enum(92, 0) as _,
-            StructUsage::Source,
-            &[Struct::member("powerState", "VkDisplayPowerStateEXT")],
-        )
-        .extensions_old(&[ex_ext("display_control")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "DeviceEventInfo",
-            "DEVICE_EVENT_INFO",
-            vk_ext_enum(92, 1) as _,
-            StructUsage::Source,
-            &[Struct::member("deviceEvent", "VkDeviceEventTypeEXT")],
-        )
-        .extensions_old(&[ex_ext("display_control")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "DisplayEventInfo",
-            "DISPLAY_EVENT_INFO",
-            vk_ext_enum(92, 2) as _,
-            StructUsage::Source,
-            &[Struct::member("displayEVent", "VkDisplayEventTypeEXT")],
-        )
-        .extensions_old(&[ex_ext("display_control")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "SwapchainCounterCreateInfo",
-            "SWAPCHAIN_COUNTER_CREATE_INFO",
-            vk_ext_enum(92, 3) as _,
-            StructUsage::Source,
-            &[Struct::member("surfaceCounters", "VkSurfaceCounterFlagsEXT")],
-        )
-        .extensions_old(&[ex_ext("display_control")]),
-    ),
-    Element::Command(
-        Command::new(
-            "DisplayPowerControl",
-            &[
-                ("device", "VkDevice"),
-                ("display", "VkDisplayKHR"),
-                ("pDisplayPowerInfo", "*const VkDisplayPowerInfoEXT"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "display_control"),
-    ),
-    Element::Command(
-        Command::new(
-            "RegisterDeviceEvent",
-            &[
-                ("device", "VkDevice"),
-                ("pDeviceEventInfo", "*const VkDeviceEventInfoEXT"),
-                ("pAllocator", "*const VkAllocationCallbacks"),
-                ("pFence", "*mut VkFence"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "display_control"),
-    ),
-    Element::Command(
-        Command::new(
-            "RegisterDisplayEvent",
-            &[
-                ("device", "VkDevice"),
-                ("pDisplayEventInfo", "*const VkDisplayEventInfoEXT"),
-                ("pAllocator", "*const VkAllocationCallbacks"),
-                ("pFence", "*mut VkFence"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "display_control"),
-    ),
-    Element::Command(
-        Command::new(
-            "GetSwapchainCounter",
-            &[
-                ("device", "VkDevice"),
-                ("swapchain", "VkSwapchainKHR"),
-                ("counter", "VkSurfaceCounterFlagsEXT"),
-                ("pCounterValue", "*mut u64"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "display_control"),
-    ),
+    VK_EXT_DISPLAY_CONTROL.header_constants().into_element(),
+    Enum::new(
+        "DisplayPowerState",
+        "DISPLAY_POWER_STATE",
+        &[
+            Enum::member("OFF", 0),
+            Enum::member("SUSPEND", 1),
+            Enum::member("ON", 2),
+        ],
+    )
+    .extension(VK_EXT_DISPLAY_CONTROL)
+    .into_element(),
+    Enum::new(
+        "DeviceEventType",
+        "DEVICE_EVENT_TYPE",
+        &[Enum::member("DISPLAY_HOTPLUG", 0)],
+    )
+    .extension(VK_EXT_DISPLAY_CONTROL)
+    .into_element(),
+    Enum::new(
+        "DisplayEventType",
+        "DISPLAY_EVENT_TYPE",
+        &[Enum::member("FIRST_PIXEL_OUT", 0)],
+    )
+    .extension(VK_EXT_DISPLAY_CONTROL)
+    .into_element(),
+    Struct::typed(
+        "DisplayPowerInfo",
+        "DISPLAY_POWER_INFO",
+        VK_EXT_DISPLAY_CONTROL.ext_enum(0) as _,
+        StructUsage::Source,
+        &[Struct::member("powerState", "VkDisplayPowerStateEXT")],
+    )
+    .extensions(&[VK_EXT_DISPLAY_CONTROL])
+    .into_element(),
+    Struct::typed(
+        "DeviceEventInfo",
+        "DEVICE_EVENT_INFO",
+        VK_EXT_DISPLAY_CONTROL.ext_enum(1) as _,
+        StructUsage::Source,
+        &[Struct::member("deviceEvent", "VkDeviceEventTypeEXT")],
+    )
+    .extensions(&[VK_EXT_DISPLAY_CONTROL])
+    .into_element(),
+    Struct::typed(
+        "DisplayEventInfo",
+        "DISPLAY_EVENT_INFO",
+        VK_EXT_DISPLAY_CONTROL.ext_enum(2) as _,
+        StructUsage::Source,
+        &[Struct::member("displayEVent", "VkDisplayEventTypeEXT")],
+    )
+    .extensions(&[VK_EXT_DISPLAY_CONTROL])
+    .into_element(),
+    Struct::typed(
+        "SwapchainCounterCreateInfo",
+        "SWAPCHAIN_COUNTER_CREATE_INFO",
+        VK_EXT_DISPLAY_CONTROL.ext_enum(3) as _,
+        StructUsage::Source,
+        &[Struct::member("surfaceCounters", "VkSurfaceCounterFlagsEXT")],
+    )
+    .extensions(&[VK_EXT_DISPLAY_CONTROL])
+    .into_element(),
+    Command::new(
+        "DisplayPowerControl",
+        &[
+            ("device", "VkDevice"),
+            ("display", "VkDisplayKHR"),
+            ("pDisplayPowerInfo", "*const VkDisplayPowerInfoEXT"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_DISPLAY_CONTROL)
+    .into_element(),
+    Command::new(
+        "RegisterDeviceEvent",
+        &[
+            ("device", "VkDevice"),
+            ("pDeviceEventInfo", "*const VkDeviceEventInfoEXT"),
+            ("pAllocator", "*const VkAllocationCallbacks"),
+            ("pFence", "*mut VkFence"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_DISPLAY_CONTROL)
+    .into_element(),
+    Command::new(
+        "RegisterDisplayEvent",
+        &[
+            ("device", "VkDevice"),
+            ("pDisplayEventInfo", "*const VkDisplayEventInfoEXT"),
+            ("pAllocator", "*const VkAllocationCallbacks"),
+            ("pFence", "*mut VkFence"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_DISPLAY_CONTROL)
+    .into_element(),
+    Command::new(
+        "GetSwapchainCounter",
+        &[
+            ("device", "VkDevice"),
+            ("swapchain", "VkSwapchainKHR"),
+            ("counter", "VkSurfaceCounterFlagsEXT"),
+            ("pCounterValue", "*mut u64"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_DISPLAY_CONTROL)
+    .into_element(),
     // VK_GOOGLE_display_timing
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_GOOGLE_display_timing", 1)),
-    Element::Struct(
-        Struct::new("RefreshCycleDuration", &[Struct::member("refreshDuration", "u64")])
-            .extensions_old(&[("GOOGLE", "display_timing")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "PastPresentationTiming",
-            &[
-                Struct::member("presentID", "u32"),
-                Struct::member("desiredPresentTime", "u64"),
-                Struct::member("actualPresentTime", "u64"),
-                Struct::member("earliestPresentTime", "u64"),
-                Struct::member("presentMargin", "u64"),
-            ],
-        )
-        .extensions_old(&[("GOOGLE", "display_timing")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "PresentTime",
-            &[
-                Struct::member("presentID", "u32"),
-                Struct::member("desiredPresentTime", "u64"),
-            ],
-        )
-        .extensions_old(&[("GOOGLE", "display_timing")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PresentTimesInfo",
-            "PRESENT_TIMES_INFO",
-            vk_ext_enum(93, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("swapchainCount", "u32"),
-                Struct::member("pTimes", "*const VkPresentTimeGOOGLE"),
-            ],
-        )
-        .extensions_old(&[("GOOGLE", "display_timing")]),
-    ),
-    Element::Command(
-        Command::new(
-            "GetRefreshCycleDuration",
-            &[
-                ("device", "VkDevice"),
-                ("swapchain", "VkSwapchainKHR"),
-                ("pDisplayTimingProperties", "*mut VkRefreshCycleDurationGOOGLE"),
-            ],
-        )
-        .failable()
-        .extension_old("GOOGLE", "display_timing"),
-    ),
-    Element::Command(
-        Command::new(
-            "GetPastPresentationTiming",
-            &[
-                ("device", "VkDevice"),
-                ("swapchain", "VkSwapchainKHR"),
-                ("pPresentationTimingCount", "*mut u32"),
-                ("pPresentationTimings", "*mut VkPastPresentationTimingGOOGLE"),
-            ],
-        )
-        .failable()
-        .extension_old("GOOGLE", "display_timing"),
-    ),
+    VK_GOOGLE_DISPLAY_TIMING.header_constants().into_element(),
+    Struct::new("RefreshCycleDuration", &[Struct::member("refreshDuration", "u64")])
+        .extensions(&[VK_GOOGLE_DISPLAY_TIMING])
+        .into_element(),
+    Struct::new(
+        "PastPresentationTiming",
+        &[
+            Struct::member("presentID", "u32"),
+            Struct::member("desiredPresentTime", "u64"),
+            Struct::member("actualPresentTime", "u64"),
+            Struct::member("earliestPresentTime", "u64"),
+            Struct::member("presentMargin", "u64"),
+        ],
+    )
+    .extensions(&[VK_GOOGLE_DISPLAY_TIMING])
+    .into_element(),
+    Struct::new(
+        "PresentTime",
+        &[
+            Struct::member("presentID", "u32"),
+            Struct::member("desiredPresentTime", "u64"),
+        ],
+    )
+    .extensions(&[VK_GOOGLE_DISPLAY_TIMING])
+    .into_element(),
+    Struct::typed(
+        "PresentTimesInfo",
+        "PRESENT_TIMES_INFO",
+        VK_GOOGLE_DISPLAY_TIMING.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("swapchainCount", "u32"),
+            Struct::member("pTimes", "*const VkPresentTimeGOOGLE"),
+        ],
+    )
+    .extensions(&[VK_GOOGLE_DISPLAY_TIMING])
+    .into_element(),
+    Command::new(
+        "GetRefreshCycleDuration",
+        &[
+            ("device", "VkDevice"),
+            ("swapchain", "VkSwapchainKHR"),
+            ("pDisplayTimingProperties", "*mut VkRefreshCycleDurationGOOGLE"),
+        ],
+    )
+    .failable()
+    .extension(VK_GOOGLE_DISPLAY_TIMING)
+    .into_element(),
+    Command::new(
+        "GetPastPresentationTiming",
+        &[
+            ("device", "VkDevice"),
+            ("swapchain", "VkSwapchainKHR"),
+            ("pPresentationTimingCount", "*mut u32"),
+            ("pPresentationTimings", "*mut VkPastPresentationTimingGOOGLE"),
+        ],
+    )
+    .failable()
+    .extension(VK_GOOGLE_DISPLAY_TIMING)
+    .into_element(),
     // VK_KHR_shared_presentable_image
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_KHR_shared_presentable_image", 1)),
-    Element::Enum(Enum::extending(
+    VK_KHR_SHARED_PRESENTABLE_IMAGE.header_constants().into_element(),
+    Enum::extending(
         "ImageLayout",
         "IMAGE_LAYOUT",
-        &[Enum::member("SHARED_PRESENT", vk_ext_enum(112, 0) as _).extension_old("KHR", "shared_presentable_image")],
-    )),
-    Element::Struct(
-        Struct::typed(
-            "SharedPresentSurfaceCapabilities",
-            "SHARED_PRESENT_SURFACE_CAPABILITIES",
-            vk_ext_enum(112, 0) as _,
-            StructUsage::Sink,
-            &[Struct::member("sharedPresentSupportedUsageFlags", "VkImageUsageFlags")],
-        )
-        .extensions_old(&[ex_khr("shared_presentable_image")]),
-    ),
-    Element::Command(
-        Command::new(
-            "GetSwapchainStatus",
-            &[("device", "VkDevice"), ("swapchain", "VkSwapchainKHR")],
-        )
-        .failable()
-        .extension_old("KHR", "shared_presentable_image"),
-    ),
-    // VK_AMD_rasterization_order
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_AMD_rasterization_order", 1)),
-    Element::Enum(
-        Enum::new(
-            "RasterizationOrder",
-            "RASTERIZATION_ORDER",
-            &[
-                Enum::member("STRICT", 0).extension_old("AMD", "rasterization_order"),
-                Enum::member("RELAXED", 1).extension_old("AMD", "rasterization_order"),
-            ],
-        )
-        .extension_old("AMD", "rasterization_order"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineRasterizationStateRasterizationOrder",
-            "PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER",
-            vk_ext_enum(19, 0) as _,
-            StructUsage::Source,
-            &[Struct::member("rasterizationOrder", "VkRasterizationOrderAMD")],
-        )
-        .extensions_old(&[("AMD", "rasterization_order")]),
-    ),
-    // VK_AMD_texture_gather_bias_lod
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_AMD_texture_gather_bias_lod", 1)),
-    Element::Struct(
-        Struct::typed(
-            "TextureLODGatherFormatProperties",
-            "TEXTURE_LOD_GATHER_FORMAT_PROPERTIES",
-            vk_ext_enum(42, 0) as _,
-            StructUsage::Sink,
-            &[Struct::member("supportsTextureGatherLODBiasAMD", TY_VK_BOOL)],
-        )
-        .extensions_old(&[("AMD", "texture_gather_bias_lod")]),
-    ),
-    // VK_NN_vi_surface
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_NN_vi_surface", 1)),
-    Element::Bitmask(
-        Bitmask::new(
-            "ViSurfaceCreateFlags",
-            "ViSurfaceCreateFlagBits",
-            "VI_SURFACE_CREATE",
-            &[],
-        )
-        .extension_old("NN", "vi_surface"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "ViSurfaceCreateInfo",
-            "VI_SURFACE_CREATE_INFO",
-            vk_ext_enum(63, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("flags", "VkViSurfaceCreateFlagsNN"),
-                Struct::member("window", "*mut core::ffi::c_void"),
-            ],
-        )
-        .extensions_old(&[("NN", "vi_surface")]),
-    ),
-    Element::Command(
-        Command::new(
-            "CreateViSurface",
-            &[
-                ("instance", "VkInstance"),
-                ("pCreateInfo", "*const VkViSurfaceCreateInfoNN"),
-                ("pAllocator", "*const VkAllocationCallbacks"),
-                ("pSurface", "*mut VkSurfaceKHR"),
-            ],
-        )
-        .failable()
-        .static_callable()
-        .extension_old("NN", "vi_surface"),
-    ),
-    // VK_EXT_display_surface_counter
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_display_surface_counter", 1)),
-    Element::Bitmask(
-        Bitmask::new(
-            "SurfaceCounterFlags",
-            "SurfaceCounterFlagBits",
-            "SURFACE_COUNTER",
-            &[Bitmask::entry("VBLANK", 0).extension_old("EXT", "display_surface_counter")],
-        )
-        .extension_old("EXT", "display_surface_counter"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "SurfaceCapabilities2",
-            "SURFACE_CAPABILITIES2",
-            vk_ext_enum(91, 0) as _,
-            StructUsage::Sink,
-            &[
-                Struct::member("minImageCount", "u32"),
-                Struct::member("maxImageCount", "u32"),
-                Struct::member("currentExtent", "VkExtent2D"),
-                Struct::member("minImageExtent", "VkExtent2D"),
-                Struct::member("maxImageExtent", "VkExtent2D"),
-                Struct::member("maxImageArrayLayers", "u32"),
-                Struct::member("supportedTransforms", "VkSurfaceTransformFlagsKHR"),
-                Struct::member("currentTransform", "VkSurfaceTransformFlagsKHR"),
-                Struct::member("supportedCompositeAlpha", "VkCompositeAlphaFlagsKHR"),
-                Struct::member("supportedUsageFlags", "VkImageUsageFlags"),
-                Struct::member("supportedSurfaceCounters", "VkSurfaceCounterFlagsEXT"),
-            ],
-        )
-        .extensions_old(&[ex_ext("display_surface_counter")]),
-    ),
-    Element::Command(
-        Command::new(
-            "GetPhysicalDeviceSurfaceCapabilities2",
-            &[
-                ("physicalDevice", "VkPhysicalDevice"),
-                ("surface", "VkSurfaceKHR"),
-                ("pSurfaceCapabilities", "*mut VkSurfaceCapabilities2EXT"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "display_surface_counter"),
-    ),
-    // VK_EXT_debug_marker
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_debug_marker", 4)),
-    Element::Struct(
-        Struct::typed(
-            "DebugMarkerObjectNameInfo",
-            "DEBUG_MARKER_OBJECT_NAME_INFO",
-            vk_ext_enum(23, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("objectType", "VkDebugReportObjectTypeEXT"),
-                Struct::member("object", "u64"),
-                Struct::member("pObjectName", "*const core::ffi::c_char"),
-            ],
-        )
-        .extensions_old(&[ex_ext("debug_marker")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "DebugMarkerObjectTagInfo",
-            "DEBUG_MARKER_OBJECT_TAG_INFO",
-            vk_ext_enum(23, 1) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("objectType", "VkDebugReportObjectTypeEXT"),
-                Struct::member("object", "u64"),
-                Struct::member("tagName", "u64"),
-                Struct::member("tagSize", "usize"),
-                Struct::member("pTag", "*const core::ffi::c_void"),
-            ],
-        )
-        .extensions_old(&[ex_ext("debug_marker")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "DebugMarkerMarkerInfo",
-            "DEBUG_MARKER_MARKER_INFO",
-            vk_ext_enum(23, 2) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("pMarkerName", "*const core::ffi::c_char"),
-                Struct::member("color", "[core::ffi::c_float; 4]"),
-            ],
-        )
-        .extensions_old(&[ex_ext("debug_marker")]),
-    ),
-    Element::Command(
-        Command::new(
-            "DebugMarkerSetObjectTag",
-            &[
-                ("device", "VkDevice"),
-                ("pTagInfo", "*const VkDebugMarkerObjectTagInfoEXT"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "debug_marker"),
-    ),
-    Element::Command(
-        Command::new(
-            "DebugMarkerSetObjectName",
-            &[
-                ("device", "VkDevice"),
-                ("pNameInfo", "*const VkDebugMarkerObjectNameInfoEXT"),
-            ],
-        )
-        .failable()
-        .extension_old("EXT", "debug_marker"),
-    ),
-    Element::Command(
-        Command::inst(
-            "DebugMarkerBegin",
-            &[("pMarkerInfo", "*const VkDebugMarkerMarkerInfoEXT")],
-        )
-        .extension_old("EXT", "debug_marker"),
-    ),
-    Element::Command(Command::inst("DebugMarkerEnd", &[]).extension_old("EXT", "debug_marker")),
-    Element::Command(
-        Command::inst(
-            "DebugMarkerInsert",
-            &[("pMarkerInfo", "*const VkDebugMarkerMarkerInfoEXT")],
-        )
-        .extension_old("EXT", "debug_marker"),
-    ),
-    // VK_NVX_device_generated_commands
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_NVX_device_generated_commands", 1)),
-    Element::Object(
-        Object::new("VkObjectTableNVX", "OBJECT_TABLE_NVX", vk_ext_enum(87, 0) as _)
-            .extension_old("VK_NVX_device_generated_commands"),
-    ),
-    Element::Object(
-        Object::new(
-            "VkIndirectCommandsLayoutNVX",
-            "INDIRECT_COMMANDS_LAYOUT_NVX",
-            vk_ext_enum(87, 1) as _,
-        )
-        .extension_old("VK_NVX_device_generated_commands"),
-    ),
-    Element::Enum(
-        Enum::new(
-            "IndirectCommandsTokenType",
-            "INDIRECT_COMMANDS_TOKEN_TYPE",
-            &[
-                Enum::member("PIPELINE", 0).extension_old("NVX", "device_generated_commands"),
-                Enum::member("DESCRIPTOR_SET", 1).extension_old("NVX", "device_generated_commands"),
-                Enum::member("INDEX_BUFFER", 2).extension_old("NVX", "device_generated_commands"),
-                Enum::member("VERTEX_BUFFER", 3).extension_old("NVX", "device_generated_commands"),
-                Enum::member("PUSH_CONSTANT", 4).extension_old("NVX", "device_generated_commands"),
-                Enum::member("DRAW_INDEXED", 5).extension_old("NVX", "device_generated_commands"),
-                Enum::member("DRAW", 6).extension_old("NVX", "device_generated_commands"),
-                Enum::member("DISPATCH", 7).extension_old("NVX", "device_generated_commands"),
-            ],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Enum(
-        Enum::new(
-            "ObjectEntryType",
-            "OBJECT_ENTRY_TYPE",
-            &[
-                Enum::member("DESCRIPTOR_SET", 0).extension_old("NVX", "device_generated_commands"),
-                Enum::member("PIPELINE", 1).extension_old("NVX", "device_generated_commands"),
-                Enum::member("INDEX_BUFFER", 2).extension_old("NVX", "device_generated_commands"),
-                Enum::member("VERTEX_BUFFER", 3).extension_old("NVX", "device_generated_commands"),
-                Enum::member("PUSH_CONSTANT", 4).extension_old("NVX", "device_generated_commands"),
-            ],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Bitmask(
-        Bitmask::new(
-            "IndirectCommandsLayoutUsageFlags",
-            "IndirectCommandsLayoutUsageFlagBits",
-            "INDIRECT_COMMANDS_LAYOUT_USAGE",
-            &[
-                Bitmask::entry("UNORDERED_SEQUENCES", 0).extension_old("NVX", "device_generated_commands"),
-                Bitmask::entry("SPARSE_SEQUENCES", 1).extension_old("NVX", "device_generated_commands"),
-                Bitmask::entry("EMPTY_EXECUTIONS", 2).extension_old("NVX", "device_generated_commands"),
-                Bitmask::entry("INDEXED_SEQUENCES", 3).extension_old("NVX", "device_generated_commands"),
-            ],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Bitmask(
-        Bitmask::new(
-            "ObjectEntryUsageFlags",
-            "ObjectEntryUsageFlagBits",
-            "OBJECT_ENTRY_USAGE",
-            &[
-                Bitmask::entry("GRAPHICS", 0).extension_old("NVX", "device_generated_commands"),
-                Bitmask::entry("COMPUTE", 1).extension_old("NVX", "device_generated_commands"),
-            ],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Bitmask(Bitmask::extending(
-        "PipelineStageFlagBits",
-        "PIPELINE_STAGE",
-        &[Bitmask::entry("COMMAND_PROCESS", 17).extension_old("NVX", "device_generated_commands")],
-    )),
-    Element::Bitmask(Bitmask::extending(
-        "AccessFlagBits",
-        "ACCESS",
         &[
-            Bitmask::entry("COMMAND_PROCESS_READ", 17).extension_old("NVX", "device_generated_commands"),
-            Bitmask::entry("COMMAND_PROCESS_WRITE", 18).extension_old("NVX", "device_generated_commands"),
+            Enum::member("SHARED_PRESENT", VK_KHR_SHARED_PRESENTABLE_IMAGE.ext_enum(0) as _)
+                .extension(VK_KHR_SHARED_PRESENTABLE_IMAGE),
         ],
-    )),
-    Element::Struct(
-        Struct::typed(
-            "DeviceGeneratedCommandsFeatures",
-            "DEVICE_GENERATED_COMMANDS_FEATURES",
-            vk_ext_enum(87, 5) as _,
-            StructUsage::Source,
-            &[Struct::member("computeBindingPointSupport", TY_VK_BOOL)],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "DeviceGeneratedCommandsLimits",
-            "DEVICE_GENERATED_COMMANDS_LIMITS",
-            vk_ext_enum(87, 4) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("maxIndirectCommandsLayoutTokenCount", "u32"),
-                Struct::member("maxObjectEntryCounts", "u32"),
-                Struct::member("minSequenceCountBufferOffsetAlignment", "u32"),
-                Struct::member("minSequenceIndexBufferOffsetAlignment", "u32"),
-                Struct::member("minCommandsTokenBufferOffsetAlignment", "u32"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "IndirectCommandsToken",
-            &[
-                Struct::member("tokenType", "VkIndirectCommandsTokenTypeNVX"),
-                Struct::member("buffer", "VkBuffer"),
-                Struct::member("offset", "VkDeviceSize"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "IndirectCommandsLayoutToken",
-            &[
-                Struct::member("tokenType", "VkIndirectCommandsTokenTypeNVX"),
-                Struct::member("bindingUnit", "u32"),
-                Struct::member("dynamicCount", "u32"),
-                Struct::member("divisor", "u32"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "IndirectCommandsLayoutCreateInfo",
-            "INDIRECT_COMMANDS_LAYOUT_CREATE_INFO",
-            vk_ext_enum(87, 1) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("pipelineBindPoint", "VkPipelineBindPoint"),
-                Struct::member("flags", "VkIndirectCommandsLayoutUsageFlagsNVX"),
-                Struct::member("tokenCount", "u32"),
-                Struct::member("pTokens", "*const VkIndirectCommandsLayoutTokenNVX"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "CmdProcessCommandsInfo",
-            "CMD_PROCESS_COMMANDS_INFO",
-            vk_ext_enum(87, 2) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("objectTable", "VkObjectTableNVX"),
-                Struct::member("indirectCommandsLayout", "VkIndirectCommandsLayoutNVX"),
-                Struct::member("indirectCommandsTokenCount", "u32"),
-                Struct::member("pIndirectCommandsTokens", "*const VkIndirectCommandsTokenNVX"),
-                Struct::member("maxSequencesCount", "u32"),
-                Struct::member("targetCommandBuffer", "VkCommandBuffer"),
-                Struct::member("sequencesCountBuffer", "VkBuffer"),
-                Struct::member("sequencesCountOffset", "VkDeviceSize"),
-                Struct::member("sequencesIndexBuffer", "VkBuffer"),
-                Struct::member("sequencesIndexOffset", "VkDeviceSize"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "CmdReserveSpaceForCommandsInfo",
-            "CMD_RESERVE_SPACE_FOR_COMMANDS_INFO",
-            vk_ext_enum(87, 3) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("objectTable", "VkObjectTableNVX"),
-                Struct::member("indirectCommandsLayout", "VkIndirectCommandsLayoutNVX"),
-                Struct::member("maxSequencesCount", "u32"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "ObjectTableCreateInfo",
-            "OBJECT_TABLE_CREATE_INFO",
-            vk_ext_enum(87, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("objectCount", "u32"),
-                Struct::member("pObjectEntryTypes", "*const VkObjectEntryTypeNVX"),
-                Struct::member("pObjectEntryCounts", "*const u32"),
-                Struct::member("pObjectEntryUsageFlags", "*const VkObjectEntryUsageFlagsNVX"),
-                Struct::member("maxUniformBuffersPerDescriptor", "u32"),
-                Struct::member("maxStorageBuffersPerDescriptor", "u32"),
-                Struct::member("maxStorageImagesPerDescriptor", "u32"),
-                Struct::member("maxSampledImagesPerDescriptor", "u32"),
-                Struct::member("maxPipelineLayouts", "u32"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "ObjectTableEntry",
-            &[
-                Struct::member("r#type", "VkObjectEntryTypeNVX"),
-                Struct::member("flags", "VkObjectEntryUsageFlagsNVX"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "ObjectTablePipelineEntry",
-            &[
-                Struct::member("r#type", "VkObjectEntryTypeNVX"),
-                Struct::member("flags", "VkObjectEntryUsageFlagsNVX"),
-                Struct::member("pipeline", "VkPipeline"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "ObjectTableDescriptorSEtEntry",
-            &[
-                Struct::member("r#type", "VkObjectEntryTypeNVX"),
-                Struct::member("flags", "VkObjectEntryUsageFlagsNVX"),
-                Struct::member("pipelineLayout", "VkPipelineLayout"),
-                Struct::member("descriptorSet", "VkDescriptorSet"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "ObjectTableVertexBufferEntry",
-            &[
-                Struct::member("r#type", "VkObjectEntryTypeNVX"),
-                Struct::member("flags", "VkObjectEntryUsageFlagsNVX"),
-                Struct::member("buffer", "VkBuffer"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "ObjectTableIndexBufferEntry",
-            &[
-                Struct::member("r#type", "VkObjectEntryTypeNVX"),
-                Struct::member("flags", "VkObjectEntryUsageFlagsNVX"),
-                Struct::member("buffer", "VkBuffer"),
-                Struct::member("indexType", "VkIndexType"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "ObjectTablePushConstantEntry",
-            &[
-                Struct::member("r#type", "VkObjectEntryTypeNVX"),
-                Struct::member("flags", "VkObjectEntryUsageFlagsNVX"),
-                Struct::member("pipelineLayout", "VkPipelineLayout"),
-                Struct::member("stageFlags", "VkShaderStageFlags"),
-            ],
-        )
-        .extensions_old(&[("NVX", "device_generated_commands")]),
-    ),
-    Element::Command(
-        Command::inst(
-            "ProcessCommands",
-            &[("pProcessCommandsInfo", "*const VkCmdProcessCommandsInfoNVX")],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::inst(
-            "ReserveSpaceForCommands",
-            &[("pReserveSpaceInfo", "*const VkCmdReserveSpaceForCommandsInfoNVX")],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::new(
-            "CreateIndirectCommandsLayout",
-            &[
-                ("device", "VkDevice"),
-                ("pCreateInfo", "*const VkIndirectCommandsLayoutCreateInfoNVX"),
-                ("pAllocator", "*const VkAllocationCallbacks"),
-                ("pIndirectCommandsLayout", "*mut VkIndirectCommandsLayoutNVX"),
-            ],
-        )
-        .failable()
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::new(
-            "DestroyIndirectCommandsLayout",
-            &[
-                ("device", "VkDevice"),
-                ("indirectCommandsLayout", "VkIndirectCommandsLayoutNVX"),
-                ("pAllocator", "*const VkAllocationCallbacks"),
-            ],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::new(
-            "CreateObjectTable",
-            &[
-                ("device", "VkDevice"),
-                ("pCreateInfo", "*const VkObjectTableCreateInfoNVX"),
-                ("pAllocator", "*const VkAllocationCallbacks"),
-                ("pObjectTable", "*mut VkObjectTableNVX"),
-            ],
-        )
-        .failable()
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::new(
-            "DestroyObjectTable",
-            &[
-                ("device", "VkDevice"),
-                ("objectTable", "VkObjectTableNVX"),
-                ("pAllocator", "*const VkAllocationCallbacks"),
-            ],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::new(
-            "RegisterObjects",
-            &[
-                ("device", "VkDevice"),
-                ("objectTable", "VkObjectTableNVX"),
-                ("objectCount", "u32"),
-                ("ppObjectTableEntries", "*const *const VkObjectTableEntryNVX"),
-                ("pObjectIndices", "*const u32"),
-            ],
-        )
-        .failable()
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::new(
-            "UnregisterObjects",
-            &[
-                ("device", "VkDevice"),
-                ("objectTable", "VkObjectTableNVX"),
-                ("objectCount", "u32"),
-                ("pObjectEntryTypes", "*const VkObjectEntryTypeNVX"),
-                ("pObjectIndices", "*const u32"),
-            ],
-        )
-        .failable()
-        .extension_old("NVX", "device_generated_commands"),
-    ),
-    Element::Command(
-        Command::new(
-            "GetPhysicalDeviceGeneratedCommandsProperties",
-            &[
-                ("physicalDevice", "VkPhysicalDevice"),
-                ("pFeatures", "*mut VkDeviceGeneratedCommandsFeaturesNVX"),
-                ("pLimits", "*mut VkDeviceGeneratedCommandsLimitsNVX"),
-            ],
-        )
-        .extension_old("NVX", "device_generated_commands"),
-    ),
+    )
+    .into_element(),
+    Struct::typed(
+        "SharedPresentSurfaceCapabilities",
+        "SHARED_PRESENT_SURFACE_CAPABILITIES",
+        VK_KHR_SHARED_PRESENTABLE_IMAGE.ext_enum(0) as _,
+        StructUsage::Sink,
+        &[Struct::member("sharedPresentSupportedUsageFlags", "VkImageUsageFlags")],
+    )
+    .extensions(&[VK_KHR_SHARED_PRESENTABLE_IMAGE])
+    .into_element(),
+    Command::new(
+        "GetSwapchainStatus",
+        &[("device", "VkDevice"), ("swapchain", "VkSwapchainKHR")],
+    )
+    .failable()
+    .extension(VK_KHR_SHARED_PRESENTABLE_IMAGE)
+    .into_element(),
+    // VK_AMD_rasterization_order
+    VK_AMD_RASTERIZATION_ORDER.header_constants().into_element(),
+    Enum::new(
+        "RasterizationOrder",
+        "RASTERIZATION_ORDER",
+        &[Enum::member("STRICT", 0), Enum::member("RELAXED", 1)],
+    )
+    .extension(VK_AMD_RASTERIZATION_ORDER)
+    .into_element(),
+    Struct::typed(
+        "PipelineRasterizationStateRasterizationOrder",
+        "PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER",
+        VK_AMD_RASTERIZATION_ORDER.ext_enum(0) as _,
+        StructUsage::Source,
+        &[Struct::member("rasterizationOrder", "VkRasterizationOrderAMD")],
+    )
+    .extensions(&[VK_AMD_RASTERIZATION_ORDER])
+    .into_element(),
+    // VK_AMD_texture_gather_bias_lod
+    VK_AMD_TEXTURE_GATHER_BIAS_LOD.header_constants().into_element(),
+    Struct::typed(
+        "TextureLODGatherFormatProperties",
+        "TEXTURE_LOD_GATHER_FORMAT_PROPERTIES",
+        VK_AMD_TEXTURE_GATHER_BIAS_LOD.ext_enum(0) as _,
+        StructUsage::Sink,
+        &[Struct::member("supportsTextureGatherLODBiasAMD", TY_VK_BOOL)],
+    )
+    .extensions(&[VK_AMD_TEXTURE_GATHER_BIAS_LOD])
+    .into_element(),
+    // VK_NN_vi_surface
+    VK_NN_VI_SURFACE.header_constants().into_element(),
+    Bitmask::new(
+        "ViSurfaceCreateFlags",
+        "ViSurfaceCreateFlagBits",
+        "VI_SURFACE_CREATE",
+        &[],
+    )
+    .extension(VK_NN_VI_SURFACE)
+    .into_element(),
+    Struct::typed(
+        "ViSurfaceCreateInfo",
+        "VI_SURFACE_CREATE_INFO",
+        VK_NN_VI_SURFACE.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("flags", "VkViSurfaceCreateFlagsNN"),
+            Struct::member("window", "*mut core::ffi::c_void"),
+        ],
+    )
+    .extensions(&[VK_NN_VI_SURFACE])
+    .into_element(),
+    Command::new(
+        "CreateViSurface",
+        &[
+            ("instance", "VkInstance"),
+            ("pCreateInfo", "*const VkViSurfaceCreateInfoNN"),
+            ("pAllocator", "*const VkAllocationCallbacks"),
+            ("pSurface", "*mut VkSurfaceKHR"),
+        ],
+    )
+    .failable()
+    .static_callable()
+    .extension(VK_NN_VI_SURFACE)
+    .into_element(),
+    // VK_EXT_display_surface_counter
+    VK_EXT_DISPLAY_SURFACE_COUNTER.header_constants().into_element(),
+    Bitmask::new(
+        "SurfaceCounterFlags",
+        "SurfaceCounterFlagBits",
+        "SURFACE_COUNTER",
+        &[Bitmask::entry("VBLANK", 0)],
+    )
+    .extension(VK_EXT_DISPLAY_SURFACE_COUNTER)
+    .into_element(),
+    Struct::typed(
+        "SurfaceCapabilities2",
+        "SURFACE_CAPABILITIES2",
+        VK_EXT_DISPLAY_SURFACE_COUNTER.ext_enum(0) as _,
+        StructUsage::Sink,
+        &[
+            Struct::member("minImageCount", "u32"),
+            Struct::member("maxImageCount", "u32"),
+            Struct::member("currentExtent", "VkExtent2D"),
+            Struct::member("minImageExtent", "VkExtent2D"),
+            Struct::member("maxImageExtent", "VkExtent2D"),
+            Struct::member("maxImageArrayLayers", "u32"),
+            Struct::member("supportedTransforms", "VkSurfaceTransformFlagsKHR"),
+            Struct::member("currentTransform", "VkSurfaceTransformFlagsKHR"),
+            Struct::member("supportedCompositeAlpha", "VkCompositeAlphaFlagsKHR"),
+            Struct::member("supportedUsageFlags", "VkImageUsageFlags"),
+            Struct::member("supportedSurfaceCounters", "VkSurfaceCounterFlagsEXT"),
+        ],
+    )
+    .extensions(&[VK_EXT_DISPLAY_SURFACE_COUNTER])
+    .into_element(),
+    Command::new(
+        "GetPhysicalDeviceSurfaceCapabilities2",
+        &[
+            ("physicalDevice", "VkPhysicalDevice"),
+            ("surface", "VkSurfaceKHR"),
+            ("pSurfaceCapabilities", "*mut VkSurfaceCapabilities2EXT"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_DISPLAY_SURFACE_COUNTER)
+    .into_element(),
+    // VK_EXT_debug_marker
+    VK_EXT_DEBUG_MARKER.header_constants().into_element(),
+    Struct::typed(
+        "DebugMarkerObjectNameInfo",
+        "DEBUG_MARKER_OBJECT_NAME_INFO",
+        VK_EXT_DEBUG_MARKER.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("objectType", "VkDebugReportObjectTypeEXT"),
+            Struct::member("object", "u64"),
+            Struct::member("pObjectName", "*const core::ffi::c_char"),
+        ],
+    )
+    .extensions(&[VK_EXT_DEBUG_MARKER])
+    .into_element(),
+    Struct::typed(
+        "DebugMarkerObjectTagInfo",
+        "DEBUG_MARKER_OBJECT_TAG_INFO",
+        VK_EXT_DEBUG_MARKER.ext_enum(1) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("objectType", "VkDebugReportObjectTypeEXT"),
+            Struct::member("object", "u64"),
+            Struct::member("tagName", "u64"),
+            Struct::member("tagSize", "usize"),
+            Struct::member("pTag", "*const core::ffi::c_void"),
+        ],
+    )
+    .extensions(&[VK_EXT_DEBUG_MARKER])
+    .into_element(),
+    Struct::typed(
+        "DebugMarkerMarkerInfo",
+        "DEBUG_MARKER_MARKER_INFO",
+        VK_EXT_DEBUG_MARKER.ext_enum(2) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("pMarkerName", "*const core::ffi::c_char"),
+            Struct::member("color", "[core::ffi::c_float; 4]"),
+        ],
+    )
+    .extensions(&[VK_EXT_DEBUG_MARKER])
+    .into_element(),
+    Command::new(
+        "DebugMarkerSetObjectTag",
+        &[
+            ("device", "VkDevice"),
+            ("pTagInfo", "*const VkDebugMarkerObjectTagInfoEXT"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_DEBUG_MARKER)
+    .into_element(),
+    Command::new(
+        "DebugMarkerSetObjectName",
+        &[
+            ("device", "VkDevice"),
+            ("pNameInfo", "*const VkDebugMarkerObjectNameInfoEXT"),
+        ],
+    )
+    .failable()
+    .extension(VK_EXT_DEBUG_MARKER)
+    .into_element(),
+    Command::inst(
+        "DebugMarkerBegin",
+        &[("pMarkerInfo", "*const VkDebugMarkerMarkerInfoEXT")],
+    )
+    .extension(VK_EXT_DEBUG_MARKER)
+    .into_element(),
+    Command::inst("DebugMarkerEnd", &[])
+        .extension(VK_EXT_DEBUG_MARKER)
+        .into_element(),
+    Command::inst(
+        "DebugMarkerInsert",
+        &[("pMarkerInfo", "*const VkDebugMarkerMarkerInfoEXT")],
+    )
+    .extension(VK_EXT_DEBUG_MARKER)
+    .into_element(),
     // VK_KHR_incremental_present
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_KHR_incremental_present", 1)),
-    Element::Struct(
-        Struct::new(
-            "RectLayer",
-            &[
-                Struct::member("offset", "VkOffset2D"),
-                Struct::member("extent", "VkExtent2D"),
-                Struct::member("layer", "u32"),
-            ],
-        )
-        .extensions_old(&[ex_khr("incremental_present")]),
-    ),
-    Element::Struct(
-        Struct::new(
-            "PresentRegion",
-            &[
-                Struct::member("rectangleCount", "u32"),
-                Struct::member("pRectangles", "*const VkRectLayerKHR"),
-            ],
-        )
-        .extensions_old(&[ex_khr("incremental_present")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PresentRegions",
-            "PRESENT_REGIONS",
-            vk_ext_enum(85, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("swapchainCount", "u32"),
-                Struct::member("pRegions", "*const VkPresentRegionKHR"),
-            ],
-        )
-        .extensions_old(&[ex_khr("incremental_present")]),
-    ),
+    VK_KHR_INCREMENTAL_PRESENT.header_constants().into_element(),
+    Struct::new(
+        "RectLayer",
+        &[
+            Struct::member("offset", "VkOffset2D"),
+            Struct::member("extent", "VkExtent2D"),
+            Struct::member("layer", "u32"),
+        ],
+    )
+    .extensions(&[VK_KHR_INCREMENTAL_PRESENT])
+    .into_element(),
+    Struct::new(
+        "PresentRegion",
+        &[
+            Struct::member("rectangleCount", "u32"),
+            Struct::member("pRectangles", "*const VkRectLayerKHR"),
+        ],
+    )
+    .extensions(&[VK_KHR_INCREMENTAL_PRESENT])
+    .into_element(),
+    Struct::typed(
+        "PresentRegions",
+        "PRESENT_REGIONS",
+        VK_KHR_INCREMENTAL_PRESENT.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("swapchainCount", "u32"),
+            Struct::member("pRegions", "*const VkPresentRegionKHR"),
+        ],
+    )
+    .extensions(&[VK_KHR_INCREMENTAL_PRESENT])
+    .into_element(),
     // VK_NV_clip_space_w_scaling
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_NV_clip_space_w_scaling", 1)),
-    Element::Enum(Enum::extending(
+    VK_NV_CLIP_SPACE_W_SCALING.header_constants().into_element(),
+    Enum::extending(
         "DynamicState",
         "DYNAMIC_STATE",
-        &[Enum::member("VIEWPORT_W_SCALING", vk_ext_enum(88, 0) as _).extension_old("NV", "clip_space_w_scaling")],
-    )),
-    Element::Struct(
-        Struct::new(
-            "ViewportWScaling",
-            &[
-                Struct::member("xcoeff", "core::ffi::c_float"),
-                Struct::member("ycoeff", "core::ffi::c_float"),
-            ],
-        )
-        .extensions_old(&[("NV", "clip_space_w_scaling")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineViewportWScalingStateCreateInfo",
-            "PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO",
-            vk_ext_enum(88, 0) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("viewportWScalingEnable", TY_VK_BOOL),
-                Struct::member("viewportCount", "u32"),
-                Struct::member("pViewportWScalings", "*const VkViewportWScalingNV"),
-            ],
-        )
-        .extensions_old(&[("NV", "clip_space_w_scaling")]),
-    ),
-    Element::Command(
-        Command::inst(
-            "SetViewportWScaling",
-            &[
-                ("firstViewport", "u32"),
-                ("viewportCount", "u32"),
-                ("pViewportWScalings", "*const VkViewportWScalingNV"),
-            ],
-        )
-        .extension_old("NV", "clip_space_w_scaling"),
-    ),
+        &[
+            Enum::member("VIEWPORT_W_SCALING", VK_NV_CLIP_SPACE_W_SCALING.ext_enum(0) as _)
+                .extension(VK_NV_CLIP_SPACE_W_SCALING),
+        ],
+    )
+    .into_element(),
+    Struct::new(
+        "ViewportWScaling",
+        &[
+            Struct::member("xcoeff", "core::ffi::c_float"),
+            Struct::member("ycoeff", "core::ffi::c_float"),
+        ],
+    )
+    .extensions(&[VK_NV_CLIP_SPACE_W_SCALING])
+    .into_element(),
+    Struct::typed(
+        "PipelineViewportWScalingStateCreateInfo",
+        "PIPELINE_VIEWPORT_W_SCALING_STATE_CREATE_INFO",
+        VK_NV_CLIP_SPACE_W_SCALING.ext_enum(0) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("viewportWScalingEnable", TY_VK_BOOL),
+            Struct::member("viewportCount", "u32"),
+            Struct::member("pViewportWScalings", "*const VkViewportWScalingNV"),
+        ],
+    )
+    .extensions(&[VK_NV_CLIP_SPACE_W_SCALING])
+    .into_element(),
+    Command::inst(
+        "SetViewportWScaling",
+        &[
+            ("firstViewport", "u32"),
+            ("viewportCount", "u32"),
+            ("pViewportWScalings", "*const VkViewportWScalingNV"),
+        ],
+    )
+    .extension(VK_NV_CLIP_SPACE_W_SCALING)
+    .into_element(),
     // VK_NV_fill_rectangle
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_NV_fill_rectangle", 1)),
-    Element::Enum(Enum::extending(
+    VK_NV_FILL_RECTANGLE.header_constants().into_element(),
+    Enum::extending(
         "PolygonMode",
         "POLYGON_MODE",
-        &[Enum::member("FILL_RECTANGLE", vk_ext_enum(154, 0) as _).extension_old("NV", "fill_rectangle")],
-    )),
+        &[Enum::member("FILL_RECTANGLE", VK_NV_FILL_RECTANGLE.ext_enum(0) as _).extension(VK_NV_FILL_RECTANGLE)],
+    )
+    .into_element(),
     // VK_EXT_conservative_rasterization
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_conservative_rasterization", 1)),
-    Element::Enum(
-        Enum::new(
-            "ConservativeRasterizationMode",
-            "CONSERVATIVE_RASTERIZATION_MODE",
-            &[
-                Enum::member("DISABLED", 0).extension_old("EXT", "conservative_rasterization"),
-                Enum::member("OVERESTIMATE", 1).extension_old("EXT", "conservative_rasterization"),
-                Enum::member("UNDERESTIMATE", 2).extension_old("EXT", "conservative_rasterization"),
-            ],
-        )
-        .extension_old("EXT", "conservative_rasterization"),
-    ),
-    Element::Bitmask(
-        Bitmask::new(
-            "PipelineRasterizationConservativeStateCreateFlags",
-            "PipelineRasterizationConservativeStateCreateFlagBits",
-            "PIPELINE_RASTERIZATION_CONSERVATIVE_STATE",
-            &[],
-        )
-        .extension_old("EXT", "conservative_rasterization"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PhysicalDeviceConservativeRasterizationProperties",
-            "PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES",
-            vk_ext_enum(102, 0) as _,
-            StructUsage::Sink,
-            &[
-                Struct::member("primitiveOverestimationSize", "core::ffi::c_float"),
-                Struct::member("maxExtraPrimitiveOverestimationSize", "core::ffi::c_float"),
-                Struct::member("extraPrimitiveOverestimationSizeGranularity", "core::ffi::c_float"),
-                Struct::member("primitiveUnderestimation", TY_VK_BOOL),
-                Struct::member("conservativePointAndLineRasterization", TY_VK_BOOL),
-                Struct::member("degenerateTrianglesRasterized", TY_VK_BOOL),
-                Struct::member("degenerateLinesRasterized", TY_VK_BOOL),
-                Struct::member("fullyCoveredFragmentShaderInputVariable", TY_VK_BOOL),
-                Struct::member("conservativeRasterizationPostDepthCoverage", TY_VK_BOOL),
-            ],
-        )
-        .extensions_old(&[ex_ext("conservative_rasterization")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineRasterizationConservativeStateCreateInfo",
-            "PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO",
-            vk_ext_enum(102, 1) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("flags", "VkPipelineRasterizationConservativeStateCreateFlagsEXT"),
-                Struct::member("conservativeRasterizationMode", "VkConservativeRasterizationModeEXT"),
-                Struct::member("extraPrimitiveOverestimationSize", "core::ffi::c_float"),
-            ],
-        )
-        .extensions_old(&[ex_ext("conservative_rasterization")]),
-    ),
+    VK_EXT_CONSERVATIVE_RASTERIZATION.header_constants().into_element(),
+    Enum::new(
+        "ConservativeRasterizationMode",
+        "CONSERVATIVE_RASTERIZATION_MODE",
+        &[
+            Enum::member("DISABLED", 0),
+            Enum::member("OVERESTIMATE", 1),
+            Enum::member("UNDERESTIMATE", 2),
+        ],
+    )
+    .extension(VK_EXT_CONSERVATIVE_RASTERIZATION)
+    .into_element(),
+    Bitmask::new(
+        "PipelineRasterizationConservativeStateCreateFlags",
+        "PipelineRasterizationConservativeStateCreateFlagBits",
+        "PIPELINE_RASTERIZATION_CONSERVATIVE_STATE",
+        &[],
+    )
+    .extension(VK_EXT_CONSERVATIVE_RASTERIZATION)
+    .into_element(),
+    Struct::typed(
+        "PhysicalDeviceConservativeRasterizationProperties",
+        "PHYSICAL_DEVICE_CONSERVATIVE_RASTERIZATION_PROPERTIES",
+        VK_EXT_CONSERVATIVE_RASTERIZATION.ext_enum(0) as _,
+        StructUsage::Sink,
+        &[
+            Struct::member("primitiveOverestimationSize", "core::ffi::c_float"),
+            Struct::member("maxExtraPrimitiveOverestimationSize", "core::ffi::c_float"),
+            Struct::member("extraPrimitiveOverestimationSizeGranularity", "core::ffi::c_float"),
+            Struct::member("primitiveUnderestimation", TY_VK_BOOL),
+            Struct::member("conservativePointAndLineRasterization", TY_VK_BOOL),
+            Struct::member("degenerateTrianglesRasterized", TY_VK_BOOL),
+            Struct::member("degenerateLinesRasterized", TY_VK_BOOL),
+            Struct::member("fullyCoveredFragmentShaderInputVariable", TY_VK_BOOL),
+            Struct::member("conservativeRasterizationPostDepthCoverage", TY_VK_BOOL),
+        ],
+    )
+    .extensions(&[VK_EXT_CONSERVATIVE_RASTERIZATION])
+    .into_element(),
+    Struct::typed(
+        "PipelineRasterizationConservativeStateCreateInfo",
+        "PIPELINE_RASTERIZATION_CONSERVATIVE_STATE_CREATE_INFO",
+        VK_EXT_CONSERVATIVE_RASTERIZATION.ext_enum(1) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("flags", "VkPipelineRasterizationConservativeStateCreateFlagsEXT"),
+            Struct::member("conservativeRasterizationMode", "VkConservativeRasterizationModeEXT"),
+            Struct::member("extraPrimitiveOverestimationSize", "core::ffi::c_float"),
+        ],
+    )
+    .extensions(&[VK_EXT_CONSERVATIVE_RASTERIZATION])
+    .into_element(),
     // VK_EXT_discard_rectangles
-    Element::ExtensionHeaderConstants(ExtensionHeaderConstants::new("VK_EXT_discard_rectangles", 1)),
-    Element::Enum(Enum::extending(
+    VK_EXT_DISCARD_RECTANGLES.header_constants().into_element(),
+    Enum::extending(
         "DynamicState",
         "DYNAMIC_STATE",
-        &[Enum::member("DISCARD_RECTANGLE", vk_ext_enum(100, 0) as _).extension_old("EXT", "discard_rectangles")],
-    )),
-    Element::Enum(
-        Enum::new(
-            "DiscardRectangleMode",
-            "DISCARD_RECTANGLE_MODE",
-            &[
-                Enum::member("INCLUSIVE", 0).extension_old("EXT", "discard_rectangles"),
-                Enum::member("EXCLUSIVE", 1).extension_old("EXT", "discard_rectangles"),
-            ],
-        )
-        .extension_old("EXT", "discard_rectangles"),
-    ),
-    Element::Bitmask(
-        Bitmask::new(
-            "PipelineDiscardRectangleStateCreateFlags",
-            "PipelineDiscardRectangleStateCreateFlagBits",
-            "PIPELINE_DISCARD_RECTANGLE_STATE",
-            &[],
-        )
-        .extension_old("EXT", "discard_rectangles"),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PhysicalDeviceDiscardRectangleProperties",
-            "PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES",
-            vk_ext_enum(100, 0) as _,
-            StructUsage::Sink,
-            &[Struct::member("maxDiscardRectangles", "u32")],
-        )
-        .extensions_old(&[ex_ext("discard_rectangles")]),
-    ),
-    Element::Struct(
-        Struct::typed(
-            "PipelineDiscardRectangleStateCreateInfo",
-            "PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO",
-            vk_ext_enum(100, 1) as _,
-            StructUsage::Source,
-            &[
-                Struct::member("flags", "VkPipelineDiscardRectangleStateCreateFlagsEXT"),
-                Struct::member("discardRectangleMode", "VkDiscardRectangleModeEXT"),
-                Struct::member("discardRectangleCount", "u32"),
-                Struct::member("pDiscardRectangles", "*const VkRect2D"),
-            ],
-        )
-        .extensions_old(&[ex_ext("discard_rectangles")]),
-    ),
-    Element::Command(
-        Command::inst(
-            "SetDiscardRectangle",
-            &[
-                ("firstDiscardRectangle", "u32"),
-                ("discardRectangleCount", "u32"),
-                ("pDiscardRectangles", "*const VkRect2D"),
-            ],
-        )
-        .extension_old("EXT", "discard_rectangles"),
-    ),
+        &[
+            Enum::member("DISCARD_RECTANGLE", VK_EXT_DISCARD_RECTANGLES.ext_enum(0) as _)
+                .extension(VK_EXT_DISCARD_RECTANGLES),
+        ],
+    )
+    .into_element(),
+    Enum::new(
+        "DiscardRectangleMode",
+        "DISCARD_RECTANGLE_MODE",
+        &[Enum::member("INCLUSIVE", 0), Enum::member("EXCLUSIVE", 1)],
+    )
+    .extension(VK_EXT_DISCARD_RECTANGLES)
+    .into_element(),
+    Bitmask::new(
+        "PipelineDiscardRectangleStateCreateFlags",
+        "PipelineDiscardRectangleStateCreateFlagBits",
+        "PIPELINE_DISCARD_RECTANGLE_STATE",
+        &[],
+    )
+    .extension(VK_EXT_DISCARD_RECTANGLES)
+    .into_element(),
+    Struct::typed(
+        "PhysicalDeviceDiscardRectangleProperties",
+        "PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES",
+        VK_EXT_DISCARD_RECTANGLES.ext_enum(0) as _,
+        StructUsage::Sink,
+        &[Struct::member("maxDiscardRectangles", "u32")],
+    )
+    .extensions(&[VK_EXT_DISCARD_RECTANGLES])
+    .into_element(),
+    Struct::typed(
+        "PipelineDiscardRectangleStateCreateInfo",
+        "PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO",
+        VK_EXT_DISCARD_RECTANGLES.ext_enum(1) as _,
+        StructUsage::Source,
+        &[
+            Struct::member("flags", "VkPipelineDiscardRectangleStateCreateFlagsEXT"),
+            Struct::member("discardRectangleMode", "VkDiscardRectangleModeEXT"),
+            Struct::member("discardRectangleCount", "u32"),
+            Struct::member("pDiscardRectangles", "*const VkRect2D"),
+        ],
+    )
+    .extensions(&[VK_EXT_DISCARD_RECTANGLES])
+    .into_element(),
+    Command::inst(
+        "SetDiscardRectangle",
+        &[
+            ("firstDiscardRectangle", "u32"),
+            ("discardRectangleCount", "u32"),
+            ("pDiscardRectangles", "*const VkRect2D"),
+        ],
+    )
+    .extension(VK_EXT_DISCARD_RECTANGLES)
+    .into_element(),
     // VK_EXT_image_drm_format_modifier
     Element::ExtensionHeaderConstants2(ExtensionHeaderConstants2(VK_EXT_IMAGE_DRM_FORMAT_MODIFIER)),
     Element::Enum(Enum::extending(
         "ImageTiling",
         "IMAGE_TILING",
-        &[Enum::member("DRM_FORMAT_MODIFIER", vk_ext_enum(159, 0) as _).extension(VK_EXT_IMAGE_DRM_FORMAT_MODIFIER)],
+        &[
+            Enum::member("DRM_FORMAT_MODIFIER", VK_EXT_IMAGE_DRM_FORMAT_MODIFIER.ext_enum(0) as _)
+                .extension(VK_EXT_IMAGE_DRM_FORMAT_MODIFIER),
+        ],
     )),
     Element::Bitmask(Bitmask::extending(
         "ImageAspectFlagBits",
@@ -3430,7 +3016,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "DrmFormatModifierPropertiesList",
             "DRM_FORMAT_MODIFIER_PROPERTIES_LIST",
-            vk_ext_enum(159, 0) as _,
+            VK_EXT_IMAGE_DRM_FORMAT_MODIFIER.ext_enum(0) as _,
             StructUsage::Sink,
             &[
                 Struct::member("drmFormatModifierCount", "u32"),
@@ -3443,7 +3029,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "PhysicalDeviceImageDrmFormatModifierInfo",
             "PHYSICAL_DEVICE_IMAGE_DRM_FORMAT_MODIFIER_INFO",
-            vk_ext_enum(159, 2) as _,
+            VK_EXT_IMAGE_DRM_FORMAT_MODIFIER.ext_enum(2) as _,
             StructUsage::Source,
             &[
                 Struct::member("drmFormatModifer", "u64"),
@@ -3458,7 +3044,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ImageDrmFormatModifierListCreateInfo",
             "IMAGE_DRM_FORMAT_MODIFIER_LIST_CREATE_INFO",
-            vk_ext_enum(159, 3) as _,
+            VK_EXT_IMAGE_DRM_FORMAT_MODIFIER.ext_enum(3) as _,
             StructUsage::Source,
             &[
                 Struct::member("drmFormatModifierCount", "u32"),
@@ -3471,7 +3057,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ImageDrmFormatModifierExplicitCreateInfo",
             "IMAGE_DRM_FORMAT_MODIFIER_EXPLICIT_CREATE_INFO",
-            vk_ext_enum(159, 4) as _,
+            VK_EXT_IMAGE_DRM_FORMAT_MODIFIER.ext_enum(4) as _,
             StructUsage::Source,
             &[
                 Struct::member("drmFormatModifier", "u64"),
@@ -3485,7 +3071,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ImageDrmFormatModifierProperties",
             "IMAGE_DRM_FORMAT_MODIFIER_PROPERTIES",
-            vk_ext_enum(159, 5) as _,
+            VK_EXT_IMAGE_DRM_FORMAT_MODIFIER.ext_enum(5) as _,
             StructUsage::Sink,
             &[Struct::member("drmFormatModifier", "u64")],
         )
@@ -3507,7 +3093,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "DrmFormatModifierPropertiesList2",
             "DRM_FORMAT_MODIFIER_PROPERTIES_LIST_2",
-            vk_ext_enum(159, 6) as _,
+            VK_EXT_IMAGE_DRM_FORMAT_MODIFIER.ext_enum(6) as _,
             StructUsage::Sink,
             &[
                 Struct::member("drmFormatModifierCount", "u32"),
@@ -3551,7 +3137,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalObjectCreateInfo",
             "EXPORT_METAL_OBJECT_CREATE_INFO",
-            vk_ext_enum(312, 0) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(0) as _,
             StructUsage::Source,
             &[Struct::member("exportObjectType", "VkExportMetalObjectTypeFlagBitsEXT")],
         )
@@ -3561,7 +3147,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalObjectsInfo",
             "EXPORT_METAL_OBJECTS_INFO",
-            vk_ext_enum(312, 1) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(1) as _,
             StructUsage::Source,
             &[],
         )
@@ -3571,7 +3157,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalDeviceInfo",
             "EXPORT_METAL_DEVICE_INFO",
-            vk_ext_enum(312, 2) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(2) as _,
             StructUsage::Source,
             &[Struct::member(
                 "mtlDevice",
@@ -3584,7 +3170,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalCommandQueueInfo",
             "EXPORT_METAL_COMMAND_QUEUE_INFO",
-            vk_ext_enum(312, 3) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(3) as _,
             StructUsage::Source,
             &[
                 Struct::member("queue", "VkQueue"),
@@ -3600,7 +3186,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalBufferInfo",
             "EXPORT_METAL_BUFFER_INFO",
-            vk_ext_enum(312, 4) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(4) as _,
             StructUsage::Source,
             &[
                 Struct::member("buffer", "VkBuffer"),
@@ -3613,7 +3199,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ImportMetalBufferInfo",
             "IMPORT_METAL_BUFFER_INFO",
-            vk_ext_enum(312, 5) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(5) as _,
             StructUsage::Sink,
             &[Struct::member(
                 "mtlBuffer",
@@ -3626,7 +3212,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalTextureInfo",
             "EXPORT_METAL_TEXTURE_INFO",
-            vk_ext_enum(312, 6) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(6) as _,
             StructUsage::Source,
             &[
                 Struct::member("image", "VkImage"),
@@ -3642,7 +3228,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ImportMetalTextureInfo",
             "IMPORT_METAL_TEXTURE_INFO",
-            vk_ext_enum(312, 7) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(7) as _,
             StructUsage::Sink,
             &[
                 Struct::member("plane", "VkImageAspectFlagBits"),
@@ -3655,7 +3241,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalIOSurfaceInfo",
             "EXPORT_METAL_IO_SURFACE_INFO",
-            vk_ext_enum(312, 8) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(8) as _,
             StructUsage::Source,
             &[
                 Struct::member("image", "VkImage"),
@@ -3668,7 +3254,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ImportMetalIOSurfaceInfo",
             "IMPORT_METAL_IO_SURFACE_INFO",
-            vk_ext_enum(312, 9) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(9) as _,
             StructUsage::Sink,
             &[Struct::member(
                 "ioSurface",
@@ -3681,7 +3267,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ExportMetalSharedEVentInfo",
             "EXPORT_METAL_SHARED_EVENT_INFO",
-            vk_ext_enum(312, 10) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(10) as _,
             StructUsage::Source,
             &[
                 Struct::member("semaphore", "VkSemaphore"),
@@ -3695,7 +3281,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "ImportMetalSharedEventInfo",
             "IMPORT_METAL_SHARED_EVENT_INFO",
-            vk_ext_enum(312, 11) as _,
+            VK_EXT_METAL_OBJECTS.ext_enum(11) as _,
             StructUsage::Sink,
             &[Struct::member(
                 "mtlSharedEvent",
@@ -3729,7 +3315,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "MacOSSurfaceCreateInfo",
             "MACOS_SURFACE_CREATE_INFO",
-            vk_ext_enum(124, 0) as _,
+            VK_MVK_MACOS_SURFACE.ext_enum(0) as _,
             StructUsage::Source,
             &[
                 Struct::member("flags", "VkMacOSSurfaceCreateFlagsMVK"),
@@ -3767,7 +3353,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "IOSSurfaceCreateInfo",
             "IOS_SURFACE_CREATE_INFO",
-            vk_ext_enum(123, 0) as _,
+            VK_MVK_IOS_SURFACE.ext_enum(0) as _,
             StructUsage::Source,
             &[
                 Struct::member("flags", "VkIOSSurfaceCreateFlagsMVK"),
@@ -3808,7 +3394,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "DisplayPresentInfo",
             "DISPLAY_PRESENT_INFO",
-            vk_ext_enum(4, 0) as _,
+            VK_KHR_DISPLAY_SWAPCHAIN.ext_enum(0) as _,
             StructUsage::Source,
             &[
                 Struct::member("srcRect", "VkRect2D"),
@@ -3848,7 +3434,7 @@ pub const ELEMENTS: &[Element] = &[
     Element::Enum(Enum::extending(
         "Filter",
         "FILTER",
-        &[Enum::member("CUBIC", vk_ext_enum(16, 0) as _).extension(VK_IMG_FILTER_CUBIC)],
+        &[Enum::member("CUBIC", VK_IMG_FILTER_CUBIC.ext_enum(0) as _).extension(VK_IMG_FILTER_CUBIC)],
     )),
     Element::Bitmask(Bitmask::extending(
         "FormatFeatureFlagBits",
@@ -3861,14 +3447,18 @@ pub const ELEMENTS: &[Element] = &[
         "Format",
         "FORMAT",
         &[
-            Enum::member("PVRTC1_2BPP_UNORM_BLOCK", vk_ext_enum(55, 0) as _).extension(VK_IMG_FORMAT_PVRTC),
-            Enum::member("PVRTC1_4BPP_UNORM_BLOCK", vk_ext_enum(55, 1) as _).extension(VK_IMG_FORMAT_PVRTC),
-            Enum::member("PVRTC2_2BPP_UNORM_BLOCK", vk_ext_enum(55, 2) as _).extension(VK_IMG_FORMAT_PVRTC),
-            Enum::member("PVRTC2_4BPP_UNORM_BLOCK", vk_ext_enum(55, 3) as _).extension(VK_IMG_FORMAT_PVRTC),
-            Enum::member("PVRTC1_2BPP_SRGB_BLOCK", vk_ext_enum(55, 4) as _).extension(VK_IMG_FORMAT_PVRTC),
-            Enum::member("PVRTC1_4BPP_SRGB_BLOCK", vk_ext_enum(55, 5) as _).extension(VK_IMG_FORMAT_PVRTC),
-            Enum::member("PVRTC2_2BPP_SRGB_BLOCK", vk_ext_enum(55, 6) as _).extension(VK_IMG_FORMAT_PVRTC),
-            Enum::member("PVRTC2_4BPP_SRGB_BLOCK", vk_ext_enum(55, 7) as _).extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC1_2BPP_UNORM_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(0) as _)
+                .extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC1_4BPP_UNORM_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(1) as _)
+                .extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC2_2BPP_UNORM_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(2) as _)
+                .extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC2_4BPP_UNORM_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(3) as _)
+                .extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC1_2BPP_SRGB_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(4) as _).extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC1_4BPP_SRGB_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(5) as _).extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC2_2BPP_SRGB_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(6) as _).extension(VK_IMG_FORMAT_PVRTC),
+            Enum::member("PVRTC2_4BPP_SRGB_BLOCK", VK_IMG_FORMAT_PVRTC.ext_enum(7) as _).extension(VK_IMG_FORMAT_PVRTC),
         ],
     )),
     // VK_AMD_gcn_shader
@@ -3901,7 +3491,7 @@ pub const ELEMENTS: &[Element] = &[
         Struct::typed(
             "PhysicalDeviceMultiviewPerViewAttributesProperties",
             "PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_ATTRIBUTES_PROPERTIES",
-            vk_ext_enum(98, 0) as _,
+            VK_NVX_MULTIVIEW_PER_VIEW_ATTRIBUTES.ext_enum(0) as _,
             StructUsage::Sink,
             &[Struct::member("perViewPositionAllComponents", TY_VK_BOOL)],
         )

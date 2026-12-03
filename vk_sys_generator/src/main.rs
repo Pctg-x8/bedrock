@@ -1277,8 +1277,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pfnInternalFree", "Option<PFN_vkInternalFreeNotification>"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "ApplicationInfo",
+        "APPLICATION_INFO",
+        0,
+        StructUsage::Source,
         &[
             Struct::member("pApplicationName", "*const core::ffi::c_char"),
             Struct::member("applicationVersion", "u32"),
@@ -1286,8 +1289,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("engineVersion", "u32"),
             Struct::member("apiVersion", "u32"),
         ],
-    )
-    .stype("APPLICATION_INFO", 0, StructUsage::Source),
+    ),
     Struct::new(
         "AttachmentDescription",
         &[
@@ -1310,8 +1312,11 @@ const STRUCTS: &[Struct] = &[
         ],
     )
     .copyable(),
-    Struct::new(
+    Struct::typed(
         "BindSparseInfo",
+        "BIND_SPARSE_INFO",
+        7,
+        StructUsage::Source,
         &[
             Struct::member("waitSemaphoreCount", "u32"),
             Struct::member("pWaitSemaphores", "*const VkSemaphore"),
@@ -1324,8 +1329,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("signalSemaphoreCount", "u32"),
             Struct::member("pSignalSemaphores", "*const VkSemaphore"),
         ],
-    )
-    .stype("BIND_SPARSE_INFO", 7, StructUsage::Source),
+    ),
     Struct::new(
         "BufferCopy",
         &[
@@ -1334,8 +1338,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("size", DEVICE_SIZE_TYPE),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "BufferCreateInfo",
+        "BUFFER_CREATE_INFO",
+        12,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkBufferCreateFlags"),
             Struct::member("size", DEVICE_SIZE_TYPE),
@@ -1344,8 +1351,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("queueFamilyIndexCount", "u32"),
             Struct::member("pQueueFamilyIndices", "*const u32"),
         ],
-    )
-    .stype("BUFFER_CREATE_INFO", 12, StructUsage::Source),
+    ),
     Struct::new(
         "BufferImageCopy",
         &[
@@ -1357,8 +1363,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("imageExtent", "VkExtent3D"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "BufferMemoryBarrier",
+        "BUFFER_MEMORY_BARRIER",
+        44,
+        StructUsage::Source,
         &[
             Struct::member("srcAccessMask", "VkAccessFlags"),
             Struct::member("dstAccessMask", "VkAccessFlags"),
@@ -1368,10 +1377,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("offset", "VkDeviceSize"),
             Struct::member("size", "VkDeviceSize"),
         ],
-    )
-    .stype("BUFFER_MEMORY_BARRIER", 44, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "BufferViewCreateInfo",
+        "BUFFER_VIEW_CREATE_INFO",
+        13,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkBufferViewCreateFlags"),
             Struct::member("buffer", "VkBuffer"),
@@ -1379,8 +1390,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("offset", DEVICE_SIZE_TYPE),
             Struct::member("range", DEVICE_SIZE_TYPE),
         ],
-    )
-    .stype("BUFFER_VIEW_CREATE_INFO", 13, StructUsage::Source),
+    ),
     Struct::new(
         "ClearAttachment",
         &[
@@ -1406,25 +1416,32 @@ const STRUCTS: &[Struct] = &[
             Struct::member("layerCount", "u32"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "CommandBufferAllocateInfo",
+        "COMMAND_BUFFER_ALLOCATE_INFO",
+        40,
+        StructUsage::Source,
         &[
             Struct::member("commandPool", "VkCommandPool"),
             Struct::member("level", "VkCommandBufferLevel"),
             Struct::member("commandBufferCount", "u32"),
         ],
-    )
-    .stype("COMMAND_BUFFER_ALLOCATE_INFO", 40, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "CommandBufferBeginInfo",
+        "COMMAND_BUFFER_BEGIN_INFO",
+        42,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkCommandBufferUsageFlags"),
             Struct::member("pInheritanceInfo", "*const VkCommandBufferInheritanceInfo"),
         ],
-    )
-    .stype("COMMAND_BUFFER_BEGIN_INFO", 42, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "CommandBufferInheritanceInfo",
+        "COMMAND_BUFFER_INHERITANCE_INFO",
+        41,
+        StructUsage::Source,
         &[
             Struct::member("renderPass", "Option<VkRenderPass>"),
             Struct::member("subpass", "u32"),
@@ -1433,16 +1450,17 @@ const STRUCTS: &[Struct] = &[
             Struct::member("queryFlags", "VkQueryControlFlags"),
             Struct::member("pipelineStatistics", "VkQueryPipelineStatisticFlags"),
         ],
-    )
-    .stype("COMMAND_BUFFER_INHERITANCE_INFO", 41, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "CommandPoolCreateInfo",
+        "COMMAND_POOL_CREATE_INFO",
+        39,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkCommandPoolCreateFlags"),
             Struct::member("queueFamilyIndex", "u32"),
         ],
-    )
-    .stype("COMMAND_POOL_CREATE_INFO", 39, StructUsage::Source),
+    ),
     Struct::new(
         "ComponentMapping",
         &[
@@ -1453,8 +1471,11 @@ const STRUCTS: &[Struct] = &[
         ],
     )
     .copyable(),
-    Struct::new(
+    Struct::typed(
         "ComputePipelineCreateInfo",
+        "COMPUTE_PIPELINE_CREATE_INFO",
+        29,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineCreateFlags"),
             Struct::member("stage", "VkPipelineShaderStageCreateInfo"),
@@ -1462,10 +1483,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("basePipelineHandle", "Option<VkPipeline>"),
             Struct::member("basePipelineIndex", "i32"),
         ],
-    )
-    .stype("COMPUTE_PIPELINE_CREATE_INFO", 29, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "CopyDescriptorSet",
+        "COPY_DESCRIPTOR_SET",
+        36,
+        StructUsage::Source,
         &[
             Struct::member("srcSet", "VkDescriptorSet"),
             Struct::member("srcBinding", "u32"),
@@ -1475,8 +1498,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("dstArrayElement", "u32"),
             Struct::member("descriptorCount", "u32"),
         ],
-    )
-    .stype("COPY_DESCRIPTOR_SET", 36, StructUsage::Source),
+    ),
     Struct::new(
         "DescriptorBufferInfo",
         &[
@@ -1493,16 +1515,18 @@ const STRUCTS: &[Struct] = &[
             Struct::member("imageLayout", "VkImageLayout"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "DescriptorPoolCreateInfo",
+        "DESCRIPTOR_POOL_CREATE_INFO",
+        33,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkDescriptorPoolCreateFlags"),
             Struct::member("maxSets", "u32"),
             Struct::member("poolSizeCount", "u32"),
             Struct::member("pPoolSizes", "*const VkDescriptorPoolSize"),
         ],
-    )
-    .stype("DESCRIPTOR_POOL_CREATE_INFO", 33, StructUsage::Source),
+    ),
     Struct::new(
         "DescriptorPoolSize",
         &[
@@ -1510,15 +1534,17 @@ const STRUCTS: &[Struct] = &[
             Struct::member("descriptorCount", "u32"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "DescriptorSetAllocateInfo",
+        "DESCRIPTOR_SET_ALLOCATE_INFO",
+        34,
+        StructUsage::Source,
         &[
             Struct::member("descriptorPool", "VkDescriptorPool"),
             Struct::member("descriptorSetCount", "u32"),
             Struct::member("pSetLayouts", "*const VkDescriptorSetLayout"),
         ],
-    )
-    .stype("DESCRIPTOR_SET_ALLOCATE_INFO", 34, StructUsage::Source),
+    ),
     Struct::new(
         "DescriptorSetLayoutBinding",
         &[
@@ -1529,15 +1555,17 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pImmutableSamplers", "*const VkSampler"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "DescriptorSetLayoutCreateInfo",
+        "DESCRIPTOR_SET_LAYOUT_CREATE_INFO",
+        32,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkDescriptorSetLayoutCreateFlags"),
             Struct::member("bindingCount", "u32"),
             Struct::member("pBindings", "*const VkDescriptorSetLayoutBinding"),
         ],
-    )
-    .stype("DESCRIPTOR_SET_LAYOUT_CREATE_INFO", 32, StructUsage::Source),
+    ),
     Struct::typed(
         "DescriptorSetLayoutSupport",
         "DESCRIPTOR_SET_LAYOUT_SUPPORT",
@@ -1547,8 +1575,11 @@ const STRUCTS: &[Struct] = &[
     )
     .extensions_old(&[("KHR", "maintenance3")])
     .promoted("1_1"),
-    Struct::new(
+    Struct::typed(
         "DeviceCreateInfo",
+        "DEVICE_CREATE_INFO",
+        3,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkDeviceCreateFlags"),
             Struct::member("queueCreateInfoCount", "u32"),
@@ -1559,8 +1590,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("ppEnabledExtensionNames", "*const *const core::ffi::c_char"),
             Struct::member("pEnabledFeatures", "*const VkPhysicalDeviceFeatures"),
         ],
-    )
-    .stype("DEVICE_CREATE_INFO", 3, StructUsage::Source),
+    ),
     Struct::typed(
         "DeviceGroupCreateInfo",
         "DEVICE_GROUP_CREATE_INFO",
@@ -1573,16 +1603,18 @@ const STRUCTS: &[Struct] = &[
     )
     .extensions_old(&[("KHR", "device_group_creation")])
     .promoted("1_1"),
-    Struct::new(
+    Struct::typed(
         "DeviceQueueCreateInfo",
+        "DEVICE_QUEUE_CREATE_INFO",
+        2,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkDeviceQueueCreateFlags"),
             Struct::member("queueFamilyIndex", "u32"),
             Struct::member("queueCount", "u32"),
             Struct::member("pQueuePriorities", "*const core::ffi::c_float"),
         ],
-    )
-    .stype("DEVICE_QUEUE_CREATE_INFO", 2, StructUsage::Source),
+    ),
     Struct::new(
         "DispatchIndirectCommand",
         &[
@@ -1640,10 +1672,12 @@ const STRUCTS: &[Struct] = &[
     .copyable()
     .equatable()
     .hashable(),
-    Struct::new("FenceCreateInfo", &[Struct::member("flags", "VkFenceCreateFlags")]).stype(
+    Struct::typed(
+        "FenceCreateInfo",
         "FENCE_CREATE_INFO",
         8,
         StructUsage::Source,
+        &[Struct::member("flags", "VkFenceCreateFlags")],
     ),
     Struct::new(
         "FormatProperties",
@@ -1653,8 +1687,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("bufferFeatures", "VkFormatFeatureFlags"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "FramebufferCreateInfo",
+        "FRAMEBUFFER_CREATE_INFO",
+        37,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkFramebufferCreateFlags"),
             Struct::member("renderPass", "VkRenderPass"),
@@ -1664,10 +1701,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("height", "u32"),
             Struct::member("layers", "u32"),
         ],
-    )
-    .stype("FRAMEBUFFER_CREATE_INFO", 37, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "GraphicsPipelineCreateInfo",
+        "GRAPHICS_PIPELINE_CREATE_INFO",
+        28,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineCreateFlags"),
             Struct::member("stageCount", "u32"),
@@ -1687,8 +1726,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("basePipelineHandle", "Option<VkPipeline>"),
             Struct::member("basePipelineIndex", "i32"),
         ],
-    )
-    .stype("GRAPHICS_PIPELINE_CREATE_INFO", 28, StructUsage::Source),
+    ),
     Struct::new(
         "ImageBlit",
         &[
@@ -1708,8 +1746,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("extent", "VkExtent3D"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "ImageCreateInfo",
+        "IMAGE_CREATE_INFO",
+        14,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkImageCreateFlags"),
             Struct::member("imageType", "VkImageType"),
@@ -1725,8 +1766,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pQueueFamilyIndices", "*const u32"),
             Struct::member("initialLayout", "VkImageLayout"),
         ],
-    )
-    .stype("IMAGE_CREATE_INFO", 14, StructUsage::Source),
+    ),
     Struct::new(
         "ImageFormatProperties",
         &[
@@ -1790,8 +1830,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("layerCount", "u32"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "ImageViewCreateInfo",
+        "IMAGE_VIEW_CREATE_INFO",
+        15,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkImageViewCreateFlags"),
             Struct::member("image", "VkImage"),
@@ -1800,10 +1843,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("components", "VkComponentMapping"),
             Struct::member("subresourceRange", "VkImageSubresourceRange"),
         ],
-    )
-    .stype("IMAGE_VIEW_CREATE_INFO", 15, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "InstanceCreateInfo",
+        "INSTANCE_CREATE_INFO",
+        1,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkInstanceCreateFlags"),
             Struct::member("pApplicationInfo", "*const VkApplicationInfo"),
@@ -1812,8 +1857,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("enabledExtensionCount", "u32"),
             Struct::member("ppEnabledExtensionNames", "*const *const core::ffi::c_char"),
         ],
-    )
-    .stype("INSTANCE_CREATE_INFO", 1, StructUsage::Source),
+    ),
     Struct::new(
         "LayerProperties",
         &[
@@ -1823,31 +1867,37 @@ const STRUCTS: &[Struct] = &[
             Struct::member("description", "crate::FixedCStrBuffer<VK_MAX_DESCRIPTION_SIZE>"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "MappedMemoryRange",
+        "MAPPED_MEMORY_RANGE",
+        6,
+        StructUsage::Source,
         &[
             Struct::member("memory", "VkDeviceMemory"),
             Struct::member("offset", DEVICE_SIZE_TYPE),
             Struct::member("size", DEVICE_SIZE_TYPE),
         ],
-    )
-    .stype("MAPPED_MEMORY_RANGE", 6, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "MemoryAllocateInfo",
+        "MEMORY_ALLOCATE_INFO",
+        5,
+        StructUsage::Source,
         &[
             Struct::member("allocationSize", DEVICE_SIZE_TYPE),
             Struct::member("memoryTypeIndex", "u32"),
         ],
-    )
-    .stype("MEMORY_ALLOCATE_INFO", 5, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "MemoryBarrier",
+        "MEMORY_BARRIER",
+        46,
+        StructUsage::Source,
         &[
             Struct::member("srcAccessMask", "VkAccessFlags"),
             Struct::member("dstAccessMask", "VkAccessFlags"),
         ],
-    )
-    .stype("MEMORY_BARRIER", 46, StructUsage::Source),
+    ),
     Struct::new(
         "MemoryRequirements",
         &[
@@ -2129,14 +2179,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("residencyNonResidentStrict", "VkBool32"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "PhysicalDeviceSurfaceInfo2",
-        &[Struct::member("surface", "VkSurfaceKHR")],
-    )
-    .stype(
         "PHYSICAL_DEVICE_SURFACE_INFO_2",
         vk_ext_enum(120, 0) as _,
         StructUsage::Source,
+        &[Struct::member("surface", "VkSurfaceKHR")],
     )
     .extensions_old(&[("KHR", "get_surface_capabilities2")]),
     Struct::typed(
@@ -2151,15 +2199,17 @@ const STRUCTS: &[Struct] = &[
     )
     .extensions_old(&[("KHR", "variable_pointers")])
     .promoted("1_1"),
-    Struct::new(
+    Struct::typed(
         "PipelineCacheCreateInfo",
+        "PIPELINE_CACHE_CREATE_INFO",
+        17,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineCacheCreateFlags"),
             Struct::member("initialDataSize", "usize"),
             Struct::member("pInitialData", "*const core::ffi::c_void"),
         ],
-    )
-    .stype("PIPELINE_CACHE_CREATE_INFO", 17, StructUsage::Source),
+    ),
     Struct::new(
         "PipelineColorBlendAttachmentState",
         &[
@@ -2173,8 +2223,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("colorWriteMask", "VkColorComponentFlags"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "PipelineColorBlendStateCreateInfo",
+        "PIPELINE_COLOR_BLEND_STATE_CREATE_INFO",
+        26,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineColorBlendStateCreateFlags"),
             Struct::member("logicOpEnable", "VkBool32"),
@@ -2183,10 +2236,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pAttachments", "*const VkPipelineColorBlendAttachmentState"),
             Struct::member("blendConstants", "[core::ffi::c_float; 4]"),
         ],
-    )
-    .stype("PIPELINE_COLOR_BLEND_STATE_CREATE_INFO", 26, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineDepthStencilStateCreateInfo",
+        "PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO",
+        25,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineDepthStencilStateCreateFlags"),
             Struct::member("depthTestEnable", "VkBool32"),
@@ -2199,28 +2254,34 @@ const STRUCTS: &[Struct] = &[
             Struct::member("minDepthBounds", "core::ffi::c_float"),
             Struct::member("maxDepthBounds", "core::ffi::c_float"),
         ],
-    )
-    .stype("PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO", 25, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineDynamicStateCreateInfo",
+        "PIPELINE_DYNAMIC_STATE_CREATE_INFO",
+        27,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineDynamicStateCreateFlags"),
             Struct::member("dynamicStateCount", "u32"),
             Struct::member("pDynamicStates", "*const VkDynamicState"),
         ],
-    )
-    .stype("PIPELINE_DYNAMIC_STATE_CREATE_INFO", 27, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineInputAssemblyStateCreateInfo",
+        "PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO",
+        20,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineInputAssemblyStateCreateFlags"),
             Struct::member("topology", "VkPrimitiveTopology"),
             Struct::member("primitiveRestartEnable", "VkBool32"),
         ],
-    )
-    .stype("PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO", 20, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineLayoutCreateInfo",
+        "PIPELINE_LAYOUT_CREATE_INFO",
+        30,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineLayoutCreateFlags"),
             Struct::member("setLayoutCount", "u32"),
@@ -2228,10 +2289,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pushConstantRangeCount", "u32"),
             Struct::member("pPushConstantRanges", "*const VkPushConstantRange"),
         ],
-    )
-    .stype("PIPELINE_LAYOUT_CREATE_INFO", 30, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineMultisampleStateCreateInfo",
+        "PIPELINE_MULTISAMPLE_STATE_CREATE_INFO",
+        24,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineMultisampleStateCreateFlags"),
             Struct::member("rasterizationSamples", "VkSampleCountFlagBits"),
@@ -2241,10 +2304,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("alphaToCoverageEnable", "VkBool32"),
             Struct::member("alphaToOneEnable", "VkBool32"),
         ],
-    )
-    .stype("PIPELINE_MULTISAMPLE_STATE_CREATE_INFO", 24, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineRasterizationStateCreateInfo",
+        "PIPELINE_RASTERIZATION_STATE_CREATE_INFO",
+        23,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineRasterizationStateCreateFlags"),
             Struct::member("depthClampEnable", "VkBool32"),
@@ -2258,10 +2323,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("depthBiasSlopeFactor", "core::ffi::c_float"),
             Struct::member("lineWidth", "core::ffi::c_float"),
         ],
-    )
-    .stype("PIPELINE_RASTERIZATION_STATE_CREATE_INFO", 23, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineShaderStageCreateInfo",
+        "PIPELINE_SHADER_STAGE_CREATE_INFO",
+        18,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineShaderStageCreateFlags"),
             Struct::member("stage", "VkShaderStageFlagBits"),
@@ -2269,18 +2336,22 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pName", "*const core::ffi::c_char"),
             Struct::member("pSpecializationInfo", "*const VkSpecializationInfo"),
         ],
-    )
-    .stype("PIPELINE_SHADER_STAGE_CREATE_INFO", 18, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineTessellationStateCreateInfo",
+        "PIPELINE_TESSELLATION_STATE_CREATE_INFO",
+        21,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineTessellationStateCreateFlags"),
             Struct::member("patchControlPoints", "u32"),
         ],
-    )
-    .stype("PIPELINE_TESSELLATION_STATE_CREATE_INFO", 21, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineVertexInputStateCreateInfo",
+        "PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO",
+        19,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineVertexInputStateCreateFlags"),
             Struct::member("vertexBindingDescriptionCount", "u32"),
@@ -2291,10 +2362,12 @@ const STRUCTS: &[Struct] = &[
                 "*const VkVertexInputAttributeDescription",
             ),
         ],
-    )
-    .stype("PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO", 19, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "PipelineViewportStateCreateInfo",
+        "PIPELINE_VIEWPORT_STATE_CREATE_INFO",
+        22,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkPipelineViewportStateCreateFlags"),
             Struct::member("viewportCount", "u32"),
@@ -2302,8 +2375,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("scissorCount", "u32"),
             Struct::member("pScissors", "*const VkRect2D"),
         ],
-    )
-    .stype("PIPELINE_VIEWPORT_STATE_CREATE_INFO", 22, StructUsage::Source),
+    ),
     Struct::new(
         "PushConstantRange",
         &[
@@ -2312,16 +2384,18 @@ const STRUCTS: &[Struct] = &[
             Struct::member("size", "u32"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "QueryPoolCreateInfo",
+        "QUERY_POOL_CREATE_INFO",
+        11,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkQueryPoolCreateFlags"),
             Struct::member("queryType", "VkQueryType"),
             Struct::member("queryCount", "u32"),
             Struct::member("pipelineStatistics", "VkQueryPipelineStatisticFlags"),
         ],
-    )
-    .stype("QUERY_POOL_CREATE_INFO", 11, StructUsage::Source),
+    ),
     Struct::new(
         "QueueFamilyProperties",
         &[
@@ -2341,8 +2415,11 @@ const STRUCTS: &[Struct] = &[
     .copyable()
     .equatable()
     .hashable(),
-    Struct::new(
+    Struct::typed(
         "RenderPassBeginInfo",
+        "RENDER_PASS_BEGIN_INFO",
+        43,
+        StructUsage::Source,
         &[
             Struct::member("renderPass", "VkRenderPass"),
             Struct::member("framebuffer", "VkFramebuffer"),
@@ -2350,10 +2427,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("clearValueCount", "u32"),
             Struct::member("pClearValues", "*const VkClearValue"),
         ],
-    )
-    .stype("RENDER_PASS_BEGIN_INFO", 43, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "RenderPassCreateInfo",
+        "RENDER_PASS_CREATE_INFO",
+        38,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkRenderPassCreateFlags"),
             Struct::member("attachmentCount", "u32"),
@@ -2363,10 +2442,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("dependencyCount", "u32"),
             Struct::member("pDependencies", "*const VkSubpassDependency"),
         ],
-    )
-    .stype("RENDER_PASS_CREATE_INFO", 38, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "SamplerCreateInfo",
+        "SAMPLER_CREATE_INFO",
+        31,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkSamplerCreateFlags"),
             Struct::member("magFilter", "VkFilter"),
@@ -2385,22 +2466,25 @@ const STRUCTS: &[Struct] = &[
             Struct::member("borderColor", "VkBorderColor"),
             Struct::member("unnormalizedCoordinates", "VkBool32"),
         ],
-    )
-    .stype("SAMPLER_CREATE_INFO", 31, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "SemaphoreCreateInfo",
+        "SEMAPHORE_CREATE_INFO",
+        9,
+        StructUsage::Source,
         &[Struct::member("flags", "VkSemaphoreCreateFlags")],
-    )
-    .stype("SEMAPHORE_CREATE_INFO", 9, StructUsage::Source),
-    Struct::new(
+    ),
+    Struct::typed(
         "ShaderModuleCreateInfo",
+        "SHADER_MODULE_CREATE_INFO",
+        16,
+        StructUsage::Source,
         &[
             Struct::member("flags", "VkShaderModuleCreateFlags"),
             Struct::member("codeSize", "usize"),
             Struct::member("pCode", "*const u32"),
         ],
-    )
-    .stype("SHADER_MODULE_CREATE_INFO", 16, StructUsage::Source),
+    ),
     Struct::new(
         "SparseBufferMemoryBindInfo",
         &[
@@ -2493,8 +2577,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("reference", "u32"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "SubmitInfo",
+        "SUBMIT_INFO",
+        4,
+        StructUsage::Source,
         &[
             Struct::member("waitSemaphoreCount", "u32"),
             Struct::member("pWaitSemaphores", "*const VkSemaphore"),
@@ -2504,8 +2591,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("signalSemaphoreCount", "u32"),
             Struct::member("pSignalSemaphores", "*const VkSemaphore"),
         ],
-    )
-    .stype("SUBMIT_INFO", 4, StructUsage::Source),
+    ),
     Struct::new(
         "SubpassDependency",
         &[
@@ -2589,8 +2675,11 @@ const STRUCTS: &[Struct] = &[
             Struct::member("maxDepth", "core::ffi::c_float"),
         ],
     ),
-    Struct::new(
+    Struct::typed(
         "Win32KeyedMutexAcquireReleaseInfo",
+        "WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO",
+        vk_ext_enum(76, 0) as _,
+        StructUsage::Source,
         &[
             Struct::member("acquireCount", "u32"),
             Struct::member("pAcquireSyncs", "*const VkDeviceMemory"),
@@ -2601,14 +2690,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pReleaseKeys", "*const u64"),
         ],
     )
-    .stype(
-        "WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO",
-        vk_ext_enum(76, 0) as _,
-        StructUsage::Source,
-    )
     .extensions_old(&[("KHR", "win32_keyed_mutex")]),
-    Struct::new(
+    Struct::typed(
         "WriteDescriptorSet",
+        "WRITE_DESCRIPTOR_SET",
+        35,
+        StructUsage::Source,
         &[
             Struct::member("dstSet", "VkDescriptorSet"),
             Struct::member("dstBinding", "u32"),
@@ -2619,8 +2706,7 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pBufferInfo", "*const VkDescriptorBufferInfo"),
             Struct::member("pTexelBufferView", "*const VkBufferView"),
         ],
-    )
-    .stype("WRITE_DESCRIPTOR_SET", 35, StructUsage::Source),
+    ),
 ];
 
 const UNIONS: &[Union] = &[
