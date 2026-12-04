@@ -27,6 +27,24 @@ impl SubpassIndex {
 #[derive(Clone)]
 pub struct AttachmentDescription2(brvk::VkAttachmentDescription2KHR);
 impl AttachmentDescription2 {
+    /// # Safety
+    ///
+    /// validity of underlying structure must be assumed.
+    #[inline(always)]
+    pub const unsafe fn from_raw(raw: brvk::VkAttachmentDescription2KHR) -> Self {
+        Self(raw)
+    }
+
+    #[inline(always)]
+    pub const fn into_raw(self) -> brvk::VkAttachmentDescription2KHR {
+        self.0
+    }
+
+    #[inline(always)]
+    pub const fn as_raw(&self) -> &brvk::VkAttachmentDescription2KHR {
+        &self.0
+    }
+
     pub const fn new(format: brvk::VkFormat) -> Self {
         Self(brvk::VkAttachmentDescription2KHR {
             sType: brvk::VkAttachmentDescription2KHR::TYPE,

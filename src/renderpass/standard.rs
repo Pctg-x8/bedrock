@@ -4,7 +4,7 @@ use crate::ffi_helper::slice_as_ptr_empty_null;
 use crate::*;
 
 #[repr(transparent)]
-pub struct AttachmentDescription(brvk::VkAttachmentDescription);
+pub struct AttachmentDescription(pub brvk::VkAttachmentDescription);
 impl AttachmentDescription {
     pub const fn new(format: brvk::VkFormat, init_layout: ImageLayout, fin_layout: ImageLayout) -> Self {
         Self(brvk::VkAttachmentDescription {
