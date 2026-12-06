@@ -126,6 +126,28 @@ pub struct SubpassDescription<'r> {
     preserve_lifetime: core::marker::PhantomData<&'r [u32]>,
 }
 impl<'r> SubpassDescription<'r> {
+    /// # Safety
+    ///
+    /// validity of references in the raw structure is assumed.
+    pub const unsafe fn from_raw(raw: brvk::VkSubpassDescription) -> Self {
+        Self {
+            base: raw,
+            input_lifetime: core::marker::PhantomData,
+            color_lifetime: core::marker::PhantomData,
+            resolve_lifetime: core::marker::PhantomData,
+            depth_stencil_lifetime: core::marker::PhantomData,
+            preserve_lifetime: core::marker::PhantomData,
+        }
+    }
+
+    pub const fn into_raw(self) -> brvk::VkSubpassDescription {
+        self.base
+    }
+
+    pub const fn as_raw(&self) -> &brvk::VkSubpassDescription {
+        &self.base
+    }
+
     pub const fn new() -> Self {
         Self {
             base: brvk::VkSubpassDescription {
