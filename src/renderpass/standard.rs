@@ -83,6 +83,7 @@ impl AttachmentDescription {
 }
 
 #[repr(transparent)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct AttachmentReference(pub brvk::VkAttachmentReference);
 impl AttachmentReference {
     pub const UNUSED: Self = Self(brvk::VkAttachmentReference {

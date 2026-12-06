@@ -1933,7 +1933,7 @@ impl<'d> ComputePipelineCreateInfo<'d> {
 }
 
 /// Bitmask specifying pipeline stages
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[bitflags_newtype]
 pub struct PipelineStageFlags(pub brvk::VkPipelineStageFlags);
 impl PipelineStageFlags {

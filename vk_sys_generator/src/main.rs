@@ -1311,7 +1311,9 @@ const STRUCTS: &[Struct] = &[
             Struct::member("layout", "VkImageLayout"),
         ],
     )
-    .copyable(),
+    .copyable()
+    .equatable()
+    .hashable(),
     Struct::typed(
         "BindSparseInfo",
         "BIND_SPARSE_INFO",

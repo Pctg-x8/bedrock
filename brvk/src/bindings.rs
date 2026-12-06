@@ -843,198 +843,6 @@ pub union VkDescriptorDataEXT {
     pub pStorageBuffer: *const VkDescriptorAddressInfoEXT,
     pub accelerationStructure: VkDeviceAddress,
 }
-
-#[cfg(feature = "VK_EXT_external_memory_host")]
-#[rustfmt::skip]
-pub const VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME: &str = "VK_EXT_external_memory_host";
-#[cfg(feature = "VK_EXT_external_memory_host")]
-#[rustfmt::skip]
-pub const VK_EXT_EXTERNAL_MEMORY_HOST_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_vertex_attribute_divisor")]
-#[rustfmt::skip]
-pub const VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME: &str = "VK_EXT_vertex_attribute_divisor";
-#[cfg(feature = "VK_EXT_vertex_attribute_divisor")]
-#[rustfmt::skip]
-pub const VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_sample_locations")]
-#[rustfmt::skip]
-pub const VK_EXT_SAMPLE_LOCATIONS_EXTENSION_NAME: &str = "VK_EXT_sample_locations";
-#[cfg(feature = "VK_EXT_sample_locations")]
-#[rustfmt::skip]
-pub const VK_EXT_SAMPLE_LOCATIONS_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_NV_fragment_coverage_to_color")]
-#[rustfmt::skip]
-pub const VK_NV_FRAGMENT_COVERAGE_TO_COLOR_EXTENSION_NAME: &str = "VK_NV_fragment_coverage_to_color";
-#[cfg(feature = "VK_NV_fragment_coverage_to_color")]
-#[rustfmt::skip]
-pub const VK_NV_FRAGMENT_COVERAGE_TO_COLOR_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_NV_framebuffer_mixed_samples")]
-#[rustfmt::skip]
-pub const VK_NV_FRAMEBUFFER_MIXED_SAMPLES_EXTENSION_NAME: &str = "VK_NV_framebuffer_mixed_samples";
-#[cfg(feature = "VK_NV_framebuffer_mixed_samples")]
-#[rustfmt::skip]
-pub const VK_NV_FRAMEBUFFER_MIXED_SAMPLES_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_global_priority")]
-#[rustfmt::skip]
-pub const VK_EXT_GLOBAL_PRIORITY_EXTENSION_NAME: &str = "VK_EXT_global_priority";
-#[cfg(feature = "VK_EXT_global_priority")]
-#[rustfmt::skip]
-pub const VK_EXT_GLOBAL_PRIORITY_SPEC_VERSION: usize = 2;
-
-#[cfg(feature = "VK_NV_viewport_swizzle")]
-#[rustfmt::skip]
-pub const VK_NV_VIEWPORT_SWIZZLE_EXTENSION_NAME: &str = "VK_NV_viewport_swizzle";
-#[cfg(feature = "VK_NV_viewport_swizzle")]
-#[rustfmt::skip]
-pub const VK_NV_VIEWPORT_SWIZZLE_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_hdr_metadata")]
-#[rustfmt::skip]
-pub const VK_EXT_HDR_METADATA_EXTENSION_NAME: &str = "VK_EXT_hdr_metadata";
-#[cfg(feature = "VK_EXT_hdr_metadata")]
-#[rustfmt::skip]
-pub const VK_EXT_HDR_METADATA_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_display_control")]
-#[rustfmt::skip]
-pub const VK_EXT_DISPLAY_CONTROL_EXTENSION_NAME: &str = "VK_EXT_display_control";
-#[cfg(feature = "VK_EXT_display_control")]
-#[rustfmt::skip]
-pub const VK_EXT_DISPLAY_CONTROL_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_GOOGLE_display_timing")]
-#[rustfmt::skip]
-pub const VK_GOOGLE_DISPLAY_TIMING_EXTENSION_NAME: &str = "VK_GOOGLE_display_timing";
-#[cfg(feature = "VK_GOOGLE_display_timing")]
-#[rustfmt::skip]
-pub const VK_GOOGLE_DISPLAY_TIMING_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_shared_presentable_image")]
-#[rustfmt::skip]
-pub const VK_KHR_SHARED_PRESENTABLE_IMAGE_EXTENSION_NAME: &str = "VK_KHR_shared_presentable_image";
-#[cfg(feature = "VK_KHR_shared_presentable_image")]
-#[rustfmt::skip]
-pub const VK_KHR_SHARED_PRESENTABLE_IMAGE_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_AMD_rasterization_order")]
-#[rustfmt::skip]
-pub const VK_AMD_RASTERIZATION_ORDER_EXTENSION_NAME: &str = "VK_AMD_rasterization_order";
-#[cfg(feature = "VK_AMD_rasterization_order")]
-#[rustfmt::skip]
-pub const VK_AMD_RASTERIZATION_ORDER_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_AMD_texture_gather_bias_lod")]
-#[rustfmt::skip]
-pub const VK_AMD_TEXTURE_GATHER_BIAS_LOD_EXTENSION_NAME: &str = "VK_AMD_texture_gather_bias_lod";
-#[cfg(feature = "VK_AMD_texture_gather_bias_lod")]
-#[rustfmt::skip]
-pub const VK_AMD_TEXTURE_GATHER_BIAS_LOD_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_NN_vi_surface")]
-#[rustfmt::skip]
-pub const VK_NN_VI_SURFACE_EXTENSION_NAME: &str = "VK_NN_vi_surface";
-#[cfg(feature = "VK_NN_vi_surface")]
-#[rustfmt::skip]
-pub const VK_NN_VI_SURFACE_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_display_surface_counter")]
-#[rustfmt::skip]
-pub const VK_EXT_DISPLAY_SURFACE_COUNTER_EXTENSION_NAME: &str = "VK_EXT_display_surface_counter";
-#[cfg(feature = "VK_EXT_display_surface_counter")]
-#[rustfmt::skip]
-pub const VK_EXT_DISPLAY_SURFACE_COUNTER_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_debug_marker")]
-#[rustfmt::skip]
-pub const VK_EXT_DEBUG_MARKER_EXTENSION_NAME: &str = "VK_EXT_debug_marker";
-#[cfg(feature = "VK_EXT_debug_marker")]
-#[rustfmt::skip]
-pub const VK_EXT_DEBUG_MARKER_SPEC_VERSION: usize = 4;
-
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-pub const VK_NVX_DEVICE_GENERATED_COMMANDS_EXTENSION_NAME: &str = "VK_NVX_device_generated_commands";
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-pub const VK_NVX_DEVICE_GENERATED_COMMANDS_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-#[repr(transparent)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VkObjectTableNVX(pub core::num::NonZeroU64, pub core::marker::PhantomData<*mut u8>);
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-impl crate::VkRawHandle for VkObjectTableNVX {
-    const OBJECT_TYPE: VkObjectType = VK_OBJECT_TYPE_OBJECT_TABLE_NVX;
-
-    #[inline(always)]
-    fn raw_handle_value(&self) -> u64 {
-        self.0.get()
-    }
-}
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-pub const VK_OBJECT_TYPE_OBJECT_TABLE_NVX: VkObjectType = 1000086000;
-
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-#[repr(transparent)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct VkIndirectCommandsLayoutNVX(pub core::num::NonZeroU64, pub core::marker::PhantomData<*mut u8>);
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-impl crate::VkRawHandle for VkIndirectCommandsLayoutNVX {
-    const OBJECT_TYPE: VkObjectType = VK_OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NVX;
-
-    #[inline(always)]
-    fn raw_handle_value(&self) -> u64 {
-        self.0.get()
-    }
-}
-#[cfg(feature = "VK_NVX_device_generated_commands")]
-#[rustfmt::skip]
-pub const VK_OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NVX: VkObjectType = 1000086001;
-
-#[cfg(feature = "VK_KHR_incremental_present")]
-#[rustfmt::skip]
-pub const VK_KHR_INCREMENTAL_PRESENT_EXTENSION_NAME: &str = "VK_KHR_incremental_present";
-#[cfg(feature = "VK_KHR_incremental_present")]
-#[rustfmt::skip]
-pub const VK_KHR_INCREMENTAL_PRESENT_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_NV_clip_space_w_scaling")]
-#[rustfmt::skip]
-pub const VK_NV_CLIP_SPACE_W_SCALING_EXTENSION_NAME: &str = "VK_NV_clip_space_w_scaling";
-#[cfg(feature = "VK_NV_clip_space_w_scaling")]
-#[rustfmt::skip]
-pub const VK_NV_CLIP_SPACE_W_SCALING_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_NV_fill_rectangle")]
-#[rustfmt::skip]
-pub const VK_NV_FILL_RECTANGLE_EXTENSION_NAME: &str = "VK_NV_fill_rectangle";
-#[cfg(feature = "VK_NV_fill_rectangle")]
-#[rustfmt::skip]
-pub const VK_NV_FILL_RECTANGLE_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_conservative_rasterization")]
-#[rustfmt::skip]
-pub const VK_EXT_CONSERVATIVE_RASTERIZATION_EXTENSION_NAME: &str = "VK_EXT_conservative_rasterization";
-#[cfg(feature = "VK_EXT_conservative_rasterization")]
-#[rustfmt::skip]
-pub const VK_EXT_CONSERVATIVE_RASTERIZATION_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_EXT_discard_rectangles")]
-#[rustfmt::skip]
-pub const VK_EXT_DISCARD_RECTANGLES_EXTENSION_NAME: &str = "VK_EXT_discard_rectangles";
-#[cfg(feature = "VK_EXT_discard_rectangles")]
-#[rustfmt::skip]
-pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub const VK_EVENT_RESET:VkResult=4;
 #[rustfmt::skip]pub const VK_EVENT_SET:VkResult=3;
 #[rustfmt::skip]pub const VK_INCOMPLETE:VkResult=5;
@@ -1572,14 +1380,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub const VK_INDEX_TYPE_UINT32:VkIndexType=1;
 #[cfg(feature = "Allow1_4APIs")]#[rustfmt::skip]pub const VK_INDEX_TYPE_UINT8:VkIndexType=1000265000;
 #[cfg(feature = "VK_KHR_index_type_uint8")]#[rustfmt::skip]pub const VK_INDEX_TYPE_UINT8_KHR:VkIndexType=1000265000;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_DESCRIPTOR_SET_NVX:VkIndirectCommandsTokenTypeNVX=1;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_DISPATCH_NVX:VkIndirectCommandsTokenTypeNVX=7;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_NVX:VkIndirectCommandsTokenTypeNVX=6;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_INDEXED_NVX:VkIndirectCommandsTokenTypeNVX=5;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_INDEX_BUFFER_NVX:VkIndirectCommandsTokenTypeNVX=2;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_PIPELINE_NVX:VkIndirectCommandsTokenTypeNVX=0;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_PUSH_CONSTANT_NVX:VkIndirectCommandsTokenTypeNVX=4;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_TOKEN_TYPE_VERTEX_BUFFER_NVX:VkIndirectCommandsTokenTypeNVX=3;
 #[rustfmt::skip]pub const VK_INTERNAL_ALLOCATION_TYPE_EXECUTABLE:VkInternalAllocationType=0;
 #[cfg(feature = "VK_EXT_layer_settings")]#[rustfmt::skip]pub const VK_LAYER_SETTING_TYPE_BOOL32_EXT:VkLayerSettingTypeEXT=0;
 #[cfg(feature = "VK_EXT_layer_settings")]#[rustfmt::skip]pub const VK_LAYER_SETTING_TYPE_FLOAT32_EXT:VkLayerSettingTypeEXT=5;
@@ -1613,11 +1413,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub const VK_LOGIC_OP_OR_REVERSE:VkLogicOp=11;
 #[rustfmt::skip]pub const VK_LOGIC_OP_SET:VkLogicOp=15;
 #[rustfmt::skip]pub const VK_LOGIC_OP_XOR:VkLogicOp=6;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_OBJECT_ENTRY_TYPE_DESCRIPTOR_SET_NVX:VkObjectEntryTypeNVX=0;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_OBJECT_ENTRY_TYPE_INDEX_BUFFER_NVX:VkObjectEntryTypeNVX=2;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_OBJECT_ENTRY_TYPE_PIPELINE_NVX:VkObjectEntryTypeNVX=1;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_OBJECT_ENTRY_TYPE_PUSH_CONSTANT_NVX:VkObjectEntryTypeNVX=4;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_OBJECT_ENTRY_TYPE_VERTEX_BUFFER_NVX:VkObjectEntryTypeNVX=3;
 #[cfg(feature = "VK_KHR_maintenance7")]#[rustfmt::skip]pub const VK_PHYSICAL_DEVICE_LAYERED_API_D3D12_KHR:VkPhysicalDeviceLayeredApiKHR=1;
 #[cfg(feature = "VK_KHR_maintenance7")]#[rustfmt::skip]pub const VK_PHYSICAL_DEVICE_LAYERED_API_METAL_KHR:VkPhysicalDeviceLayeredApiKHR=2;
 #[cfg(feature = "VK_KHR_maintenance7")]#[rustfmt::skip]pub const VK_PHYSICAL_DEVICE_LAYERED_API_OPENGL_KHR:VkPhysicalDeviceLayeredApiKHR=3;
@@ -1784,8 +1579,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "Allow1_4APIs")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_BUFFER_USAGE_FLAGS_2_CREATE_INFO:VkStructureType=1000470006;
 #[cfg(feature = "VK_KHR_maintenance5")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_BUFFER_USAGE_FLAGS_2_CREATE_INFO_KHR:VkStructureType=1000470006;
 #[rustfmt::skip]pub const VK_STRUCTURE_TYPE_BUFFER_VIEW_CREATE_INFO:VkStructureType=13;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_CMD_PROCESS_COMMANDS_INFO_NVX:VkStructureType=1000086002;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_CMD_RESERVE_SPACE_FOR_COMMANDS_INFO_NVX:VkStructureType=1000086003;
 #[rustfmt::skip]pub const VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO:VkStructureType=40;
 #[rustfmt::skip]pub const VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO:VkStructureType=42;
 #[rustfmt::skip]pub const VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_INFO:VkStructureType=41;
@@ -1843,8 +1636,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_maintenance4")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_BUFFER_MEMORY_REQUIREMENTS_KHR:VkStructureType=1000413002;
 #[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO:VkStructureType=3;
 #[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_EVENT_INFO_EXT:VkStructureType=1000091001;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_GENERATED_COMMANDS_FEATURES_NVX:VkStructureType=1000086005;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_GENERATED_COMMANDS_LIMITS_NVX:VkStructureType=1000086004;
 #[cfg(feature = "Allow1_1APIs")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_GROUP_BIND_SPARSE_INFO:VkStructureType=1000060006;
 #[cfg(feature = "VK_KHR_device_group")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_GROUP_BIND_SPARSE_INFO_KHR:VkStructureType=1000060006;
 #[cfg(feature = "Allow1_1APIs")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO:VkStructureType=1000060004;
@@ -1966,7 +1757,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_metal_objects")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_IMPORT_METAL_TEXTURE_INFO_EXT:VkStructureType=1000311007;
 #[cfg(feature = "VK_KHR_external_semaphore_fd")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_IMPORT_SEMAPHORE_FD_INFO_KHR:VkStructureType=1000079000;
 #[cfg(feature = "VK_KHR_external_semaphore_win32")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR:VkStructureType=1000078000;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NVX:VkStructureType=1000086001;
 #[rustfmt::skip]pub const VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO:VkStructureType=1;
 #[cfg(feature = "VK_MVK_ios_surface")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_IOS_SURFACE_CREATE_INFO_MVK:VkStructureType=1000122000;
 #[cfg(feature = "VK_EXT_layer_settings")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT:VkStructureType=1000496000;
@@ -2000,7 +1790,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_external_memory_win32")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_MEMORY_WIN32_HANDLE_PROPERTIES_KHR:VkStructureType=1000073002;
 #[cfg(feature = "VK_EXT_metal_surface")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_METAL_SURFACE_CREATE_INFO_EXT:VkStructureType=1000217000;
 #[cfg(feature = "VK_EXT_sample_locations")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_MULTISAMPLE_PROPERTIES_EXT:VkStructureType=1000143004;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_OBJECT_TABLE_CREATE_INFO_NVX:VkStructureType=1000086000;
 #[cfg(feature = "VK_EXT_descriptor_buffer")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_OPAQUE_CAPTURE_DESCRIPTOR_DATA_CREATE_INFO_EXT:VkStructureType=1000316010;
 #[cfg(feature = "Allow1_1APIs")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES:VkStructureType=1000083000;
 #[cfg(feature = "VK_KHR_16bit_storage")]#[rustfmt::skip]pub const VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES_KHR:VkStructureType=1000083000;
@@ -2288,8 +2077,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub const VK_ACCESS_COLOR_ATTACHMENT_READ_BIT:VkAccessFlagBits=0x00000080;
 #[cfg(feature = "VK_EXT_blend_operation_advanced")]#[rustfmt::skip]pub const VK_ACCESS_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT:VkAccessFlagBits=0x00080000;
 #[rustfmt::skip]pub const VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT:VkAccessFlagBits=0x00000100;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_ACCESS_COMMAND_PROCESS_READ_BIT_NVX:VkAccessFlagBits=0x00020000;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_ACCESS_COMMAND_PROCESS_WRITE_BIT_NVX:VkAccessFlagBits=0x00040000;
 #[rustfmt::skip]pub const VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT:VkAccessFlagBits=0x00000200;
 #[rustfmt::skip]pub const VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT:VkAccessFlagBits=0x00000400;
 #[rustfmt::skip]pub const VK_ACCESS_HOST_READ_BIT:VkAccessFlagBits=0x00002000;
@@ -2606,10 +2393,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub const VK_IMAGE_USAGE_TRANSFER_DST_BIT:VkImageUsageFlagBits=0x00000002;
 #[rustfmt::skip]pub const VK_IMAGE_USAGE_TRANSFER_SRC_BIT:VkImageUsageFlagBits=0x00000001;
 #[rustfmt::skip]pub const VK_IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT:VkImageUsageFlagBits=0x00000040;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_LAYOUT_USAGE_EMPTY_EXECUTIONS_BIT_NVX:VkIndirectCommandsLayoutUsageFlagBitsNVX=0x00000004;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_LAYOUT_USAGE_INDEXED_SEQUENCES_BIT_NVX:VkIndirectCommandsLayoutUsageFlagBitsNVX=0x00000008;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_LAYOUT_USAGE_SPARSE_SEQUENCES_BIT_NVX:VkIndirectCommandsLayoutUsageFlagBitsNVX=0x00000002;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_NVX:VkIndirectCommandsLayoutUsageFlagBitsNVX=0x00000001;
 #[cfg(feature = "VK_KHR_portability_enumeration")]#[rustfmt::skip]pub const VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR:VkInstanceCreateFlagBits=0x00000001;
 #[cfg(feature = "Allow1_2APIs")]#[rustfmt::skip]pub const VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT:VkMemoryAllocateFlagBits=0x00000002;
 #[cfg(feature = "VK_KHR_buffer_device_address")]#[rustfmt::skip]pub const VK_MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT_KHR:VkMemoryAllocateFlagBits=0x00000002;
@@ -2627,8 +2410,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub const VK_MEMORY_PROPERTY_PROTECTED_BIT:VkMemoryPropertyFlagBits=0x00000020;
 #[cfg(feature = "Allow1_4APIs")]#[rustfmt::skip]pub const VK_MEMORY_UNMAP_RESERVE_BIT:VkMemoryUnmapFlagBitsKHR=0x00000001;
 #[cfg(feature = "VK_KHR_map_memory2")]#[rustfmt::skip]pub const VK_MEMORY_UNMAP_RESERVE_BIT_KHR:VkMemoryUnmapFlagBitsKHR=0x00000001;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_OBJECT_ENTRY_USAGE_COMPUTE_BIT_NVX:VkObjectEntryUsageFlagBitsNVX=0x00000002;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_OBJECT_ENTRY_USAGE_GRAPHICS_BIT_NVX:VkObjectEntryUsageFlagBitsNVX=0x00000001;
 #[cfg(all(feature = "VK_KHR_device_group", feature = "Allow1_1APIs"))]#[rustfmt::skip]pub const VK_PEER_MEMORY_FEATURE_COPY_DST_BIT:VkPeerMemoryFeatureFlagBitsKHR=0x00000002;
 #[cfg(feature = "VK_KHR_device_group")]#[rustfmt::skip]pub const VK_PEER_MEMORY_FEATURE_COPY_DST_BIT_KHR:VkPeerMemoryFeatureFlagBitsKHR=0x00000002;
 #[cfg(all(feature = "VK_KHR_device_group", feature = "Allow1_1APIs"))]#[rustfmt::skip]pub const VK_PEER_MEMORY_FEATURE_COPY_SRC_BIT:VkPeerMemoryFeatureFlagBitsKHR=0x00000001;
@@ -2664,7 +2445,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub const VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT:VkPipelineStageFlagBits=0x00008000;
 #[rustfmt::skip]pub const VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT:VkPipelineStageFlagBits=0x00002000;
 #[rustfmt::skip]pub const VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT:VkPipelineStageFlagBits=0x00000400;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub const VK_PIPELINE_STAGE_COMMAND_PROCESS_BIT_NVX:VkPipelineStageFlagBits=0x00020000;
 #[rustfmt::skip]pub const VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT:VkPipelineStageFlagBits=0x00000800;
 #[rustfmt::skip]pub const VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT:VkPipelineStageFlagBits=0x00000002;
 #[rustfmt::skip]pub const VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT:VkPipelineStageFlagBits=0x00000100;
@@ -2801,7 +2581,7 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_synchronization2")]#[rustfmt::skip]pub const VK_SUBMIT_PROTECTED_BIT_KHR:VkSubmitFlagBitsKHR=0x00000001;
 #[cfg(feature = "VK_NVX_multiview_per_view_attributes")]#[rustfmt::skip]pub const VK_SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX:VkSubpassDescriptionFlagBits=0x00000001;
 #[cfg(feature = "VK_NVX_multiview_per_view_attributes")]#[rustfmt::skip]pub const VK_SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX:VkSubpassDescriptionFlagBits=0x00000002;
-#[cfg(feature = "VK_EXT_display_surface_counter")]#[rustfmt::skip]pub const VK_SURFACE_COUNTER_VBLANK_BIT_EXT:VkSurfaceCounterFlagBitsEXT=0x00000001;
+#[cfg(feature = "VK_EXT_display_surface_counter")]#[rustfmt::skip]pub const VK_SURFACE_COUNTER_VBLANK_BIT:VkSurfaceCounterFlagBitsEXT=0x00000001;
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub const VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_BIT_KHR:VkSurfaceTransformFlagBitsKHR=0x00000010;
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub const VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_ROTATE_180_BIT_KHR:VkSurfaceTransformFlagBitsKHR=0x00000040;
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub const VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_ROTATE_270_BIT_KHR:VkSurfaceTransformFlagBitsKHR=0x00000080;
@@ -2827,6 +2607,8 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_AMD_mixed_attachment_samples")]#[rustfmt::skip]pub const VK_AMD_MIXED_ATTACHMENT_SAMPLES_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_AMD_negative_viewport_height")]#[rustfmt::skip]pub const VK_AMD_NEGATIVE_VIEWPORT_HEIGHT_EXTENSION_NAME:&str="VK_AMD_negative_viewport_height";
 #[cfg(feature = "VK_AMD_negative_viewport_height")]#[rustfmt::skip]pub const VK_AMD_NEGATIVE_VIEWPORT_HEIGHT_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_AMD_rasterization_order")]#[rustfmt::skip]pub const VK_AMD_RASTERIZATION_ORDER_EXTENSION_NAME:&str="VK_AMD_rasterization_order";
+#[cfg(feature = "VK_AMD_rasterization_order")]#[rustfmt::skip]pub const VK_AMD_RASTERIZATION_ORDER_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_AMD_shader_ballot")]#[rustfmt::skip]pub const VK_AMD_SHADER_BALLOT_EXTENSION_NAME:&str="VK_AMD_shader_ballot";
 #[cfg(feature = "VK_AMD_shader_ballot")]#[rustfmt::skip]pub const VK_AMD_SHADER_BALLOT_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_AMD_shader_explicit_vertex_parameter")]#[rustfmt::skip]pub const VK_AMD_SHADER_EXPLICIT_VERTEX_PARAMETER_EXTENSION_NAME:&str="VK_AMD_shader_explicit_vertex_parameter";
@@ -2839,12 +2621,18 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_AMD_shader_info")]#[rustfmt::skip]pub const VK_AMD_SHADER_INFO_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_AMD_shader_trinary_minmax")]#[rustfmt::skip]pub const VK_AMD_SHADER_TRINARY_MINMAX_EXTENSION_NAME:&str="VK_AMD_shader_trinary_minmax";
 #[cfg(feature = "VK_AMD_shader_trinary_minmax")]#[rustfmt::skip]pub const VK_AMD_SHADER_TRINARY_MINMAX_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_AMD_texture_gather_bias_lod")]#[rustfmt::skip]pub const VK_AMD_TEXTURE_GATHER_BIAS_LOD_EXTENSION_NAME:&str="VK_AMD_texture_gather_bias_lod";
+#[cfg(feature = "VK_AMD_texture_gather_bias_lod")]#[rustfmt::skip]pub const VK_AMD_TEXTURE_GATHER_BIAS_LOD_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_acquire_drm_display")]#[rustfmt::skip]pub const VK_EXT_ACQUIRE_DRM_DISPLAY_EXTENSION_NAME:&str="VK_EXT_acquire_drm_display";
 #[cfg(feature = "VK_EXT_acquire_drm_display")]#[rustfmt::skip]pub const VK_EXT_ACQUIRE_DRM_DISPLAY_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_acquire_xlib_display")]#[rustfmt::skip]pub const VK_EXT_ACQUIRE_XLIB_DISPLAY_EXTENSION_NAME:&str="VK_EXT_acquire_xlib_display";
 #[cfg(feature = "VK_EXT_acquire_xlib_display")]#[rustfmt::skip]pub const VK_EXT_ACQUIRE_XLIB_DISPLAY_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_blend_operation_advanced")]#[rustfmt::skip]pub const VK_EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME:&str="VK_EXT_blend_operation_advanced";
 #[cfg(feature = "VK_EXT_blend_operation_advanced")]#[rustfmt::skip]pub const VK_EXT_BLEND_OPERATION_ADVANCED_SPEC_VERSION:usize=2;
+#[cfg(feature = "VK_EXT_conservative_rasterization")]#[rustfmt::skip]pub const VK_EXT_CONSERVATIVE_RASTERIZATION_EXTENSION_NAME:&str="VK_EXT_conservative_rasterization";
+#[cfg(feature = "VK_EXT_conservative_rasterization")]#[rustfmt::skip]pub const VK_EXT_CONSERVATIVE_RASTERIZATION_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_EXT_debug_marker")]#[rustfmt::skip]pub const VK_EXT_DEBUG_MARKER_EXTENSION_NAME:&str="VK_EXT_debug_marker";
+#[cfg(feature = "VK_EXT_debug_marker")]#[rustfmt::skip]pub const VK_EXT_DEBUG_MARKER_SPEC_VERSION:usize=4;
 #[cfg(feature = "VK_EXT_debug_report")]#[rustfmt::skip]pub const VK_EXT_DEBUG_REPORT_EXTENSION_NAME:&str="VK_EXT_debug_report";
 #[cfg(feature = "VK_EXT_debug_report")]#[rustfmt::skip]pub const VK_EXT_DEBUG_REPORT_SPEC_VERSION:usize=10;
 #[cfg(feature = "VK_EXT_debug_utils")]#[rustfmt::skip]pub const VK_EXT_DEBUG_UTILS_EXTENSION_NAME:&str="VK_EXT_debug_utils";
@@ -2857,10 +2645,22 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_descriptor_indexing")]#[rustfmt::skip]pub const VK_EXT_DESCRIPTOR_INDEXING_SPEC_VERSION:usize=2;
 #[cfg(feature = "VK_EXT_direct_mode_display")]#[rustfmt::skip]pub const VK_EXT_DIRECT_MODE_DISPLAY_EXTENSION_NAME:&str="VK_EXT_direct_mode_display";
 #[cfg(feature = "VK_EXT_direct_mode_display")]#[rustfmt::skip]pub const VK_EXT_DIRECT_MODE_DISPLAY_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_EXT_discard_rectangles")]#[rustfmt::skip]pub const VK_EXT_DISCARD_RECTANGLES_EXTENSION_NAME:&str="VK_EXT_discard_rectangles";
+#[cfg(feature = "VK_EXT_discard_rectangles")]#[rustfmt::skip]pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]pub const VK_EXT_DISPLAY_CONTROL_EXTENSION_NAME:&str="VK_EXT_display_control";
+#[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]pub const VK_EXT_DISPLAY_CONTROL_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_EXT_display_surface_counter")]#[rustfmt::skip]pub const VK_EXT_DISPLAY_SURFACE_COUNTER_EXTENSION_NAME:&str="VK_EXT_display_surface_counter";
+#[cfg(feature = "VK_EXT_display_surface_counter")]#[rustfmt::skip]pub const VK_EXT_DISPLAY_SURFACE_COUNTER_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_external_memory_dma_buf")]#[rustfmt::skip]pub const VK_EXT_EXTERNAL_MEMORY_DMA_BUF_EXTENSION_NAME:&str="VK_EXT_external_memory_dma_buf";
 #[cfg(feature = "VK_EXT_external_memory_dma_buf")]#[rustfmt::skip]pub const VK_EXT_EXTERNAL_MEMORY_DMA_BUF_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_EXT_external_memory_host")]#[rustfmt::skip]pub const VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME:&str="VK_EXT_external_memory_host";
+#[cfg(feature = "VK_EXT_external_memory_host")]#[rustfmt::skip]pub const VK_EXT_EXTERNAL_MEMORY_HOST_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_full_screen_exclusive")]#[rustfmt::skip]pub const VK_EXT_FULL_SCREEN_EXCLUSIVE_EXTENSION_NAME:&str="VK_EXT_full_screen_exclusive";
 #[cfg(feature = "VK_EXT_full_screen_exclusive")]#[rustfmt::skip]pub const VK_EXT_FULL_SCREEN_EXCLUSIVE_SPEC_VERSION:usize=4;
+#[cfg(feature = "VK_EXT_global_priority")]#[rustfmt::skip]pub const VK_EXT_GLOBAL_PRIORITY_EXTENSION_NAME:&str="VK_EXT_global_priority";
+#[cfg(feature = "VK_EXT_global_priority")]#[rustfmt::skip]pub const VK_EXT_GLOBAL_PRIORITY_SPEC_VERSION:usize=2;
+#[cfg(feature = "VK_EXT_hdr_metadata")]#[rustfmt::skip]pub const VK_EXT_HDR_METADATA_EXTENSION_NAME:&str="VK_EXT_hdr_metadata";
+#[cfg(feature = "VK_EXT_hdr_metadata")]#[rustfmt::skip]pub const VK_EXT_HDR_METADATA_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_host_image_copy")]#[rustfmt::skip]pub const VK_EXT_HOST_IMAGE_COPY_EXTENSION_NAME:&str="VK_EXT_host_image_copy";
 #[cfg(feature = "VK_EXT_host_image_copy")]#[rustfmt::skip]pub const VK_EXT_HOST_IMAGE_COPY_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_image_drm_format_modifier")]#[rustfmt::skip]pub const VK_EXT_IMAGE_DRM_FORMAT_MODIFIER_EXTENSION_NAME:&str="VK_EXT_image_drm_format_modifier";
@@ -2879,6 +2679,8 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_post_depth_coverage")]#[rustfmt::skip]pub const VK_EXT_POST_DEPTH_COVERAGE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_queue_family_foreign")]#[rustfmt::skip]pub const VK_EXT_QUEUE_FAMILY_FOREIGN_EXTENSION_NAME:&str="VK_EXT_queue_family_foreign";
 #[cfg(feature = "VK_EXT_queue_family_foreign")]#[rustfmt::skip]pub const VK_EXT_QUEUE_FAMILY_FOREIGN_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_EXT_sample_locations")]#[rustfmt::skip]pub const VK_EXT_SAMPLE_LOCATIONS_EXTENSION_NAME:&str="VK_EXT_sample_locations";
+#[cfg(feature = "VK_EXT_sample_locations")]#[rustfmt::skip]pub const VK_EXT_SAMPLE_LOCATIONS_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_sampler_filter_minmax")]#[rustfmt::skip]pub const VK_EXT_SAMPLER_FILTER_MINMAX_EXTENSION_NAME:&str="VK_EXT_sampler_filter_minmax";
 #[cfg(feature = "VK_EXT_sampler_filter_minmax")]#[rustfmt::skip]pub const VK_EXT_SAMPLER_FILTER_MINMAX_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_shader_subgroup_vote")]#[rustfmt::skip]pub const VK_EXT_SHADER_SUBGROUP_VOTE_EXTENSION_NAME:&str="VK_EXT_shader_subgroup_vote";
@@ -2891,6 +2693,10 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_validation_cache")]#[rustfmt::skip]pub const VK_EXT_VALIDATION_CACHE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_EXT_validation_flags")]#[rustfmt::skip]pub const VK_EXT_VALIDATION_FLAGS_EXTENSION_NAME:&str="VK_EXT_validation_flags";
 #[cfg(feature = "VK_EXT_validation_flags")]#[rustfmt::skip]pub const VK_EXT_VALIDATION_FLAGS_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_EXT_vertex_attribute_divisor")]#[rustfmt::skip]pub const VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME:&str="VK_EXT_vertex_attribute_divisor";
+#[cfg(feature = "VK_EXT_vertex_attribute_divisor")]#[rustfmt::skip]pub const VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_GOOGLE_display_timing")]#[rustfmt::skip]pub const VK_GOOGLE_DISPLAY_TIMING_EXTENSION_NAME:&str="VK_GOOGLE_display_timing";
+#[cfg(feature = "VK_GOOGLE_display_timing")]#[rustfmt::skip]pub const VK_GOOGLE_DISPLAY_TIMING_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_IMG_filter_cubic")]#[rustfmt::skip]pub const VK_IMG_FILTER_CUBIC_EXTENSION_NAME:&str="VK_IMG_filter_cubic";
 #[cfg(feature = "VK_IMG_filter_cubic")]#[rustfmt::skip]pub const VK_IMG_FILTER_CUBIC_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_IMG_format_pvrtc")]#[rustfmt::skip]pub const VK_IMG_FORMAT_PVRTC_EXTENSION_NAME:&str="VK_IMG_format_pvrtc";
@@ -2955,6 +2761,8 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_global_priority")]#[rustfmt::skip]pub const VK_KHR_GLOBAL_PRIORITY_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_image_format_list")]#[rustfmt::skip]pub const VK_KHR_IMAGE_FORMAT_LIST_EXTENSION_NAME:&str="VK_KHR_image_format_list";
 #[cfg(feature = "VK_KHR_image_format_list")]#[rustfmt::skip]pub const VK_KHR_IMAGE_FORMAT_LIST_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_KHR_incremental_present")]#[rustfmt::skip]pub const VK_KHR_INCREMENTAL_PRESENT_EXTENSION_NAME:&str="VK_KHR_incremental_present";
+#[cfg(feature = "VK_KHR_incremental_present")]#[rustfmt::skip]pub const VK_KHR_INCREMENTAL_PRESENT_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_index_type_uint8")]#[rustfmt::skip]pub const VK_KHR_INDEX_TYPE_UINT8_EXTENSION_NAME:&str="VK_KHR_index_type_uint8";
 #[cfg(feature = "VK_KHR_index_type_uint8")]#[rustfmt::skip]pub const VK_KHR_INDEX_TYPE_UINT8_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_line_rasterization")]#[rustfmt::skip]pub const VK_KHR_LINE_RASTERIZATION_EXTENSION_NAME:&str="VK_KHR_line_rasterization";
@@ -2995,6 +2803,8 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_shader_float_controls2")]#[rustfmt::skip]pub const VK_KHR_SHADER_FLOAT_CONTROLS2_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_shader_subgroup_rotate")]#[rustfmt::skip]pub const VK_KHR_SHADER_SUBGROUP_ROTATE_EXTENSION_NAME:&str="VK_KHR_shader_subgroup_rotate";
 #[cfg(feature = "VK_KHR_shader_subgroup_rotate")]#[rustfmt::skip]pub const VK_KHR_SHADER_SUBGROUP_ROTATE_SPEC_VERSION:usize=2;
+#[cfg(feature = "VK_KHR_shared_presentable_image")]#[rustfmt::skip]pub const VK_KHR_SHARED_PRESENTABLE_IMAGE_EXTENSION_NAME:&str="VK_KHR_shared_presentable_image";
+#[cfg(feature = "VK_KHR_shared_presentable_image")]#[rustfmt::skip]pub const VK_KHR_SHARED_PRESENTABLE_IMAGE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub const VK_KHR_SURFACE_EXTENSION_NAME:&str="VK_KHR_surface";
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub const VK_KHR_SURFACE_SPEC_VERSION:usize=25;
 #[cfg(feature = "VK_KHR_swapchain")]#[rustfmt::skip]pub const VK_KHR_SWAPCHAIN_EXTENSION_NAME:&str="VK_KHR_swapchain";
@@ -3017,8 +2827,18 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_MVK_ios_surface")]#[rustfmt::skip]pub const VK_MVK_IOS_SURFACE_SPEC_VERSION:usize=2;
 #[cfg(feature = "VK_MVK_macos_surface")]#[rustfmt::skip]pub const VK_MVK_MACOS_SURFACE_EXTENSION_NAME:&str="VK_MVK_macos_surface";
 #[cfg(feature = "VK_MVK_macos_surface")]#[rustfmt::skip]pub const VK_MVK_MACOS_SURFACE_SPEC_VERSION:usize=2;
+#[cfg(feature = "VK_NN_vi_surface")]#[rustfmt::skip]pub const VK_NN_VI_SURFACE_EXTENSION_NAME:&str="VK_NN_vi_surface";
+#[cfg(feature = "VK_NN_vi_surface")]#[rustfmt::skip]pub const VK_NN_VI_SURFACE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_NV_acquire_winrt_display")]#[rustfmt::skip]pub const VK_NV_ACQUIRE_WINRT_DISPLAY_EXTENSION_NAME:&str="VK_NV_acquire_winrt_display";
 #[cfg(feature = "VK_NV_acquire_winrt_display")]#[rustfmt::skip]pub const VK_NV_ACQUIRE_WINRT_DISPLAY_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_NV_clip_space_w_scaling")]#[rustfmt::skip]pub const VK_NV_CLIP_SPACE_W_SCALING_EXTENSION_NAME:&str="VK_NV_clip_space_w_scaling";
+#[cfg(feature = "VK_NV_clip_space_w_scaling")]#[rustfmt::skip]pub const VK_NV_CLIP_SPACE_W_SCALING_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_NV_fill_rectangle")]#[rustfmt::skip]pub const VK_NV_FILL_RECTANGLE_EXTENSION_NAME:&str="VK_NV_fill_rectangle";
+#[cfg(feature = "VK_NV_fill_rectangle")]#[rustfmt::skip]pub const VK_NV_FILL_RECTANGLE_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_NV_fragment_coverage_to_color")]#[rustfmt::skip]pub const VK_NV_FRAGMENT_COVERAGE_TO_COLOR_EXTENSION_NAME:&str="VK_NV_fragment_coverage_to_color";
+#[cfg(feature = "VK_NV_fragment_coverage_to_color")]#[rustfmt::skip]pub const VK_NV_FRAGMENT_COVERAGE_TO_COLOR_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_NV_framebuffer_mixed_samples")]#[rustfmt::skip]pub const VK_NV_FRAMEBUFFER_MIXED_SAMPLES_EXTENSION_NAME:&str="VK_NV_framebuffer_mixed_samples";
+#[cfg(feature = "VK_NV_framebuffer_mixed_samples")]#[rustfmt::skip]pub const VK_NV_FRAMEBUFFER_MIXED_SAMPLES_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_NV_geometry_shader_passthrough")]#[rustfmt::skip]pub const VK_NV_GEOMETRY_SHADER_PASSTHROUGH_EXTENSION_NAME:&str="VK_NV_geometry_shader_passthrough";
 #[cfg(feature = "VK_NV_geometry_shader_passthrough")]#[rustfmt::skip]pub const VK_NV_GEOMETRY_SHADER_PASSTHROUGH_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_NV_glsl_shader")]#[rustfmt::skip]pub const VK_NV_GLSL_SHADER_EXTENSION_NAME:&str="VK_NV_glsl_shader";
@@ -3027,6 +2847,8 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_NV_sample_mask_override_coverage")]#[rustfmt::skip]pub const VK_NV_SAMPLE_MASK_OVERRIDE_COVERAGE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_NV_viewport_array2")]#[rustfmt::skip]pub const VK_NV_VIEWPORT_ARRAY2_EXTENSION_NAME:&str="VK_NV_viewport_array2";
 #[cfg(feature = "VK_NV_viewport_array2")]#[rustfmt::skip]pub const VK_NV_VIEWPORT_ARRAY2_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_NV_viewport_swizzle")]#[rustfmt::skip]pub const VK_NV_VIEWPORT_SWIZZLE_EXTENSION_NAME:&str="VK_NV_viewport_swizzle";
+#[cfg(feature = "VK_NV_viewport_swizzle")]#[rustfmt::skip]pub const VK_NV_VIEWPORT_SWIZZLE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_NVX_multiview_per_view_attributes")]#[rustfmt::skip]pub const VK_NVX_MULTIVIEW_PER_VIEW_ATTRIBUTES_EXTENSION_NAME:&str="VK_NVX_multiview_per_view_attributes";
 #[cfg(feature = "VK_NVX_multiview_per_view_attributes")]#[rustfmt::skip]pub const VK_NVX_MULTIVIEW_PER_VIEW_ATTRIBUTES_SPEC_VERSION:usize=1;
 #[rustfmt::skip]pub type VkAccessFlagBits=VkFlags;
@@ -3058,7 +2880,7 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[rustfmt::skip]pub type VkAttachmentDescriptionFlagBits=VkFlags;
 #[rustfmt::skip]pub type VkAttachmentDescriptionFlags=VkFlags;
 #[rustfmt::skip]pub type VkAttachmentLoadOp=i32;
-#[derive(Debug,Clone,Copy,)]#[rustfmt::skip]#[repr(C)]pub struct VkAttachmentReference{pub attachment:u32,pub layout:VkImageLayout,}
+#[derive(Debug,Clone,Copy,PartialEq,Eq,Hash,)]#[rustfmt::skip]#[repr(C)]pub struct VkAttachmentReference{pub attachment:u32,pub layout:VkImageLayout,}
 #[cfg(feature = "Allow1_2APIs")]#[rustfmt::skip]pub type VkAttachmentReference2=VkAttachmentReference2KHR;
 #[cfg(feature = "VK_KHR_create_renderpass2")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkAttachmentReference2KHR{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub attachment:u32,pub layout:VkImageLayout,pub aspectMask:VkImageAspectFlags,}
 #[cfg(feature = "VK_KHR_create_renderpass2")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkAttachmentReference2KHR{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
@@ -3165,12 +2987,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[derive(Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkClearAttachment{pub aspectMask:VkImageAspectFlags,pub colorAttachment:u32,pub clearValue:VkClearValue,}
 #[derive(Debug,Clone,Copy,)]#[rustfmt::skip]#[repr(C)]pub struct VkClearDepthStencilValue{pub depth:core::ffi::c_float,pub stencil:u32,}
 #[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkClearRect{pub rect:VkRect2D,pub baseArrayLayer:u32,pub layerCount:u32,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkCmdProcessCommandsInfoNVX{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub objectTable:VkObjectTableNVX,pub indirectCommandsLayout:VkIndirectCommandsLayoutNVX,pub indirectCommandsTokenCount:u32,pub pIndirectCommandsTokens:*const VkIndirectCommandsTokenNVX,pub maxSequencesCount:u32,pub targetCommandBuffer:VkCommandBuffer,pub sequencesCountBuffer:VkBuffer,pub sequencesCountOffset:VkDeviceSize,pub sequencesIndexBuffer:VkBuffer,pub sequencesIndexOffset:VkDeviceSize,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkCmdProcessCommandsInfoNVX{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkCmdProcessCommandsInfoNVX{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_CMD_PROCESS_COMMANDS_INFO_NVX;}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkCmdReserveSpaceForCommandsInfoNVX{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub objectTable:VkObjectTableNVX,pub indirectCommandsLayout:VkIndirectCommandsLayoutNVX,pub maxSequencesCount:u32,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkCmdReserveSpaceForCommandsInfoNVX{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkCmdReserveSpaceForCommandsInfoNVX{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_CMD_RESERVE_SPACE_FOR_COMMANDS_INFO_NVX;}
 #[rustfmt::skip]pub type VkColorComponentFlagBits=VkFlags;
 #[rustfmt::skip]pub type VkColorComponentFlags=VkFlags;
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub type VkColorSpaceKHR=i32;
@@ -3375,12 +3191,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkDeviceEventInfoEXT{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
 #[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkDeviceEventInfoEXT{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_DEVICE_EVENT_INFO_EXT;}
 #[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]pub type VkDeviceEventTypeEXT=i32;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkDeviceGeneratedCommandsFeaturesNVX{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub computeBindingPointSupport:VkBool32,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkDeviceGeneratedCommandsFeaturesNVX{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkDeviceGeneratedCommandsFeaturesNVX{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_DEVICE_GENERATED_COMMANDS_FEATURES_NVX;}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkDeviceGeneratedCommandsLimitsNVX{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub maxIndirectCommandsLayoutTokenCount:u32,pub maxObjectEntryCounts:u32,pub minSequenceCountBufferOffsetAlignment:u32,pub minSequenceIndexBufferOffsetAlignment:u32,pub minCommandsTokenBufferOffsetAlignment:u32,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkDeviceGeneratedCommandsLimitsNVX{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkDeviceGeneratedCommandsLimitsNVX{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_DEVICE_GENERATED_COMMANDS_LIMITS_NVX;}
 #[cfg(feature = "Allow1_1APIs")]#[rustfmt::skip]pub type VkDeviceGroupBindSparseInfo=VkDeviceGroupBindSparseInfoKHR;
 #[cfg(feature = "VK_KHR_device_group")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkDeviceGroupBindSparseInfoKHR{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub resourceDeviceIndex:u32,pub memoryDeviceIndex:u32,}
 #[cfg(feature = "VK_KHR_device_group")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkDeviceGroupBindSparseInfoKHR{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
@@ -3781,14 +3591,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_external_semaphore_win32")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkImportSemaphoreWin32HandleInfoKHR{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
 #[cfg(feature = "VK_KHR_external_semaphore_win32")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkImportSemaphoreWin32HandleInfoKHR{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR;}
 #[rustfmt::skip]pub type VkIndexType=i32;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkIndirectCommandsLayoutCreateInfoNVX{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub pipelineBindPoint:VkPipelineBindPoint,pub flags:VkIndirectCommandsLayoutUsageFlagsNVX,pub tokenCount:u32,pub pTokens:*const VkIndirectCommandsLayoutTokenNVX,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkIndirectCommandsLayoutCreateInfoNVX{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkIndirectCommandsLayoutCreateInfoNVX{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_CREATE_INFO_NVX;}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkIndirectCommandsLayoutTokenNVX{pub tokenType:VkIndirectCommandsTokenTypeNVX,pub bindingUnit:u32,pub dynamicCount:u32,pub divisor:u32,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub type VkIndirectCommandsLayoutUsageFlagBitsNVX=VkFlags;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub type VkIndirectCommandsLayoutUsageFlagsNVX=VkFlags;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkIndirectCommandsTokenNVX{pub tokenType:VkIndirectCommandsTokenTypeNVX,pub buffer:VkBuffer,pub offset:VkDeviceSize,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub type VkIndirectCommandsTokenTypeNVX=i32;
 #[cfg(feature = "Allow1_1APIs")]#[rustfmt::skip]pub type VkInputAttachmentAspectReference=VkInputAttachmentAspectReferenceKHR;
 #[cfg(feature = "VK_KHR_maintenance2")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkInputAttachmentAspectReferenceKHR{pub subpass:u32,pub inputAttachmentIndex:u32,pub aspectMask:VkImageAspectFlags,}
 #[rustfmt::skip]pub type VkInstanceCreateFlagBits=VkFlags;
@@ -3899,18 +3701,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_sample_locations")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkMultisamplePropertiesEXT{pub sType:VkStructureType,pub pNext:*mut core::ffi::c_void,pub maxSampleLocationGridSize:VkExtent2D,}
 #[cfg(feature = "VK_EXT_sample_locations")]#[rustfmt::skip]unsafe impl crate::VulkanSinkStructure for VkMultisamplePropertiesEXT{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanSinkStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanSinkStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanSinkStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanSinkStructure>(self)}}}
 #[cfg(feature = "VK_EXT_sample_locations")]#[rustfmt::skip]impl crate::TypedVulkanSinkStructure for VkMultisamplePropertiesEXT{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_MULTISAMPLE_PROPERTIES_EXT;}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub type VkObjectEntryTypeNVX=i32;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub type VkObjectEntryUsageFlagBitsNVX=VkFlags;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]pub type VkObjectEntryUsageFlagsNVX=VkFlags;
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkObjectTableCreateInfoNVX{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub objectCount:u32,pub pObjectEntryTypes:*const VkObjectEntryTypeNVX,pub pObjectEntryCounts:*const u32,pub pObjectEntryUsageFlags:*const VkObjectEntryUsageFlagsNVX,pub maxUniformBuffersPerDescriptor:u32,pub maxStorageBuffersPerDescriptor:u32,pub maxStorageImagesPerDescriptor:u32,pub maxSampledImagesPerDescriptor:u32,pub maxPipelineLayouts:u32,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkObjectTableCreateInfoNVX{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkObjectTableCreateInfoNVX{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_OBJECT_TABLE_CREATE_INFO_NVX;}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkObjectTableDescriptorSEtEntryNVX{pub r#type:VkObjectEntryTypeNVX,pub flags:VkObjectEntryUsageFlagsNVX,pub pipelineLayout:VkPipelineLayout,pub descriptorSet:VkDescriptorSet,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkObjectTableEntryNVX{pub r#type:VkObjectEntryTypeNVX,pub flags:VkObjectEntryUsageFlagsNVX,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkObjectTableIndexBufferEntryNVX{pub r#type:VkObjectEntryTypeNVX,pub flags:VkObjectEntryUsageFlagsNVX,pub buffer:VkBuffer,pub indexType:VkIndexType,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkObjectTablePipelineEntryNVX{pub r#type:VkObjectEntryTypeNVX,pub flags:VkObjectEntryUsageFlagsNVX,pub pipeline:VkPipeline,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkObjectTablePushConstantEntryNVX{pub r#type:VkObjectEntryTypeNVX,pub flags:VkObjectEntryUsageFlagsNVX,pub pipelineLayout:VkPipelineLayout,pub stageFlags:VkShaderStageFlags,}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkObjectTableVertexBufferEntryNVX{pub r#type:VkObjectEntryTypeNVX,pub flags:VkObjectEntryUsageFlagsNVX,pub buffer:VkBuffer,}
 #[derive(Debug,Clone,Copy,PartialEq,Eq,Hash,)]#[rustfmt::skip]#[repr(C)]pub struct VkOffset2D{pub x:i32,pub y:i32,}
 #[derive(Debug,Clone,Copy,PartialEq,Eq,Hash,)]#[rustfmt::skip]#[repr(C)]pub struct VkOffset3D{pub x:i32,pub y:i32,pub z:i32,}
 #[cfg(feature = "VK_EXT_descriptor_buffer")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkOpaqueCaptureDescriptorDataCreateInfoEXT{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub opaqueCaptureDescriptorData:*const core::ffi::c_void,}
@@ -5413,9 +5203,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_MVK_ios_surface")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCreateIOSSurfaceMVK{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_MVK_ios_surface")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCreateIOSSurfaceMVK{const NAME_CSTR:&'static core::ffi::CStr=c"vkCreateIOSSurfaceMVK";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_MVK_ios_surface")]#[cfg(all(feature="Implements",not(feature="DynamicLoaded")))]#[rustfmt::skip]impl crate::StaticCallable for PFN_vkCreateIOSSurfaceMVK{const STATIC:Self=Self(vkCreateIOSSurfaceMVK);}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCreateIndirectCommandsLayoutNVX(pub unsafe extern "system" fn(device:VkDevice,pCreateInfo:*const VkIndirectCommandsLayoutCreateInfoNVX,pAllocator:*const VkAllocationCallbacks,pIndirectCommandsLayout:*mut VkIndirectCommandsLayoutNVX)->VkResult);
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCreateIndirectCommandsLayoutNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCreateIndirectCommandsLayoutNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkCreateIndirectCommandsLayoutNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_MVK_macos_surface")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCreateMacOSSurfaceMVK(pub unsafe extern "system" fn(instance:VkInstance,pCreateInfo:*const VkMacOSSurfaceCreateInfoMVK,pAllocator:*const VkAllocationCallbacks,pSurface:*mut VkSurfaceKHR)->VkResult);
 #[cfg(feature = "VK_MVK_macos_surface")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCreateMacOSSurfaceMVK{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_MVK_macos_surface")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCreateMacOSSurfaceMVK{const NAME_CSTR:&'static core::ffi::CStr=c"vkCreateMacOSSurfaceMVK";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
@@ -5424,9 +5211,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_metal_surface")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCreateMetalSurfaceEXT{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_EXT_metal_surface")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCreateMetalSurfaceEXT{const NAME_CSTR:&'static core::ffi::CStr=c"vkCreateMetalSurfaceEXT";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_EXT_metal_surface")]#[cfg(all(feature="Implements",not(feature="DynamicLoaded")))]#[rustfmt::skip]impl crate::StaticCallable for PFN_vkCreateMetalSurfaceEXT{const STATIC:Self=Self(vkCreateMetalSurfaceEXT);}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCreateObjectTableNVX(pub unsafe extern "system" fn(device:VkDevice,pCreateInfo:*const VkObjectTableCreateInfoNVX,pAllocator:*const VkAllocationCallbacks,pObjectTable:*mut VkObjectTableNVX)->VkResult);
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCreateObjectTableNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCreateObjectTableNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkCreateObjectTableNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_KHR_create_renderpass2")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCreateRenderPass2KHR(pub unsafe extern "system" fn(device:VkDevice,pCreateInfo:*const VkRenderPassCreateInfo2KHR,pAllocator:*const VkAllocationCallbacks,pRenderPass:*mut VkRenderPass)->VkResult);
 #[cfg(feature = "VK_KHR_create_renderpass2")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCreateRenderPass2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_create_renderpass2")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCreateRenderPass2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkCreateRenderPass2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
@@ -5481,12 +5265,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_descriptor_update_template")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkDestroyDescriptorUpdateTemplateKHR(pub unsafe extern "system" fn(device:VkDevice,descriptorUpdateTemplate:VkDescriptorUpdateTemplateKHR,pAllocator:*const VkAllocationCallbacks));
 #[cfg(feature = "VK_KHR_descriptor_update_template")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkDestroyDescriptorUpdateTemplateKHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_descriptor_update_template")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkDestroyDescriptorUpdateTemplateKHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkDestroyDescriptorUpdateTemplateKHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkDestroyIndirectCommandsLayoutNVX(pub unsafe extern "system" fn(device:VkDevice,indirectCommandsLayout:VkIndirectCommandsLayoutNVX,pAllocator:*const VkAllocationCallbacks));
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkDestroyIndirectCommandsLayoutNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkDestroyIndirectCommandsLayoutNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkDestroyIndirectCommandsLayoutNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkDestroyObjectTableNVX(pub unsafe extern "system" fn(device:VkDevice,objectTable:VkObjectTableNVX,pAllocator:*const VkAllocationCallbacks));
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkDestroyObjectTableNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkDestroyObjectTableNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkDestroyObjectTableNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_KHR_sampler_ycbcr_conversion")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkDestroySamplerYcbcrConversionKHR(pub unsafe extern "system" fn(device:VkDevice,ycbcrConversion:VkSamplerYcbcrConversionKHR,pAllocator:*const VkAllocationCallbacks));
 #[cfg(feature = "VK_KHR_sampler_ycbcr_conversion")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkDestroySamplerYcbcrConversionKHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_sampler_ycbcr_conversion")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkDestroySamplerYcbcrConversionKHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkDestroySamplerYcbcrConversionKHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
@@ -5644,9 +5422,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkGetPhysicalDeviceFormatProperties2KHR(pub unsafe extern "system" fn(physicalDevice:VkPhysicalDevice,format:VkFormat,pFormatProperties:*mut VkFormatProperties2KHR));
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkGetPhysicalDeviceFormatProperties2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkGetPhysicalDeviceFormatProperties2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkGetPhysicalDeviceFormatProperties2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX(pub unsafe extern "system" fn(physicalDevice:VkPhysicalDevice,pFeatures:*mut VkDeviceGeneratedCommandsFeaturesNVX,pLimits:*mut VkDeviceGeneratedCommandsLimitsNVX));
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkGetPhysicalDeviceGeneratedCommandsPropertiesNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkGetPhysicalDeviceImageFormatProperties2KHR(pub unsafe extern "system" fn(physicalDevice:VkPhysicalDevice,pImageFormatInfo:*const VkPhysicalDeviceImageFormatInfo2KHR,pImageFormatProperties:*mut VkImageFormatProperties2KHR)->VkResult);
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkGetPhysicalDeviceImageFormatProperties2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkGetPhysicalDeviceImageFormatProperties2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkGetPhysicalDeviceImageFormatProperties2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
@@ -5792,9 +5567,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_EXT_display_control")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkRegisterDisplayEventEXT(pub unsafe extern "system" fn(device:VkDevice,pDisplayEventInfo:*const VkDisplayEventInfoEXT,pAllocator:*const VkAllocationCallbacks,pFence:*mut VkFence)->VkResult);
 #[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkRegisterDisplayEventEXT{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_EXT_display_control")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkRegisterDisplayEventEXT{const NAME_CSTR:&'static core::ffi::CStr=c"vkRegisterDisplayEventEXT";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkRegisterObjectsNVX(pub unsafe extern "system" fn(device:VkDevice,objectTable:VkObjectTableNVX,objectCount:u32,ppObjectTableEntries:*const *const VkObjectTableEntryNVX,pObjectIndices:*const u32)->VkResult);
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkRegisterObjectsNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkRegisterObjectsNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkRegisterObjectsNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_EXT_direct_mode_display")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkReleaseDisplayEXT(pub unsafe extern "system" fn(physicalDevice:VkPhysicalDevice,display:VkDisplayKHR)->VkResult);
 #[cfg(feature = "VK_EXT_direct_mode_display")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkReleaseDisplayEXT{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_EXT_direct_mode_display")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkReleaseDisplayEXT{const NAME_CSTR:&'static core::ffi::CStr=c"vkReleaseDisplayEXT";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
@@ -5822,9 +5594,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_map_memory2")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkUnmapMemory2KHR(pub unsafe extern "system" fn(device:VkDevice,pMemoryUnmapInfo:*const VkMemoryUnmapInfoKHR)->VkResult);
 #[cfg(feature = "VK_KHR_map_memory2")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkUnmapMemory2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_map_memory2")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkUnmapMemory2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkUnmapMemory2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkUnregisterObjectsNVX(pub unsafe extern "system" fn(device:VkDevice,objectTable:VkObjectTableNVX,objectCount:u32,pObjectEntryTypes:*const VkObjectEntryTypeNVX,pObjectIndices:*const u32)->VkResult);
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkUnregisterObjectsNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkUnregisterObjectsNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkUnregisterObjectsNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_KHR_descriptor_update_template")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkUpdateDescriptorSetWithTemplateKHR(pub unsafe extern "system" fn(device:VkDevice,descriptorSet:VkDescriptorSet,descriptorUpdateTemplate:VkDescriptorUpdateTemplateKHR,pData:*const core::ffi::c_void));
 #[cfg(feature = "VK_KHR_descriptor_update_template")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkUpdateDescriptorSetWithTemplateKHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_descriptor_update_template")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkUpdateDescriptorSetWithTemplateKHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkUpdateDescriptorSetWithTemplateKHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
@@ -6185,9 +5954,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_synchronization2")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCmdPipelineBarrier2KHR(pub unsafe extern "system" fn(commandBuffer:VkCommandBuffer,pDependencyInfo:*const VkDependencyInfoKHR));
 #[cfg(feature = "VK_KHR_synchronization2")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCmdPipelineBarrier2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_synchronization2")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCmdPipelineBarrier2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkCmdPipelineBarrier2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCmdProcessCommandsNVX(pub unsafe extern "system" fn(commandBuffer:VkCommandBuffer,pProcessCommandsInfo:*const VkCmdProcessCommandsInfoNVX));
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCmdProcessCommandsNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCmdProcessCommandsNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkCmdProcessCommandsNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_KHR_maintenance6")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCmdPushConstants2KHR(pub unsafe extern "system" fn(commandBuffer:VkCommandBuffer,pPushConstantsInfo:*const VkPushConstantsInfoKHR));
 #[cfg(feature = "VK_KHR_maintenance6")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCmdPushConstants2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_maintenance6")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCmdPushConstants2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkCmdPushConstants2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
@@ -6203,9 +5969,6 @@ pub const VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_maintenance6")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCmdPushDescriptorSetWithTemplate2KHR(pub unsafe extern "system" fn(commandBuffer:VkCommandBuffer,pPushDescriptorSetWithTemplateInfo:*const VkPushDescriptorSetWithTemplateInfoKHR));
 #[cfg(feature = "VK_KHR_maintenance6")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCmdPushDescriptorSetWithTemplate2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_maintenance6")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCmdPushDescriptorSetWithTemplate2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkCmdPushDescriptorSetWithTemplate2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCmdReserveSpaceForCommandsNVX(pub unsafe extern "system" fn(commandBuffer:VkCommandBuffer,pReserveSpaceInfo:*const VkCmdReserveSpaceForCommandsInfoNVX));
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCmdReserveSpaceForCommandsNVX{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
-#[cfg(feature = "VK_NVX_device_generated_commands")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCmdReserveSpaceForCommandsNVX{const NAME_CSTR:&'static core::ffi::CStr=c"vkCmdReserveSpaceForCommandsNVX";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
 #[cfg(feature = "VK_KHR_synchronization2")]#[repr(transparent)]#[derive(Debug, Clone, Copy)]#[rustfmt::skip]pub struct PFN_vkCmdResetEvent2KHR(pub unsafe extern "system" fn(commandBuffer:VkCommandBuffer,event:VkEvent,stageMask:VkPipelineStageFlags2KHR));
 #[cfg(feature = "VK_KHR_synchronization2")]#[rustfmt::skip]unsafe impl crate::FromPtr for PFN_vkCmdResetEvent2KHR{#[inline(always)]unsafe fn from_ptr(p:*const core::ffi::c_void)->Self{unsafe{core::mem::transmute::<*const core::ffi::c_void,Self>(p)}}}
 #[cfg(feature = "VK_KHR_synchronization2")]#[rustfmt::skip]unsafe impl crate::PFN for PFN_vkCmdResetEvent2KHR{const NAME_CSTR:&'static core::ffi::CStr=c"vkCmdResetEvent2KHR";#[inline(always)]unsafe fn from_void_fn(p:PFN_vkVoidFunction)->Self{unsafe{core::mem::transmute::<PFN_vkVoidFunction,Self>(p)}}}
