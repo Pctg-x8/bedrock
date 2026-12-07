@@ -567,76 +567,6 @@ pub union VkClearValue {
     pub color: VkClearColorValue,
     pub depthStencil: VkClearDepthStencilValue,
 }
-
-#[cfg(feature = "VK_KHR_win32_keyed_mutex")]
-#[rustfmt::skip]
-pub const VK_KHR_WIN32_KEYED_MUTEX_EXTENSION_NAME: &str = "VK_KHR_win32_keyed_mutex";
-#[cfg(feature = "VK_KHR_win32_keyed_mutex")]
-#[rustfmt::skip]
-pub const VK_KHR_WIN32_KEYED_MUTEX_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_get_surface_capabilities2")]
-#[rustfmt::skip]
-pub const VK_KHR_GET_SURFACE_CAPABILITIES2_EXTENSION_NAME: &str = "VK_KHR_get_surface_capabilities2";
-#[cfg(feature = "VK_KHR_get_surface_capabilities2")]
-#[rustfmt::skip]
-pub const VK_KHR_GET_SURFACE_CAPABILITIES2_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_device_group_creation")]
-#[rustfmt::skip]
-pub const VK_KHR_DEVICE_GROUP_CREATION_EXTENSION_NAME: &str = "VK_KHR_device_group_creation";
-#[cfg(feature = "VK_KHR_device_group_creation")]
-#[rustfmt::skip]
-pub const VK_KHR_DEVICE_GROUP_CREATION_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_shader_draw_parameters")]
-#[rustfmt::skip]
-pub const VK_KHR_SHADER_DRAW_PARAMETERS_EXTENSION_NAME: &str = "VK_KHR_shader_draw_parameters";
-#[cfg(feature = "VK_KHR_shader_draw_parameters")]
-#[rustfmt::skip]
-pub const VK_KHR_SHADER_DRAW_PARAMETERS_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_portability_enumeration")]
-#[rustfmt::skip]
-pub const VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME: &str = "VK_KHR_portability_enumeration";
-#[cfg(feature = "VK_KHR_portability_enumeration")]
-#[rustfmt::skip]
-pub const VK_KHR_PORTABILITY_ENUMERATION_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_relaxed_block_layout")]
-#[rustfmt::skip]
-pub const VK_KHR_RELAXED_BLOCK_LAYOUT_EXTENSION_NAME: &str = "VK_KHR_relaxed_block_layout";
-#[cfg(feature = "VK_KHR_relaxed_block_layout")]
-#[rustfmt::skip]
-pub const VK_KHR_RELAXED_BLOCK_LAYOUT_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_storage_buffer_storage_class")]
-#[rustfmt::skip]
-pub const VK_KHR_STORAGE_BUFFER_STORAGE_CLASS_EXTENSION_NAME: &str = "VK_KHR_storage_buffer_storage_class";
-#[cfg(feature = "VK_KHR_storage_buffer_storage_class")]
-#[rustfmt::skip]
-pub const VK_KHR_STORAGE_BUFFER_STORAGE_CLASS_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_variable_pointers")]
-#[rustfmt::skip]
-pub const VK_KHR_VARIABLE_POINTERS_EXTENSION_NAME: &str = "VK_KHR_variable_pointers";
-#[cfg(feature = "VK_KHR_variable_pointers")]
-#[rustfmt::skip]
-pub const VK_KHR_VARIABLE_POINTERS_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_16bit_storage")]
-#[rustfmt::skip]
-pub const VK_KHR_16BIT_STORAGE_EXTENSION_NAME: &str = "VK_KHR_16bit_storage";
-#[cfg(feature = "VK_KHR_16bit_storage")]
-#[rustfmt::skip]
-pub const VK_KHR_16BIT_STORAGE_SPEC_VERSION: usize = 1;
-
-#[cfg(feature = "VK_KHR_maintenance3")]
-#[rustfmt::skip]
-pub const VK_KHR_MAINTENANCE3_EXTENSION_NAME: &str = "VK_KHR_maintenance3";
-#[cfg(feature = "VK_KHR_maintenance3")]
-#[rustfmt::skip]
-pub const VK_KHR_MAINTENANCE3_SPEC_VERSION: usize = 1;
 #[cfg(feature = "VK_KHR_descriptor_update_template")]
 #[rustfmt::skip]
 #[repr(transparent)]
@@ -2701,6 +2631,8 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_IMG_filter_cubic")]#[rustfmt::skip]pub const VK_IMG_FILTER_CUBIC_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_IMG_format_pvrtc")]#[rustfmt::skip]pub const VK_IMG_FORMAT_PVRTC_EXTENSION_NAME:&str="VK_IMG_format_pvrtc";
 #[cfg(feature = "VK_IMG_format_pvrtc")]#[rustfmt::skip]pub const VK_IMG_FORMAT_PVRTC_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_KHR_16bit_storage")]#[rustfmt::skip]pub const VK_KHR_16BIT_STORAGE_EXTENSION_NAME:&str="VK_KHR_16bit_storage";
+#[cfg(feature = "VK_KHR_16bit_storage")]#[rustfmt::skip]pub const VK_KHR_16BIT_STORAGE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_android_surface")]#[rustfmt::skip]pub const VK_KHR_ANDROID_SURFACE_EXTENSION_NAME:&str="VK_KHR_android_surface";
 #[cfg(feature = "VK_KHR_android_surface")]#[rustfmt::skip]pub const VK_KHR_ANDROID_SURFACE_SPEC_VERSION:usize=6;
 #[cfg(feature = "VK_KHR_bind_memory2")]#[rustfmt::skip]pub const VK_KHR_BIND_MEMORY2_EXTENSION_NAME:&str="VK_KHR_bind_memory2";
@@ -2719,6 +2651,8 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_KHR_descriptor_update_template")]#[rustfmt::skip]pub const VK_KHR_DESCRIPTOR_UPDATE_TEMPLATE_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_device_group")]#[rustfmt::skip]pub const VK_KHR_DEVICE_GROUP_EXTENSION_NAME:&str="VK_KHR_device_group";
 #[cfg(feature = "VK_KHR_device_group")]#[rustfmt::skip]pub const VK_KHR_DEVICE_GROUP_SPEC_VERSION:usize=4;
+#[cfg(feature = "VK_KHR_device_group_creation")]#[rustfmt::skip]pub const VK_KHR_DEVICE_GROUP_CREATION_EXTENSION_NAME:&str="VK_KHR_device_group_creation";
+#[cfg(feature = "VK_KHR_device_group_creation")]#[rustfmt::skip]pub const VK_KHR_DEVICE_GROUP_CREATION_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_display")]#[rustfmt::skip]pub const VK_KHR_DISPLAY_EXTENSION_NAME:&str="VK_KHR_display";
 #[cfg(feature = "VK_KHR_display")]#[rustfmt::skip]pub const VK_KHR_DISPLAY_SPEC_VERSION:usize=23;
 #[cfg(feature = "VK_KHR_display_swapchain")]#[rustfmt::skip]pub const VK_KHR_DISPLAY_SWAPCHAIN_EXTENSION_NAME:&str="VK_KHR_display_swapchain";
@@ -2757,6 +2691,8 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_KHR_get_memory_requirements2")]#[rustfmt::skip]pub const VK_KHR_GET_MEMORY_REQUIREMENTS2_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[rustfmt::skip]pub const VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES2_EXTENSION_NAME:&str="VK_KHR_get_physical_device_properties2";
 #[cfg(feature = "VK_KHR_get_physical_device_properties2")]#[rustfmt::skip]pub const VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES2_SPEC_VERSION:usize=2;
+#[cfg(feature = "VK_KHR_get_surface_capabilities2")]#[rustfmt::skip]pub const VK_KHR_GET_SURFACE_CAPABILITIES2_EXTENSION_NAME:&str="VK_KHR_get_surface_capabilities2";
+#[cfg(feature = "VK_KHR_get_surface_capabilities2")]#[rustfmt::skip]pub const VK_KHR_GET_SURFACE_CAPABILITIES2_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_global_priority")]#[rustfmt::skip]pub const VK_KHR_GLOBAL_PRIORITY_EXTENSION_NAME:&str="VK_KHR_global_priority";
 #[cfg(feature = "VK_KHR_global_priority")]#[rustfmt::skip]pub const VK_KHR_GLOBAL_PRIORITY_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_image_format_list")]#[rustfmt::skip]pub const VK_KHR_IMAGE_FORMAT_LIST_EXTENSION_NAME:&str="VK_KHR_image_format_list";
@@ -2773,6 +2709,8 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_KHR_maintenance1")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE1_SPEC_VERSION:usize=2;
 #[cfg(feature = "VK_KHR_maintenance2")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE2_EXTENSION_NAME:&str="VK_KHR_maintenance2";
 #[cfg(feature = "VK_KHR_maintenance2")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE2_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_KHR_maintenance3")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE3_EXTENSION_NAME:&str="VK_KHR_maintenance3";
+#[cfg(feature = "VK_KHR_maintenance3")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE3_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_maintenance4")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE4_EXTENSION_NAME:&str="VK_KHR_maintenance4";
 #[cfg(feature = "VK_KHR_maintenance4")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE4_SPEC_VERSION:usize=2;
 #[cfg(feature = "VK_KHR_maintenance5")]#[rustfmt::skip]pub const VK_KHR_MAINTENANCE5_EXTENSION_NAME:&str="VK_KHR_maintenance5";
@@ -2789,12 +2727,18 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_KHR_map_memory2")]#[rustfmt::skip]pub const VK_KHR_MAP_MEMORY2_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_multiview")]#[rustfmt::skip]pub const VK_KHR_MULTIVIEW_EXTENSION_NAME:&str="VK_KHR_multiview";
 #[cfg(feature = "VK_KHR_multiview")]#[rustfmt::skip]pub const VK_KHR_MULTIVIEW_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_KHR_portability_enumeration")]#[rustfmt::skip]pub const VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME:&str="VK_KHR_portability_enumeration";
+#[cfg(feature = "VK_KHR_portability_enumeration")]#[rustfmt::skip]pub const VK_KHR_PORTABILITY_ENUMERATION_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_push_descriptor")]#[rustfmt::skip]pub const VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME:&str="VK_KHR_push_descriptor";
 #[cfg(feature = "VK_KHR_push_descriptor")]#[rustfmt::skip]pub const VK_KHR_PUSH_DESCRIPTOR_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_KHR_relaxed_block_layout")]#[rustfmt::skip]pub const VK_KHR_RELAXED_BLOCK_LAYOUT_EXTENSION_NAME:&str="VK_KHR_relaxed_block_layout";
+#[cfg(feature = "VK_KHR_relaxed_block_layout")]#[rustfmt::skip]pub const VK_KHR_RELAXED_BLOCK_LAYOUT_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_sampler_mirror_clamp_to_edge")]#[rustfmt::skip]pub const VK_KHR_SAMPLER_MIRROR_CLAMP_TO_EDGE_EXTENSION_NAME:&str="VK_KHR_sampler_mirror_clamp_to_edge";
 #[cfg(feature = "VK_KHR_sampler_mirror_clamp_to_edge")]#[rustfmt::skip]pub const VK_KHR_SAMPLER_MIRROR_CLAMP_TO_EDGE_SPEC_VERSION:usize=3;
 #[cfg(feature = "VK_KHR_sampler_ycbcr_conversion")]#[rustfmt::skip]pub const VK_KHR_SAMPLER_YCBCR_CONVERSION_EXTENSION_NAME:&str="VK_KHR_sampler_ycbcr_conversion";
 #[cfg(feature = "VK_KHR_sampler_ycbcr_conversion")]#[rustfmt::skip]pub const VK_KHR_SAMPLER_YCBCR_CONVERSION_SPEC_VERSION:usize=14;
+#[cfg(feature = "VK_KHR_shader_draw_parameters")]#[rustfmt::skip]pub const VK_KHR_SHADER_DRAW_PARAMETERS_EXTENSION_NAME:&str="VK_KHR_shader_draw_parameters";
+#[cfg(feature = "VK_KHR_shader_draw_parameters")]#[rustfmt::skip]pub const VK_KHR_SHADER_DRAW_PARAMETERS_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_shader_expect_assume")]#[rustfmt::skip]pub const VK_KHR_SHADER_EXPECT_ASSUME_EXTENSION_NAME:&str="VK_KHR_shader_expect_assume";
 #[cfg(feature = "VK_KHR_shader_expect_assume")]#[rustfmt::skip]pub const VK_KHR_SHADER_EXPECT_ASSUME_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_shader_float_controls")]#[rustfmt::skip]pub const VK_KHR_SHADER_FLOAT_CONTROLS_EXTENSION_NAME:&str="VK_KHR_shader_float_controls";
@@ -2805,6 +2749,8 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_KHR_shader_subgroup_rotate")]#[rustfmt::skip]pub const VK_KHR_SHADER_SUBGROUP_ROTATE_SPEC_VERSION:usize=2;
 #[cfg(feature = "VK_KHR_shared_presentable_image")]#[rustfmt::skip]pub const VK_KHR_SHARED_PRESENTABLE_IMAGE_EXTENSION_NAME:&str="VK_KHR_shared_presentable_image";
 #[cfg(feature = "VK_KHR_shared_presentable_image")]#[rustfmt::skip]pub const VK_KHR_SHARED_PRESENTABLE_IMAGE_SPEC_VERSION:usize=1;
+#[cfg(feature = "VK_KHR_storage_buffer_storage_class")]#[rustfmt::skip]pub const VK_KHR_STORAGE_BUFFER_STORAGE_CLASS_EXTENSION_NAME:&str="VK_KHR_storage_buffer_storage_class";
+#[cfg(feature = "VK_KHR_storage_buffer_storage_class")]#[rustfmt::skip]pub const VK_KHR_STORAGE_BUFFER_STORAGE_CLASS_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub const VK_KHR_SURFACE_EXTENSION_NAME:&str="VK_KHR_surface";
 #[cfg(feature = "VK_KHR_surface")]#[rustfmt::skip]pub const VK_KHR_SURFACE_SPEC_VERSION:usize=25;
 #[cfg(feature = "VK_KHR_swapchain")]#[rustfmt::skip]pub const VK_KHR_SWAPCHAIN_EXTENSION_NAME:&str="VK_KHR_swapchain";
@@ -2813,10 +2759,14 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_KHR_synchronization2")]#[rustfmt::skip]pub const VK_KHR_SYNCHRONIZATION2_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_timeline_semaphore")]#[rustfmt::skip]pub const VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME:&str="VK_KHR_timeline_semaphore";
 #[cfg(feature = "VK_KHR_timeline_semaphore")]#[rustfmt::skip]pub const VK_KHR_TIMELINE_SEMAPHORE_SPEC_VERSION:usize=2;
+#[cfg(feature = "VK_KHR_variable_pointers")]#[rustfmt::skip]pub const VK_KHR_VARIABLE_POINTERS_EXTENSION_NAME:&str="VK_KHR_variable_pointers";
+#[cfg(feature = "VK_KHR_variable_pointers")]#[rustfmt::skip]pub const VK_KHR_VARIABLE_POINTERS_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_vertex_attribute_divisor")]#[rustfmt::skip]pub const VK_KHR_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME:&str="VK_KHR_vertex_attribute_divisor";
 #[cfg(feature = "VK_KHR_vertex_attribute_divisor")]#[rustfmt::skip]pub const VK_KHR_VERTEX_ATTRIBUTE_DIVISOR_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_wayland_surface")]#[rustfmt::skip]pub const VK_KHR_WAYLAND_SURFACE_EXTENSION_NAME:&str="VK_KHR_wayland_surface";
 #[cfg(feature = "VK_KHR_wayland_surface")]#[rustfmt::skip]pub const VK_KHR_WAYLAND_SURFACE_SPEC_VERSION:usize=6;
+#[cfg(feature = "VK_KHR_win32_keyed_mutex")]#[rustfmt::skip]pub const VK_KHR_WIN32_KEYED_MUTEX_EXTENSION_NAME:&str="VK_KHR_win32_keyed_mutex";
+#[cfg(feature = "VK_KHR_win32_keyed_mutex")]#[rustfmt::skip]pub const VK_KHR_WIN32_KEYED_MUTEX_SPEC_VERSION:usize=1;
 #[cfg(feature = "VK_KHR_win32_surface")]#[rustfmt::skip]pub const VK_KHR_WIN32_SURFACE_EXTENSION_NAME:&str="VK_KHR_win32_surface";
 #[cfg(feature = "VK_KHR_win32_surface")]#[rustfmt::skip]pub const VK_KHR_WIN32_SURFACE_SPEC_VERSION:usize=6;
 #[cfg(feature = "VK_KHR_xcb_surface")]#[rustfmt::skip]pub const VK_KHR_XCB_SURFACE_EXTENSION_NAME:&str="VK_KHR_xcb_surface";
@@ -4534,8 +4484,8 @@ pub union VkDescriptorDataEXT {
 #[cfg(feature = "VK_EXT_validation_flags")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkValidationFlagsEXT{pub sType:VkStructureType,pub pNext:*const core::ffi::c_void,pub disabledValidationCheckCount:u32,pub pDisabledValidationChecks:*mut VkValidationCheckEXT,}
 #[cfg(feature = "VK_EXT_validation_flags")]#[rustfmt::skip]unsafe impl crate::VulkanStructure for VkValidationFlagsEXT{#[inline(always)]fn as_generic(&self)->&crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&Self,&crate::GenericVulkanStructure>(self)}}#[inline(always)]fn as_generic_mut(&mut self)->&mut crate::GenericVulkanStructure{unsafe{core::mem::transmute::<&mut Self, &mut crate::GenericVulkanStructure>(self)}}}
 #[cfg(feature = "VK_EXT_validation_flags")]#[rustfmt::skip]impl crate::TypedVulkanStructure for VkValidationFlagsEXT{const TYPE: VkStructureType=VK_STRUCTURE_TYPE_VALIDATION_FLAGS_EXT;}
-#[derive(Debug,Clone,Copy,)]#[rustfmt::skip]#[repr(C)]pub struct VkVertexInputAttributeDescription{pub location:u32,pub binding:u32,pub format:VkFormat,pub offset:u32,}
-#[derive(Debug,Clone,Copy,)]#[rustfmt::skip]#[repr(C)]pub struct VkVertexInputBindingDescription{pub binding:u32,pub stride:u32,pub inputRate:VkVertexInputRate,}
+#[derive(Debug,Clone,Copy,PartialEq,Eq,Hash,)]#[rustfmt::skip]#[repr(C)]pub struct VkVertexInputAttributeDescription{pub location:u32,pub binding:u32,pub format:VkFormat,pub offset:u32,}
+#[derive(Debug,Clone,Copy,PartialEq,Eq,Hash,)]#[rustfmt::skip]#[repr(C)]pub struct VkVertexInputBindingDescription{pub binding:u32,pub stride:u32,pub inputRate:VkVertexInputRate,}
 #[cfg(feature = "Allow1_4APIs")]#[rustfmt::skip]pub type VkVertexInputBindingDivisorDescription=VkVertexInputBindingDivisorDescriptionKHR;
 #[cfg(feature = "VK_EXT_vertex_attribute_divisor")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkVertexInputBindingDivisorDescriptionEXT{pub binding:u32,pub divisor:u32,}
 #[cfg(feature = "VK_KHR_vertex_attribute_divisor")]#[derive(Debug,Clone,)]#[rustfmt::skip]#[repr(C)]pub struct VkVertexInputBindingDivisorDescriptionKHR{pub binding:u32,pub divisor:u32,}

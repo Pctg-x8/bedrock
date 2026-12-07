@@ -1,12 +1,9 @@
 use std::{collections::HashMap, io::Write};
 
-use parts::{
-    Command, ExtensionHeaderConstants, FuncPointer, Object, Struct, StructUsage, TypeAlias, Union, emit_c_enum_type,
-    emit_const,
-};
+use parts::{Command, FuncPointer, Object, Struct, StructUsage, TypeAlias, Union, emit_c_enum_type, emit_const};
 
 use crate::{
-    extensions::{VK_EXT_BLEND_OPERATION_ADVANCED, VK_KHR_DISPLAY_SWAPCHAIN, VK_KHR_PORTABILITY_ENUMERATION},
+    extensions::{VK_EXT_BLEND_OPERATION_ADVANCED, VK_KHR_DISPLAY_SWAPCHAIN},
     parts::{BitmaskType, EnumType},
     rs_item::{
         CompilationCondition, Constant, ConstantSymbol, FeatureName, FnSymbol, FunctionPtrNewtype, FunctionStub,
@@ -193,11 +190,6 @@ fn main() -> std::io::Result<()> {
     for s in UNIONS {
         o.write_all(b"\n")?;
         s.emit(&mut o)?;
-    }
-
-    for c in EXTENSION_HEADER_CONSTANTS {
-        o.write_all(b"\n")?;
-        c.emit(&mut o)?;
     }
 
     v1_1::emit(&mut generator);
@@ -390,19 +382,6 @@ const HEADER: &str = include_str!("../res/common_header.rs.txt");
 
 const DEVICE_SIZE_TYPE: &str = "VkDeviceSize";
 const DEVICE_ADDR_TYPE: &str = "VkDeviceAddress";
-
-const EXTENSION_HEADER_CONSTANTS: &[ExtensionHeaderConstants] = &[
-    ExtensionHeaderConstants::new("VK_KHR_win32_keyed_mutex", 1),
-    ExtensionHeaderConstants::new("VK_KHR_get_surface_capabilities2", 1),
-    ExtensionHeaderConstants::new("VK_KHR_device_group_creation", 1),
-    ExtensionHeaderConstants::new("VK_KHR_shader_draw_parameters", 1),
-    ExtensionHeaderConstants::new("VK_KHR_portability_enumeration", 1),
-    ExtensionHeaderConstants::new("VK_KHR_relaxed_block_layout", 1),
-    ExtensionHeaderConstants::new("VK_KHR_storage_buffer_storage_class", 1),
-    ExtensionHeaderConstants::new("VK_KHR_variable_pointers", 1),
-    ExtensionHeaderConstants::new("VK_KHR_16bit_storage", 1),
-    ExtensionHeaderConstants::new("VK_KHR_maintenance3", 1),
-];
 
 const TYPE_ALIASES: &[TypeAlias] = &[
     TypeAlias::new("VkSampleMask", "u32"),
@@ -1027,10 +1006,6 @@ fn emit_bitflags(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
     FRAMEBUFFER_CREATE_FLAGS.emit(emitter);
 
     INSTANCE_CREATE_FLAGS.emit(emitter);
-    INSTANCE_CREATE_FLAGS
-        .entry("ENUMERATE_PORTABILITY", 0)
-        .extension(VK_KHR_PORTABILITY_ENUMERATION)
-        .emit(emitter);
 
     IMAGE_ASPECT_FLAGS.emit(emitter);
     IMAGE_ASPECT_FLAGS.entry("COLOR", 0).emit(emitter);
@@ -1569,15 +1544,6 @@ const STRUCTS: &[Struct] = &[
         ],
     ),
     Struct::typed(
-        "DescriptorSetLayoutSupport",
-        "DESCRIPTOR_SET_LAYOUT_SUPPORT",
-        vk_ext_enum(169, 1) as _,
-        StructUsage::Sink,
-        &[Struct::member("supported", "VkBool32")],
-    )
-    .extensions_old(&[("KHR", "maintenance3")])
-    .promoted("1_1"),
-    Struct::typed(
         "DeviceCreateInfo",
         "DEVICE_CREATE_INFO",
         3,
@@ -1593,18 +1559,6 @@ const STRUCTS: &[Struct] = &[
             Struct::member("pEnabledFeatures", "*const VkPhysicalDeviceFeatures"),
         ],
     ),
-    Struct::typed(
-        "DeviceGroupCreateInfo",
-        "DEVICE_GROUP_CREATE_INFO",
-        vk_ext_enum(71, 1) as _,
-        StructUsage::Source,
-        &[
-            Struct::member("physicalDeviceCount", "u32"),
-            Struct::member("pPhysicalDevices", "*const VkPhysicalDevice"),
-        ],
-    )
-    .extensions_old(&[("KHR", "device_group_creation")])
-    .promoted("1_1"),
     Struct::typed(
         "DeviceQueueCreateInfo",
         "DEVICE_QUEUE_CREATE_INFO",
@@ -1644,10 +1598,12 @@ const STRUCTS: &[Struct] = &[
             Struct::member("firstInstance", "u32"),
         ],
     ),
-    Struct::new("EventCreateInfo", &[Struct::member("flags", "VkEventCreateFlags")]).stype(
+    Struct::typed(
+        "EventCreateInfo",
         "EVENT_CREATE_INFO",
         10,
         StructUsage::Source,
+        &[Struct::member("flags", "VkEventCreateFlags")],
     ),
     Struct::new(
         "ExtensionProperties",
@@ -1937,20 +1893,6 @@ const STRUCTS: &[Struct] = &[
     .copyable()
     .equatable()
     .hashable(),
-    Struct::typed(
-        "PhysicalDevice16BitStorageFeatures",
-        "PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES",
-        vk_ext_enum(84, 0) as _,
-        StructUsage::Both,
-        &[
-            Struct::member("storageBuffer16BitAccess", "VkBool32"),
-            Struct::member("uniformAndStorageBuffer16BitAccess", "VkBool32"),
-            Struct::member("storagePushConstant16", "VkBool32"),
-            Struct::member("storageInputOutput16", "VkBool32"),
-        ],
-    )
-    .extensions_old(&[("KHR", "16bit_storage")])
-    .promoted("1_1"),
     Struct::new(
         "PhysicalDeviceFeatures",
         &[
@@ -2012,19 +1954,6 @@ const STRUCTS: &[Struct] = &[
         ],
     )
     .default_zero(),
-    Struct::typed(
-        "PhysicalDeviceGroupProperties",
-        "PHYSICAL_DEVICE_GROUP_PROPERTIES",
-        vk_ext_enum(71, 0) as _,
-        StructUsage::Sink,
-        &[
-            Struct::member("physicalDeviceCount", "u32"),
-            Struct::member("physicalDevices", "[VkPhysicalDevice; VK_MAX_DEVICE_GROUP_SIZE_KHR]"),
-            Struct::member("subsetAllocation", "VkBool32"),
-        ],
-    )
-    .extensions_old(&[("KHR", "device_group_creation")])
-    .promoted("1_1"),
     Struct::new(
         "PhysicalDeviceLimits",
         &[
@@ -2136,18 +2065,6 @@ const STRUCTS: &[Struct] = &[
             Struct::member("nonCoherentAtomSize", DEVICE_SIZE_TYPE),
         ],
     ),
-    Struct::typed(
-        "PhysicalDeviceMaintenance3Properties",
-        "PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES",
-        vk_ext_enum(169, 0) as _,
-        StructUsage::Sink,
-        &[
-            Struct::member("maxPerSetDescriptors", "u32"),
-            Struct::member("maxMemoryAllocationSize", DEVICE_SIZE_TYPE),
-        ],
-    )
-    .extensions_old(&[("KHR", "maintenance3")])
-    .promoted("1_1"),
     Struct::new(
         "PhysicalDeviceMemoryProperties",
         &[
@@ -2181,26 +2098,6 @@ const STRUCTS: &[Struct] = &[
             Struct::member("residencyNonResidentStrict", "VkBool32"),
         ],
     ),
-    Struct::typed(
-        "PhysicalDeviceSurfaceInfo2",
-        "PHYSICAL_DEVICE_SURFACE_INFO_2",
-        vk_ext_enum(120, 0) as _,
-        StructUsage::Source,
-        &[Struct::member("surface", "VkSurfaceKHR")],
-    )
-    .extensions_old(&[("KHR", "get_surface_capabilities2")]),
-    Struct::typed(
-        "PhysicalDeviceVariablePointersFeatures",
-        "PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES",
-        vk_ext_enum(121, 0) as _,
-        StructUsage::Both,
-        &[
-            Struct::member("variablePointersStorageBuffer", "VkBool32"),
-            Struct::member("variablePointers", "VkBool32"),
-        ],
-    )
-    .extensions_old(&[("KHR", "variable_pointers")])
-    .promoted("1_1"),
     Struct::typed(
         "PipelineCacheCreateInfo",
         "PIPELINE_CACHE_CREATE_INFO",
@@ -2631,22 +2528,6 @@ const STRUCTS: &[Struct] = &[
             Struct::member("depthPitch", DEVICE_SIZE_TYPE),
         ],
     ),
-    Struct::typed(
-        "SurfaceCapabilities2",
-        "SURFACE_CAPABILITIES_2",
-        vk_ext_enum(120, 1) as _,
-        StructUsage::Sink,
-        &[Struct::member("surfaceCapabilities", "VkSurfaceCapabilitiesKHR")],
-    )
-    .extensions_old(&[("KHR", "get_surface_capabilities2")]),
-    Struct::typed(
-        "SurfaceFormat2",
-        "SURFACE_FORMAT_2",
-        vk_ext_enum(120, 2) as _,
-        StructUsage::Sink,
-        &[Struct::member("surfaceFormat", "VkSurfaceFormatKHR")],
-    )
-    .extensions_old(&[("KHR", "get_surface_capabilities2")]),
     Struct::new(
         "VertexInputAttributeDescription",
         &[
@@ -2656,7 +2537,9 @@ const STRUCTS: &[Struct] = &[
             Struct::member("offset", "u32"),
         ],
     )
-    .copyable(),
+    .copyable()
+    .equatable()
+    .hashable(),
     Struct::new(
         "VertexInputBindingDescription",
         &[
@@ -2665,7 +2548,9 @@ const STRUCTS: &[Struct] = &[
             Struct::member("inputRate", "VkVertexInputRate"),
         ],
     )
-    .copyable(),
+    .copyable()
+    .equatable()
+    .hashable(),
     Struct::new(
         "Viewport",
         &[
@@ -2677,22 +2562,6 @@ const STRUCTS: &[Struct] = &[
             Struct::member("maxDepth", "core::ffi::c_float"),
         ],
     ),
-    Struct::typed(
-        "Win32KeyedMutexAcquireReleaseInfo",
-        "WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO",
-        vk_ext_enum(76, 0) as _,
-        StructUsage::Source,
-        &[
-            Struct::member("acquireCount", "u32"),
-            Struct::member("pAcquireSyncs", "*const VkDeviceMemory"),
-            Struct::member("pAcquireKeys", "*const u64"),
-            Struct::member("pAcquireTimeouts", "*const u32"),
-            Struct::member("releaseCount", "u32"),
-            Struct::member("pReleaseSyncs", "*const VkDeviceMemory"),
-            Struct::member("pReleaseKeys", "*const u64"),
-        ],
-    )
-    .extensions_old(&[("KHR", "win32_keyed_mutex")]),
     Struct::typed(
         "WriteDescriptorSet",
         "WRITE_DESCRIPTOR_SET",
@@ -3609,51 +3478,6 @@ const COMMANDS: &[Command] = &[
         .failable()
         .static_callable()
         .version_since("1_1"),
-    Command::new(
-        "GetPhysicalDeviceSurfaceCapabilities2",
-        &[
-            ("physicalDevice", "VkPhysicalDevice"),
-            ("pSurfaceInfo", "*const VkPhysicalDeviceSurfaceInfo2KHR"),
-            ("pSurfaceCapabilities", "*mut VkSurfaceCapabilities2KHR"),
-        ],
-    )
-    .failable()
-    .extension_old("KHR", "get_surface_capabilities2"),
-    Command::new(
-        "GetPhysicalDeviceSurfaceFormats2",
-        &[
-            ("physicalDevice", "VkPhysicalDevice"),
-            ("pSurfaceInfo", "*const VkPhysicalDeviceSurfaceInfo2KHR"),
-            ("pSurfaceFormatsCount", "*mut u32"),
-            ("pSurfaceFormats", "*mut VkSurfaceFormat2KHR"),
-        ],
-    )
-    .failable()
-    .extension_old("KHR", "get_surface_capabilities2"),
-    Command::new(
-        "EnumeratePhysicalDeviceGroup",
-        &[
-            ("instance", "VkInstance"),
-            ("pPhysicalDeviceGroupCount", "*mut u32"),
-            (
-                "pPhysicalDeviceGroupProperties",
-                "*mut VkPhysicalDeviceGroupPropertiesKHR",
-            ),
-        ],
-    )
-    .failable()
-    .extension_old("KHR", "device_group_creation")
-    .promoted("1_1"),
-    Command::new(
-        "GetDescriptorSetLayoutSupport",
-        &[
-            ("device", "VkDevice"),
-            ("pCreateInfo", "*const VkDescriptorSetLayoutCreateInfo"),
-            ("pSupport", "*mut VkDescriptorSetLayoutSupport"),
-        ],
-    )
-    .extension_old("KHR", "maintenance3")
-    .promoted("1_1"),
     // command buffer instructions
     Command::inst(
         "BindPipeline",

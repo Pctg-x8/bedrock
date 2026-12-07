@@ -1,8 +1,8 @@
 //! v1.1 promoted elements
 
 use crate::{
-    DEPENDENCY_FLAGS, ERROR, FORMAT, FORMAT_FEATURE_FLAGS, IMAGE_ASPECT_FLAGS, IMAGE_CREATE_FLAGS, IMAGE_LAYOUT,
-    MEMORY_HEAP_FLAGS, PIPELINE_CREATE_FLAGS,
+    DEPENDENCY_FLAGS, DEVICE_SIZE_TYPE, ERROR, FORMAT, FORMAT_FEATURE_FLAGS, IMAGE_ASPECT_FLAGS, IMAGE_CREATE_FLAGS,
+    IMAGE_LAYOUT, MEMORY_HEAP_FLAGS, PIPELINE_CREATE_FLAGS,
     extensions::{DEBUG_REPORT_OBJECT_TYPE, SWAPCHAIN_CREATE_FLAGS, VK_KHR_SURFACE, VK_KHR_SWAPCHAIN},
     parts::*,
     rs_item::RustCodeEmitter,
@@ -16,9 +16,11 @@ pub fn emit(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
 
     emit_maintenance1(emitter);
     emit_maintenance2(emitter);
+    emit_maintenance3(emitter);
 
     emit_multiview(emitter);
     emit_get_physical_device_properties2(emitter);
+    emit_device_group_creation(emitter);
     emit_device_group(emitter);
     emit_shader_subgroup_vote(emitter);
     emit_external_memory_capabilities(emitter);
@@ -32,6 +34,11 @@ pub fn emit(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
     emit_get_memory_requirements2(emitter);
     emit_sampler_ycbcr_conversion(emitter);
     emit_bind_memory2(emitter);
+    emit_16bit_storage(emitter);
+    emit_shader_draw_parameters(emitter);
+    emit_relaxed_block_layout(emitter);
+    emit_storage_buffer_storage_class(emitter);
+    emit_variable_pointers(emitter);
 }
 
 const VERSION: &str = "1_1";
@@ -178,6 +185,47 @@ fn emit_maintenance2(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
     IMAGE_VIEW_USAGE_CREATE_INFO.emit(emitter);
     PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO.emit(emitter);
     INPUT_ATTACHMENT_ASPECT_REFERENCE.emit(emitter);
+}
+
+pub const VK_KHR_MAINTENANCE_3: &Extension = &Extension::khr("maintenance3", 1, 169).promoted(VERSION);
+const PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES: &Struct = &Struct::typed(
+    "PhysicalDeviceMaintenance3Properties",
+    "PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES",
+    VK_KHR_MAINTENANCE_3.ext_enum(0) as _,
+    StructUsage::Sink,
+    &[
+        Struct::member("maxPerSetDescriptors", "u32"),
+        Struct::member("maxMemoryAllocationSize", DEVICE_SIZE_TYPE),
+    ],
+)
+.extensions(&[VK_KHR_MAINTENANCE_3])
+.promoted(VERSION);
+const DESCRIPTOR_SET_LAYOUT_SUPPORT: &Struct = &Struct::typed(
+    "DescriptorSetLayoutSupport",
+    "DESCRIPTOR_SET_LAYOUT_SUPPORT",
+    VK_KHR_MAINTENANCE_3.ext_enum(1) as _,
+    StructUsage::Sink,
+    &[Struct::member("supported", TY_VK_BOOL)],
+)
+.extensions(&[VK_KHR_MAINTENANCE_3])
+.promoted(VERSION);
+fn emit_maintenance3(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_MAINTENANCE_3.header_constants().emit(emitter);
+
+    PHYSICAL_DEVICE_MAINTENANCE3_PROPERTIES.emit(emitter);
+    DESCRIPTOR_SET_LAYOUT_SUPPORT.emit(emitter);
+
+    Command::new(
+        "GetDescriptorSetLayoutSupport",
+        &[
+            ("device", "VkDevice"),
+            ("pCreateInfo", "*const VkDescriptorSetLayoutCreateInfo"),
+            ("pSupport", "*mut VkDescriptorSetLayoutSupport"),
+        ],
+    )
+    .extension(VK_KHR_MAINTENANCE_3)
+    .promoted(VERSION)
+    .emit(emitter);
 }
 
 pub const VK_KHR_MULTIVIEW: &Extension = &Extension::khr("multiview", 1, 54).promoted(VERSION);
@@ -411,6 +459,54 @@ fn emit_get_physical_device_properties2(emitter: &mut (impl RustCodeEmitter + ?S
         ],
     )
     .extension(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2)
+    .emit(emitter);
+}
+
+pub const VK_KHR_DEVICE_GROUP_CREATION: &Extension = &Extension::khr("device_group_creation", 1, 71).promoted(VERSION);
+pub const PHYSICAL_DEVICE_GROUP_PROPERTIES: &Struct = &Struct::typed(
+    "PhysicalDeviceGroupProperties",
+    "PHYSICAL_DEVICE_GROUP_PROPERTIES",
+    VK_KHR_DEVICE_GROUP_CREATION.ext_enum(0) as _,
+    StructUsage::Sink,
+    &[
+        Struct::member("physicalDeviceCount", "u32"),
+        Struct::member("physicalDevices", "[VkPhysicalDevice; VK_MAX_DEVICE_GROUP_SIZE_KHR]"),
+        Struct::member("subsetAllocation", "VkBool32"),
+    ],
+)
+.extensions(&[VK_KHR_DEVICE_GROUP_CREATION])
+.promoted(VERSION);
+pub const DEVICE_GROUP_CREATE_INFO: &Struct = &Struct::typed(
+    "DeviceGroupCreateInfo",
+    "DEVICE_GROUP_CREATE_INFO",
+    VK_KHR_DEVICE_GROUP_CREATION.ext_enum(1) as _,
+    StructUsage::Source,
+    &[
+        Struct::member("physicalDeviceCount", "u32"),
+        Struct::member("pPhysicalDevices", "*const VkPhysicalDevice"),
+    ],
+)
+.extensions(&[VK_KHR_DEVICE_GROUP_CREATION])
+.promoted(VERSION);
+fn emit_device_group_creation(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_DEVICE_GROUP_CREATION.header_constants().emit(emitter);
+
+    PHYSICAL_DEVICE_GROUP_PROPERTIES.emit(emitter);
+    DEVICE_GROUP_CREATE_INFO.emit(emitter);
+
+    Command::new(
+        "EnumeratePhysicalDeviceGroup",
+        &[
+            ("instance", "VkInstance"),
+            ("pPhysicalDeviceGroupCount", "*mut u32"),
+            (
+                "pPhysicalDeviceGroupProperties",
+                "*mut VkPhysicalDeviceGroupPropertiesKHR",
+            ),
+        ],
+    )
+    .failable()
+    .extension(VK_KHR_DEVICE_GROUP_CREATION)
     .emit(emitter);
 }
 
@@ -1690,6 +1786,63 @@ fn emit_bind_memory2(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
     .failable()
     .extension(VK_KHR_BIND_MEMORY_2)
     .emit(emitter);
+}
+
+pub const VK_KHR_16BIT_STORAGE: &Extension = &Extension::khr("16bit_storage", 1, 84).promoted(VERSION);
+pub const PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES: &Struct = &Struct::typed(
+    "PhysicalDevice16BitStorageFeatures",
+    "PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES",
+    VK_KHR_16BIT_STORAGE.ext_enum(0) as _,
+    StructUsage::Both,
+    &[
+        Struct::member("storageBuffer16BitAccess", "VkBool32"),
+        Struct::member("uniformAndStorageBuffer16BitAccess", "VkBool32"),
+        Struct::member("storagePushConstant16", "VkBool32"),
+        Struct::member("storageInputOutput16", "VkBool32"),
+    ],
+)
+.extensions(&[VK_KHR_16BIT_STORAGE])
+.promoted(VERSION);
+pub fn emit_16bit_storage(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_16BIT_STORAGE.header_constants().emit(emitter);
+
+    PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES.emit(emitter);
+}
+
+pub const VK_KHR_SHADER_DRAW_PARAMETERS: &Extension =
+    &Extension::khr("shader_draw_parameters", 1, 64).promoted(VERSION);
+pub fn emit_shader_draw_parameters(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_SHADER_DRAW_PARAMETERS.header_constants().emit(emitter);
+}
+
+pub const VK_KHR_RELAXED_BLOCK_LAYOUT: &Extension = &Extension::khr("relaxed_block_layout", 1, 145).promoted(VERSION);
+pub fn emit_relaxed_block_layout(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_RELAXED_BLOCK_LAYOUT.header_constants().emit(emitter);
+}
+
+pub const VK_KHR_STORAGE_BUFFER_STORAGE_CLASS: &Extension =
+    &Extension::khr("storage_buffer_storage_class", 1, 132).promoted(VERSION);
+pub fn emit_storage_buffer_storage_class(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_STORAGE_BUFFER_STORAGE_CLASS.header_constants().emit(emitter);
+}
+
+pub const VK_KHR_VARIABLE_POINTERS: &Extension = &Extension::khr("variable_pointers", 1, 121).promoted(VERSION);
+pub const PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES: &Struct = &Struct::typed(
+    "PhysicalDeviceVariablePointersFeatures",
+    "PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES",
+    VK_KHR_VARIABLE_POINTERS.ext_enum(0) as _,
+    StructUsage::Both,
+    &[
+        Struct::member("variablePointersStorageBuffer", "VkBool32"),
+        Struct::member("variablePointers", "VkBool32"),
+    ],
+)
+.extensions(&[VK_KHR_VARIABLE_POINTERS])
+.promoted(VERSION);
+pub fn emit_variable_pointers(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_VARIABLE_POINTERS.header_constants().emit(emitter);
+
+    PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES.emit(emitter);
 }
 
 pub fn emit_elements(w: &mut impl std::io::Write) -> std::io::Result<()> {

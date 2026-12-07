@@ -1,5 +1,5 @@
 use crate::{
-    ERROR, IMAGE_LAYOUT, RESULT,
+    ERROR, IMAGE_LAYOUT, INSTANCE_CREATE_FLAGS, RESULT,
     parts::*,
     rs_item::RustCodeEmitter,
     v1_1::{VK_KHR_DEVICE_GROUP, VK_KHR_EXTERNAL_MEMORY, VK_KHR_EXTERNAL_MEMORY_CAPABILITIES},
@@ -18,6 +18,9 @@ pub fn emit(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
     emit_swapchain(emitter);
     emit_debug_report(emitter);
     emit_debug_utils(emitter);
+    emit_get_surface_capabilities2(emitter);
+    emit_portability_enumeration(emitter);
+    emit_win32_keyed_mutex(emitter);
 }
 
 pub const VK_EXT_VALIDATION_CACHE: &Extension = &Extension::ext("validation_cache", 1, 161);
@@ -52,7 +55,6 @@ pub const VK_KHR_EXTERNAL_SEMAPHORE_FD: &Extension = &Extension::khr("external_s
 pub const VK_KHR_EXTERNAL_FENCE_WIN32: &Extension = &Extension::khr("external_fence_win32", 1, 115);
 pub const VK_KHR_EXTERNAL_FENCE_FD: &Extension = &Extension::khr("external_fence_fd", 1, 116);
 pub const VK_EXT_EXTERNAL_MEMORY_HOST: &Extension = &Extension::ext("external_memory_host", 1, 179);
-pub const VK_KHR_PORTABILITY_ENUMERATION: &Extension = &Extension::khr("portability_enumeration", 1, 395);
 pub const VK_EXT_VERTEX_ATTRIBUTE_DIVISOR: &Extension = &Extension::ext("vertex_attribute_divisor", 1, 191);
 pub const VK_EXT_SAMPLE_LOCATIONS: &Extension = &Extension::ext("sample_locations", 1, 144);
 pub const VK_EXT_GLOBAL_PRIORITY: &Extension = &Extension::ext("global_priority", 2, 175);
@@ -1297,6 +1299,96 @@ fn emit_debug_utils(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
     )
     .extension(VK_EXT_DEBUG_UTILS)
     .emit(emitter);
+}
+
+pub const VK_KHR_GET_SURFACE_CAPABILITIES2: &Extension = &Extension::khr("get_surface_capabilities2", 1, 120);
+pub const PHYSICAL_DEVICE_SURFACE_INFO2: &Struct = &Struct::typed(
+    "PhysicalDeviceSurfaceInfo2",
+    "PHYSICAL_DEVICE_SURFACE_INFO_2",
+    VK_KHR_GET_SURFACE_CAPABILITIES2.ext_enum(0) as _,
+    StructUsage::Source,
+    &[Struct::member("surface", "VkSurfaceKHR")],
+)
+.extensions(&[VK_KHR_GET_SURFACE_CAPABILITIES2]);
+pub const SURFACE_CAPABILITIES2: &Struct = &Struct::typed(
+    "SurfaceCapabilities2",
+    "SURFACE_CAPABILITIES_2",
+    VK_KHR_GET_SURFACE_CAPABILITIES2.ext_enum(1) as _,
+    StructUsage::Sink,
+    &[Struct::member("surfaceCapabilities", "VkSurfaceCapabilitiesKHR")],
+)
+.extensions(&[VK_KHR_GET_SURFACE_CAPABILITIES2]);
+pub const SURFACE_FORMAT2: &Struct = &Struct::typed(
+    "SurfaceFormat2",
+    "SURFACE_FORMAT_2",
+    VK_KHR_GET_SURFACE_CAPABILITIES2.ext_enum(2) as _,
+    StructUsage::Sink,
+    &[Struct::member("surfaceFormat", "VkSurfaceFormatKHR")],
+)
+.extensions(&[VK_KHR_GET_SURFACE_CAPABILITIES2]);
+pub fn emit_get_surface_capabilities2(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_GET_SURFACE_CAPABILITIES2.header_constants().emit(emitter);
+
+    PHYSICAL_DEVICE_SURFACE_INFO2.emit(emitter);
+    SURFACE_CAPABILITIES2.emit(emitter);
+    SURFACE_FORMAT2.emit(emitter);
+
+    Command::new(
+        "GetPhysicalDeviceSurfaceCapabilities2",
+        &[
+            ("physicalDevice", "VkPhysicalDevice"),
+            ("pSurfaceInfo", "*const VkPhysicalDeviceSurfaceInfo2KHR"),
+            ("pSurfaceCapabilities", "*mut VkSurfaceCapabilities2KHR"),
+        ],
+    )
+    .failable()
+    .extension(VK_KHR_GET_SURFACE_CAPABILITIES2)
+    .emit(emitter);
+    Command::new(
+        "GetPhysicalDeviceSurfaceFormats2",
+        &[
+            ("physicalDevice", "VkPhysicalDevice"),
+            ("pSurfaceInfo", "*const VkPhysicalDeviceSurfaceInfo2KHR"),
+            ("pSurfaceFormatsCount", "*mut u32"),
+            ("pSurfaceFormats", "*mut VkSurfaceFormat2KHR"),
+        ],
+    )
+    .failable()
+    .extension(VK_KHR_GET_SURFACE_CAPABILITIES2)
+    .emit(emitter);
+}
+
+pub const VK_KHR_PORTABILITY_ENUMERATION: &Extension = &Extension::khr("portability_enumeration", 1, 395);
+pub fn emit_portability_enumeration(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_PORTABILITY_ENUMERATION.header_constants().emit(emitter);
+
+    INSTANCE_CREATE_FLAGS
+        .entry("ENUMERATE_PORTABILITY", 0)
+        .extension(VK_KHR_PORTABILITY_ENUMERATION)
+        .emit(emitter);
+}
+
+pub const VK_KHR_WIN32_KEYED_MUTEX: &Extension = &Extension::khr("win32_keyed_mutex", 1, 76);
+pub const WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO: &Struct = &Struct::typed(
+    "Win32KeyedMutexAcquireReleaseInfo",
+    "WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO",
+    VK_KHR_WIN32_KEYED_MUTEX.ext_enum(0) as _,
+    StructUsage::Source,
+    &[
+        Struct::member("acquireCount", "u32"),
+        Struct::member("pAcquireSyncs", "*const VkDeviceMemory"),
+        Struct::member("pAcquireKeys", "*const u64"),
+        Struct::member("pAcquireTimeouts", "*const u32"),
+        Struct::member("releaseCount", "u32"),
+        Struct::member("pReleaseSyncs", "*const VkDeviceMemory"),
+        Struct::member("pReleaseKeys", "*const u64"),
+    ],
+)
+.extensions(&[VK_KHR_WIN32_KEYED_MUTEX]);
+pub fn emit_win32_keyed_mutex(emitter: &mut (impl RustCodeEmitter + ?Sized)) {
+    VK_KHR_WIN32_KEYED_MUTEX.header_constants().emit(emitter);
+
+    WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO.emit(emitter);
 }
 
 pub const ELEMENTS: &[Element] = &[

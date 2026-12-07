@@ -812,7 +812,7 @@ impl<'d> SpecializationInfo<'d> {
 }
 
 #[repr(transparent)]
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VertexInputBindingDescription(pub brvk::VkVertexInputBindingDescription);
 impl VertexInputBindingDescription {
     /// Consumed per vertex with stride
@@ -845,7 +845,7 @@ impl VertexInputBindingDescription {
 }
 
 #[repr(transparent)]
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VertexInputAttributeDescription(pub brvk::VkVertexInputAttributeDescription);
 
 /// Structure specifying parameters of a newly created pipeline vertex input state
